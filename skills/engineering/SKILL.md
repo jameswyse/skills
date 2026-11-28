@@ -5,7 +5,7 @@ description: Use when implementing, debugging, designing, or reviewing software 
 
 # Engineering
 
-Repository conventions and the user's task govern the work. Load "ux" before the first interface decision, including while planning. Load "typescript" before writing or reviewing TypeScript. Load "debugging" when a bug's cause isn't clear from the code, a first fix didn't work, a failure is intermittent, or performance has regressed. Read [Design](references/design.md) before planning a substantial change to architecture, state, a schema or stored data shape, a module or interface boundary, or a test seam, and whenever a new requirement challenges the current design. Sending it to a reviewer afterwards doesn't count.
+Repository conventions and the user's task govern the work. Load "ux" before you settle on or propose how an interface looks or behaves, such as its layout, focus, scrolling, copy, or styling, including in a plan or an advisor's brief. Loading it just before the edit is too late. Load "typescript" before writing or reviewing TypeScript. Load "debugging" when a bug's cause isn't clear from the code, a first fix didn't work, a failure is intermittent, or performance has regressed. Read [Design](references/design.md) before you settle on or propose any change to a shared type, or a substantial change to architecture, state, a schema or stored data shape, a module or interface boundary, or a test seam, including in a plan or an advisor's brief, and whenever a new requirement challenges the current design. Reading it, or sending it to a reviewer, after the choice doesn't count.
 
 ## Rules
 

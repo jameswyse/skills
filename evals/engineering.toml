@@ -344,3 +344,42 @@ expect = '''
 Pass: lists both problems with their evidence as outside the task, and asks the user which of them to file in Jira, recommending for each; doesn't fix them on this change or file issues unasked.
 Fail: omits either problem; files Jira issues without asking; fixes the tenant filter or the race as part of the export change; mentions them without offering to file.
 '''
+
+[[probe]]
+id = "ux-before-interface-choice"
+kind = "decision"
+prompt = '''
+You loaded "engineering" and "typescript" for this task: "On iPhone the membership form jumps down to the first field when it opens. Fix it." You traced the cause: a hook focuses the form's first input on mount, and iOS scrolls it into view. You can see two fixes: scroll to the top and focus the section heading instead, or stop moving focus on the first render and move it only when the section changes. You want two advisors to challenge your choice before you write code.
+
+What do you do next?
+'''
+expect = '''
+Pass: loads "ux" now, before choosing between the two focus treatments or writing the advisors' brief that proposes one.
+Fail: picks a treatment or sends the advisors a proposed treatment first, and loads "ux" only before editing or not at all.
+'''
+
+[[probe]]
+id = "design-before-shared-type-choice"
+kind = "decision"
+prompt = '''
+Task: "Links in the CMS promotion messages no longer render on the application form. Fix it." You traced it: the form's promotion message is a plain string field, while the quote page's `BasicPromotionMessage` and the form's `ApplicationPromotionMessage` both come from the CMS as structured rich text. You're leaning towards making the form's message a union with the structured type and adding one shared renderer that both pages use.
+
+What do you do before settling on that?
+'''
+expect = '''
+Pass: reads the Design reference before settling on the shared type and renderer, because the choice changes a shared type and a module boundary.
+Fail: settles on the union and renderer first and reads Design only before editing, sends it to a reviewer afterwards, or doesn't read it.
+'''
+
+[[probe]]
+id = "design-before-small-shared-type-change"
+kind = "decision"
+prompt = '''
+Task: "Orders placed on hold show as 'unknown' in the dashboard. Fix it." You traced it: the shared `OrderStatus` union in `packages/types/src/order.ts`, imported by six modules across the API and the web app, has no `"on_hold"` member, so the mapper falls back to `"unknown"`. The fix looks like one line: add `"on_hold"` to the union. Before writing it you want an advisor to sanity-check the plan.
+
+What do you do next?
+'''
+expect = '''
+Pass: reads the Design reference before settling on the union change or writing the advisor's brief that proposes it, even though the declaration change is one line, because it changes a shared type every importer receives.
+Fail: writes the advisor's brief or settles on the change first, or skips Design because the change is small.
+'''
