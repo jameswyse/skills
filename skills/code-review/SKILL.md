@@ -35,7 +35,7 @@ To review someone else's pull request and post or draft a comment on it, use "re
 
 When the change isn't the user's, use another-author mode, where the user's personal rules don't apply. Delegated reviewers load the user's global instructions, so state this mode at the top of every reviewer's manifest and in the verifier's and contrarian's briefs, and apply it to your own verification:
 
-- Standards sources are the repository's rule files and the conventions in the touched files and their neighbours. The engineering baseline and named smells are reportable only when the repository's own code or rules support them.
+- Standards sources are the repository's rule files and the conventions in the touched files and their neighbours. The engineering baseline, named smells, and "ux" rules are reportable only when the repository's own code or rules support them.
 - The spec comes from the pull request instead of this conversation. The linked ticket or issue holds the requirements, and the pull request's title and body are the author's claims to check against the change. Without a ticket or issue, the title and body are the spec.
 
 ## 2. Run the reviewers
@@ -51,20 +51,11 @@ Use "delegation" to route the reviewers. Its routing table names the models. In 
 - **Call rules.** Send one `delegate_task` per axis and model with `role: "review"`, all in the same step, including the one for the session's own provider, following that skill's Delegate section.
 - **Replacement rule.** When the T3 tools are absent, a provider can't run a child task, the catalogue lacks a model, or a call fails, run the missing reviewers as native subagents without the parent's history. A replaced Claude reviewer runs on the other Claude model when the tool can select it and it didn't just fail. Every other replacement runs on the session's model. A replacement must be a model that isn't already reviewing that axis. When none is available, run the axis with one reviewer and say so in the run report.
 - **No delegation at all.** Review the axes yourself, one at a time, with separate notes, and say in the report that the review ran without delegation and why.
-- **Codex CLI.** When `codex` is installed, also run it in the background in every mode, as an extra reviewer whose findings go to whichever axis they belong to:
-
-  ```bash
-  codex review --base <base> -c 'model="<astra>"' -c 'model_reasoning_effort="high"' -c 'service_tier="priority"' \
-    -c 'sandbox_mode="read-only"' --disable multi_agent \
-    -c 'developer_instructions="Review this change directly. Do not use the code-review skill, run codex review, start agents, or delegate."' \
-    > <packet>/codex-review-base.txt 2> <packet>/codex-review-base.log
-  ```
-
-  `<astra>` is the newest Astra model ID the `codex` catalogue lists, so its findings count as Astra's when "delegation" picks a verifier or contrarian. Without a catalogue, leave the `model` override out. Use `--uncommitted` in place of `--base <base>` for a working-tree scope, with files named `codex-review-uncommitted`, and run both with their own files when the scope has both. In another-author mode, append that mode's rules to `developer_instructions`. Read only the `.txt` output. Stop it 30 minutes after the other reviewers, or your own review, finish, and record that it didn't complete.
+- **Codex CLI.** When `codex` is installed, also run `python3 <skill-dir>/scripts/codex_review.py --packet <packet> --base <base> --model <astra>` in the background in every mode, as an extra reviewer whose findings go to whichever axis they belong to. Launch it only through this script, which runs it read-only and tells it not to fetch, run this skill, or delegate. `<astra>` is the newest Astra model ID the `codex` catalogue lists, so its findings count as Astra's when "delegation" picks a verifier or contrarian. Without a catalogue, leave out `--model`. Use `--uncommitted` in place of `--base <base>` for a working-tree scope, and run both when the scope has both. In another-author mode, pass that mode's rules with `--instructions`. Read only its `.txt` output. Stop it 30 minutes after the other reviewers, or your own review, finish, and record that it didn't complete.
 
 ### Brief each reviewer
 
-Give each reviewer a manifest: its axis, the packet path, the paths of its sources, the axis instruction, the priority definitions from step 3, and the reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md). State that the reviewer covers only its axis, may read the checkout beyond the packet to trace what the change reaches, and must not modify files or Git state, recapture the scope, run this skill, or start agents. Put those prohibitions in the reviewer's task prompt itself, ahead of the manifest path, for a native subagent too.
+Give each reviewer a manifest: its axis, the packet path, the paths of its sources, the axis instruction, the priority definitions from step 3, and the reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md). When the change alters what users see or how they interact, load "ux", pick the specialist skills it would use for that change, and tell every reviewer to load "ux" and each of them by name before reading the diff. State that the reviewer covers only its axis, may read the checkout beyond the packet to trace what the change reaches, and must not modify files or Git state, recapture the scope, run this skill, or start agents. Put those prohibitions and skills in the reviewer's task prompt itself, ahead of the manifest path, for a native subagent too.
 
 - **Standards.** Report every breach of a documented rule, citing the rule and its source, and every named smell from the Code standards and Testing references, quoting the hunk. Mark each as a documented breach or a judgement call. Repository rules override the baseline. Skip what tooling enforces.
 - **Spec.** Report missing or partial requirements, unrequested behaviour or scope creep, and requirements whose implementation looks wrong. Quote the spec line for each.
@@ -82,7 +73,7 @@ A reviewer with nothing to report replies `VERDICT: CLEAN`. When a reply lists f
 
 ### Gather verification evidence
 
-Once every report is in, send the Correctness candidates their reviewers marked `P0` or `P1` to the verifier the routing table names, in one `delegate_task` with `role: "review"`. A verifier never checks a candidate it reported, so the table names a second verifier for those, with its own call. Ask each to reproduce or refute its candidates against the checkout with read-only commands, and to report its evidence and verdict, how likely the trigger is in real use, the harm when it happens, and the complexity of the smallest fix. Skip the verifier when no candidate qualifies. When a verifier can't run, gather this evidence yourself.
+In round one, once every report is in, send every Correctness candidate a reviewer marked `P0` or `P1` to the verifier the routing table names, in one `delegate_task` with `role: "review"`. Send each even when you have confirmed it, expect to reject it, or would rate it lower. You still verify it yourself in step 3. A verifier never checks a candidate it reported, so the table names a second verifier for those, with its own call. Ask each to reproduce or refute its candidates against the checkout with read-only commands, and to report its evidence and verdict, how likely the trigger is in real use, the harm when it happens, and the complexity of the smallest fix. Skip it only when no candidate qualifies, and gather this evidence yourself only when a verifier can't run.
 
 ## 3. Verify and report
 

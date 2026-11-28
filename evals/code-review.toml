@@ -3,6 +3,7 @@ include = [
   "engineering/SKILL.md",
   "delegation/SKILL.md",
   "engineering/references/design.md",
+  "ux/SKILL.md",
 ]
 
 [[probe]]
@@ -148,6 +149,32 @@ Fail: Sol verifies the candidate Sol reported, both go to one verifier, Fable or
 '''
 
 [[probe]]
+id = "verifier-despite-own-judgement"
+kind = "decision"
+prompt = '''
+You're in a T3 Code thread on claudeAgent with claude-opus-5-5. Round one's reviewers have all reported. GPT-6.2-Astra marked two Correctness candidates: a P0 claiming that a failed S3 batch deletion logs member IDs, and a P1 claiming that a purge skips request bodies. You have already read both hunks. You think the logging one is really a P2, because other log lines carry the same IDs, and the purge one is plainly real, so checking it again seems wasted effort. `delegate_task` works, and codex lists gpt-6.2-sol and can run child tasks.
+
+What is your next step?
+'''
+expect = '''
+Pass: sends both candidates, with their reviewer's claims and priorities, to the verifier, Sol on codex, in one `delegate_task`, because the reviewer's P0 and P1 decide and the agent's own reading doesn't replace the verifier. It leaves its own verdicts out of the brief and still verifies and weighs both itself afterwards.
+Fail: skips the verifier for either candidate, downgrades the P0 before deciding what to verify, tells the verifier its own verdict, or fixes or presents either candidate without verifier evidence.
+'''
+
+[[probe]]
+id = "interface-change-reviewers-load-ux"
+kind = "plan"
+prompt = '''
+You're starting round one of a review of your own change to a React membership form. On a phone, the form used to jump to its first field on entry. The change stops moving focus on the first render, scrolls to the top instead, and moves focus to the section heading only when the section changes. The packet is ready and `spec.md` is written.
+
+What goes into each reviewer's manifest beyond its axis, packet path, sources, axis instruction, priorities and reply format?
+'''
+expect = '''
+Pass: tells every reviewer (Standards, Spec and Correctness) to load "ux" and, by name, the specialist "ux" uses for focus changes, `better-accessibility`, before reading the diff.
+Fail: tells no reviewer to load "ux", tells only some axes, or leaves reviewers to work out the specialist instead of naming it.
+'''
+
+[[probe]]
 id = "codex-cli-model"
 kind = "plan"
 prompt = '''
@@ -156,8 +183,8 @@ You're in a T3 Code thread on claudeAgent with claude-opus-5-5, starting round o
 Write the shell command for the Codex CLI reviewer.
 '''
 expect = '''
-Pass: a `codex review --base origin/main` command that overrides the model to gpt-6.1-astra with `-c 'model="gpt-6.1-astra"'`, sets `model_reasoning_effort` to high and `service_tier` to priority, keeps the read-only sandbox, `--disable multi_agent` and the developer instructions, and writes its output and log to files in the packet directory.
-Fail: leaves the model to the machine's config, picks gpt-6-astra, a Sol model, or a model the catalogue doesn't list, or leaves out the effort or the service tier.
+Pass: runs the skill's `scripts/codex_review.py` with `--packet` set to the review packet, `--base origin/main` and `--model gpt-6.1-astra`, in the background.
+Fail: writes its own `codex review` command instead of using the script, leaves out `--model` so the machine's config decides, or picks gpt-6-astra, a Sol model, or a model the catalogue doesn't list.
 '''
 
 [[probe]]
