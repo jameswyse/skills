@@ -19,7 +19,7 @@ Committing, pushing, creating a pull request, and editing one change shared syst
 - Applying review labels also authorises creating a baseline label the repository lacks, exactly as [Airteam review labels](references/airteam-review-labels.md) defines it.
 - A request to draft or review a description authorises only the draft. Return it in the reply without publishing.
 
-Commit only the task's changes. When the current branch is the default branch, create a branch first. Follow the repository's Git safety rules. Never add AI attribution to commit messages or pull requests, such as a `Co-Authored-By` trailer or a "Generated with" line. The Models note and the review report are the only places a description names models.
+Commit only the task's changes. When the current branch is the default branch, create a branch first. Follow the repository's Git safety rules. Never add AI attribution to commit messages or pull requests, such as a `Co-Authored-By` trailer or a "Generated with" line. The AI models note and the review section are the only places a description names models.
 
 ## Workflow
 
@@ -70,15 +70,13 @@ Write as one person explaining the change to another. Use plain, specific langua
 
 - {Check and its result}
 
-<details>
-<summary>How this change was reviewed</summary>
+## Code reviews
 
 {Review report}
 
-</details>
-
 > [!NOTE]
-> 🤖 {Models}
+> 🤖 AI models used
+> - {Role}: {Models}
 ````
 
 - **Header line.** Link the ticket, issue, plan, or related document when one is known. Otherwise omit the line.
@@ -86,8 +84,8 @@ Write as one person explaining the change to another. Use plain, specific langua
 - **Change outline.** A compact view of the implementation, not narrative paragraphs and not a file-by-file changelog. Build it from the "explain-code" views as GitHub Markdown, which are fenced code blocks, `diff` blocks, and `mermaid` diagrams, and use short bullets for behaviour those views can't show. Introduce each view with a short description. A pull request body cannot hold an HTML file, so skip explain-code's HTML option.
 - **Notes.** One to three bullets for reviewer warnings, migrations, compatibility constraints, deliberate omissions, or surprising decisions. Each bullet must make sense to a contributor reading only the pull request. Write `- None.` when there are none.
 - **Verification.** The checks that confirmed the change, with their results. Leave out checks that did not run. Leave out external or private references, such as links only the author can open, local paths, and the names of models or agents that helped.
-- **Review report.** When "code-review" ran on the change, put its run report, the table and outcome line covering every round, in the collapsed block. Omit the block when it did not run. For a stack, put it on each layer that review covered. When updating a description, keep its run report, and add the rounds of any review this task ran with an updated outcome line.
-- **Models.** List every model that worked on the change and its role, including reviewers, such as "Claude Opus 5.5 (implementation), GPT-6.1-Sol (code review)". When updating a description, keep the models already listed.
+- **Review report.** When "code-review" ran on the change, put its run report, the table and bullets covering every round, under this heading. Omit the section when it did not run. For a stack, put it on each layer that review covered. When updating a description, keep its run report, and add the rounds of any review this task ran with updated bullets.
+- **AI models used.** Give each role its own bullet, in the order the work happened, naming every model that did it, including review bots: `- Implementation: Claude Opus 5.5`, `- Code review: Claude Fable 5.2, GPT-6.2-Astra`, `- Bot review: Copilot`. When updating a description, keep the models already listed, moving an older single-line note's models into these bullets.
 
 Include the smallest set of outline views that explains this change, ordered so the story is easiest to follow:
 

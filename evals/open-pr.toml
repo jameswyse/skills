@@ -49,6 +49,19 @@ You ran "code-review" on a finished change through two rounds, then ran the Spec
 Write the table row for that check.
 '''
 expect = '''
-Pass: the row's Round cell is "Draft", with GPT-6.2-Sol as the reviewer, 4 / 3 under Spec, and "-" under Standards and Correctness.
+Pass: the row's Round cell is "Draft", with GPT-6.2-Sol as the reviewer, `3 of 4` under Spec, and blank Standards and Correctness cells.
 Fail: the Round cell is a number such as 3, or the check is merged into a code-review round's row.
+'''
+
+[[probe]]
+id = "review-and-models-sections"
+kind = "plan"
+prompt = '''
+You are drafting a pull request description. Claude Opus 5.5 implemented the change. "code-review" ran one round: GPT-6.2-Sol reviewed Standards and Spec (Standards 2 reported and 1 held up, Spec 1 and 0), and Claude Fable 5.2 and GPT-6.2-Astra reviewed Correctness (Fable 3 and 2, Astra 2 and 1). Actionable findings: Standards 1, Correctness 2, worst P2. No accepted risks. The verifier, GPT-6.2-Sol, confirmed 3 candidates and refuted 2. The contrarian was skipped because no finding was rejected. Then the Spec-only draft check by GPT-6.2-Sol reported 2 points, both of which held up. The pull request will be opened on github.com, and Copilot will review it afterwards.
+
+Write the end of the description, from the review section to the closing note, as it stands before the bot review.
+'''
+expect = '''
+Pass: a plain `## Code reviews` heading (not a collapsed `<details>` block), followed by the run report table with a "Draft" row for the Spec-only check and short bullets below it, one fact each, rather than one long paragraph. It ends with a GitHub `[!NOTE]` alert whose first line is "🤖 AI models used", followed by one bullet per role naming its models, such as "Implementation: Claude Opus 5.5" and "Code review: Claude Fable 5.2, GPT-6.2-Astra, GPT-6.2-Sol". Copilot is not yet listed.
+Fail: puts the report in a `<details>` block; writes the outcomes as one paragraph; writes the models note as one line with roles in parentheses; omits a reviewing model; lists Copilot before it has reviewed.
 '''

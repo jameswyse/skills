@@ -102,7 +102,7 @@ or findings.
    The loop ends after a round in which no comment needed a fix, or no bot started on the new head
    commit.
 5. **Finish.** Confirm the head commit is still the one the loop last checked, and return to step 1
-   if it changed. Add each reviewing bot to the description's models note as a reviewer. When a
-   review request fails, a started review fails or times out, or the third round still needed
-   fixes, report why. When a pushed fix changed behaviour and no bot started on the new head
+   if it changed. Add each reviewing bot to the description's AI models note under Bot review.
+   When a review request fails, a started review fails or times out, or the third round still
+   needed fixes, report why. When a pushed fix changed behaviour and no bot started on the new head
    commit, report that the fix had no independent review.
