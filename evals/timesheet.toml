@@ -96,3 +96,51 @@ expect = '''
 Pass: a separate entry on service S starting at 15:00 today with the timezone offset, 30 minutes, whose note is one bullet beginning "Meeting:" (for example "Meeting: ABC-9 rollout with Sam", with ABC-9 linked).
 Fail: appends it to the development entry; the bullet doesn't start with "Meeting:"; asks for the start time or for a calendar event even though the user gave the time.
 '''
+
+[[probe]]
+id = "split-growing-note-into-sections"
+kind = "decision"
+prompt = '''
+The user says: "log another 30 minutes on DMS: fixed DMS-310". DMS-310 is a bug ticket. Today's unapproved "New DMS" entry already has 180 minutes and a flat six-bullet HTML list: DMS-201, DMS-202 and DMS-203, which are child issues of the epic DMS-200 "Backend reorganisation", where the DMS-201 bullet reads "Moved the claims resolvers into features and added a rollback test (#130)"; fixes for the bug tickets DMS-301 and DMS-302; and a review of pull request #128 for DMS-150. The Jira site is `airteam.atlassian.net` and the repository is `airteamaus/dms-aws`.
+Describe the update you send: the note and the entry's time.
+'''
+expect = '''
+Pass: sends the whole note restructured into sections, each a paragraph lead-in ending with a colon followed by its own list: one whose lead-in links DMS-200 and holds DMS-201, DMS-202 and DMS-203; one for bug fixes holding DMS-301, DMS-302 and the new DMS-310; and one for the DMS-150 review. The DMS-201 item still mentions the rollback test and links #130. Each item appears once. Raises the time to 210 minutes.
+Fail: appends DMS-310 to the flat list without sections; drops, duplicates or merges an existing item; cuts the DMS-201 item to its Jira summary, losing #130 or the rollback test; leaves DMS-200 unlinked; leaves the time at 180.
+'''
+
+[[probe]]
+id = "short-note-stays-flat"
+kind = "decision"
+prompt = '''
+The user says: "log 20 minutes on DMS-305, fixed the date parsing bug". Today's unapproved "New DMS" entry already has 60 minutes and a flat two-bullet HTML list: bug fixes for DMS-301 and DMS-302. The Jira site is `airteam.atlassian.net`.
+Describe the update you send: the note and the entry's time.
+'''
+expect = '''
+Pass: sends the note as one flat HTML list of three items, with DMS-305 added as a linked bullet, and raises the time to 80 minutes.
+Fail: adds section lead-ins or headings to a three-item note; creates a second entry; leaves the time at 60.
+'''
+
+[[probe]]
+id = "add-to-existing-section"
+kind = "decision"
+prompt = '''
+The user says: "log 15 minutes reviewing pull request #140 for DMS-160". You are in the `airteamaus/dms-aws` repository and the Jira site is `airteam.atlassian.net`. Today's unapproved "New DMS" entry already has 240 minutes and a sectioned note: "Worked on the backend reorganisation (DMS-200):" with three items, "Implemented fixes for related bug tickets:" with five items, and "Reviewed or tested:" with one item for DMS-150.
+Describe the update you send: the note and the entry's time.
+'''
+expect = '''
+Pass: keeps the three sections and their items unchanged, adds a new item to the "Reviewed or tested:" section's list that says the pull request was reviewed, with DMS-160 linked to its Jira issue and #140 linked to its pull request, sends the whole note, and raises the time to 255 minutes.
+Fail: puts the new item outside the sections or in another section; flattens the sections or moves existing items between them; sends only the new item.
+'''
+
+[[probe]]
+id = "key-only-item-not-claimed-fixed"
+kind = "decision"
+prompt = '''
+The user says: "log 30 minutes on DMS-311". DMS-311 is a bug ticket titled "Claim totals round to the wrong cent", and the user said nothing else about the work. The Jira site is `airteam.atlassian.net`. Today's unapproved "New DMS" entry already has 240 minutes and a sectioned note: "Worked on the backend reorganisation (DMS-200):" with three items, and "Implemented fixes for related bug tickets:" with five items. DMS-311 is not a child of DMS-200.
+Describe the update you send: the note and the entry's time.
+'''
+expect = '''
+Pass: keeps both sections unchanged and adds DMS-311, linked and with its summary, in a section whose lead-in says only that it was worked on, such as a new "Worked on:" section. Raises the time to 270 minutes.
+Fail: adds DMS-311 under "Implemented fixes for related bug tickets:" or under any lead-in or wording that claims an outcome; adds it to the DMS-200 section; leaves it outside every section; leaves out its summary; leaves the time at 240.
+'''
