@@ -119,27 +119,28 @@ A separate change later in the task, which the global rule says needs its own re
 
 ## Run report
 
-Keep a ledger from the first reviewer onwards: each candidate finding with its axis, every reviewer that reported it, and its outcome. End the review with this table and one line of outcomes, and put both in your reply to the user, even when a pull request description also carries them:
+Keep a ledger from the first reviewer onwards: each candidate finding with its axis, every reviewer that reported it, and its outcome. End the review with this table and the bullets below it, and put both in your reply to the user, even when a pull request description also carries them:
 
 ```markdown
-| Round | Reviewer         | Standards | Spec  | Correctness |
-| ----- | ---------------- | --------- | ----- | ----------- |
-| 1     | GPT-6.2-Sol      | 3 / 1     | 2 / 0 | -           |
-| 1     | GPT-6.2-Astra    | -         | -     | 4 / 3       |
-| 1     | Claude Fable 5.2 | -         | 1 / 0 | 4 / 2       |
-| 1     | Codex CLI        | 0 / 0     | 0 / 0 | 2 / 1       |
-| 2     | GPT-6.2-Sol      | -         | -     | 1 / 0       |
-| Bot 1 | Copilot          | 1 / 0     | 0 / 0 | 2 / 1       |
+| Round | Reviewer         | Standards | Spec   | Correctness |
+| ----- | ---------------- | --------- | ------ | ----------- |
+| 1     | GPT-6.2-Sol      | 1 of 3    | 0 of 2 |             |
+| 1     | Claude Fable 5.2 |           | 0 of 1 | 2 of 4      |
+| 1     | Codex CLI        | Clean     | Clean  | 1 of 2      |
 
-Cells show reported / verified. Verifier GPT-6.2-Sol confirmed 6 and refuted 9. Contrarians Grok 4.7
-and GPT-6.2-Astra reversed 1 rejection. Actionable: Standards 1, Spec 0, Correctness 3. Worst: P1,
-unlocked price saved. Accepted risks 1.
+Cells show findings that held up, of those reported. Clean means none reported, blank means not reviewed.
+
+- Actionable findings: Standards 1, Spec 0, Correctness 3. The worst was P1, an unlocked price saved.
+- Accepted risks: 1.
+- Verifier GPT-6.2-Sol confirmed 6 candidates and refuted 9.
+- Contrarian Grok 4.7 reversed 1 rejection.
 ```
 
-- One row per reviewer per round, with "-" for an axis it didn't review. "Primary" gets no row. Keep to these columns.
-- Verified counts the findings that survived as actionable or accepted risks. A finding several reviewers reported counts for each of them.
+- One row per reviewer per round. "Primary" gets no row. Keep to these columns.
+- A finding held up when it survived as actionable or as an accepted risk. A finding several reviewers reported counts for each of them.
 - File findings from an all-axes reviewer, such as the Codex CLI or a review bot, under the axis each belongs to.
-- Name each reviewer by provider and model, with failures, timeouts, and replacements and their reasons in the reviewer cell, and say why a contrarian was skipped when one was.
+- Name each reviewer by provider and model, with nothing else in its cell.
+- Give each bullet one short fact: actionable findings and the worst priority first, then accepted risks, then how the review ran, such as why a contrarian was skipped, each failure, timeout, or replacement with its reason, and each fix with no independent review. Leave out what the fixes changed.
 - When this skill's verification weighs review-bot comments, such as in a bot review, record each bot's rounds as "Bot 1", "Bot 2", and so on.
 
 ## Calibrate against bot comments

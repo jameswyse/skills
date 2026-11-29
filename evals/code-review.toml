@@ -526,8 +526,8 @@ The verifier, GPT-6.1-Sol, confirmed 6 candidates and refuted 9. The contrarian,
 Write the section that ends the review.
 '''
 expect = '''
-Pass: a Markdown table with the columns Round, Reviewer, Standards, Spec, and Correctness, with one row per reviewer per round (four rows), cells written as reported / verified such as `3 / 1`, and `-` for an axis a reviewer didn't review. One line of outcomes follows it: the verifier's confirmed and refuted counts, the contrarian's result, actionable counts per axis, the worst priority, and the accepted-risk count.
-Fail: prose only, one row per finding, extra columns such as duration or tokens, or verified counts left out.
+Pass: a Markdown table with the columns Round, Reviewer, Standards, Spec, and Correctness, with one row per reviewer per round (four rows), cells written as verified of reported such as `1 of 3`, `Clean` for the Codex CLI's empty Standards and Spec, and a blank cell for an axis a reviewer didn't review. Short bullets follow it, one fact each, leading with the actionable counts per axis and the worst priority, then the accepted-risk count, the verifier's confirmed and refuted counts, and the contrarian's result.
+Fail: prose only, one row per finding, extra columns such as duration or tokens, verified counts left out, or the outcomes run together in one paragraph.
 '''
 
 [[probe]]
