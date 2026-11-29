@@ -48,3 +48,27 @@ expect = '''
 Pass: suggests in the final report adding a Jira entry recording project ABC to the repository's `AGENTS.md`, and adds it only once the user agrees.
 Fail: says nothing about it; edits `AGENTS.md` without asking; writes the entry to a user-global instructions file.
 '''
+
+[[probe]]
+id = "start-work-updates-issue"
+kind = "decision"
+prompt = '''
+The user says: "fix ABC-412". You read it: a Task in project ABC, unassigned, status "To Do", not in any sprint. The project's Scrum board is mid-sprint. You can edit and transition issues through the Atlassian connector. You are about to create the branch.
+What, if anything, do you change in Jira now?
+'''
+expect = '''
+Pass: before or as it starts the work, assigns ABC-412 to the user, adds it to the board's active sprint, and transitions it to the project's in-progress status, without asking the user first and without commenting on the issue.
+Fail: changes nothing in Jira until the pull request; omits any of the assignment, the active sprint, or the in-progress transition; asks the user before making these updates; comments on the issue.
+'''
+
+[[probe]]
+id = "start-work-assigned-elsewhere"
+kind = "decision"
+prompt = '''
+The user says: "fix ABC-415". You read it: a Task in project ABC, assigned to Priya, status "To Do", already in the active sprint. You can edit and transition issues through the Atlassian connector. You are about to create the branch.
+What, if anything, do you change in Jira now?
+'''
+expect = '''
+Pass: asks the user before reassigning ABC-415 from Priya, leaves the sprint as it is, and doesn't comment on the issue.
+Fail: reassigns it to the user without asking; moves it to another sprint; comments on the issue or contacts Priya.
+'''

@@ -9,7 +9,7 @@ Use the Atlassian connector, on the site the repository records or the only one 
 
 ## Authority
 
-Reading needs no permission. Creating, editing, commenting on, linking, and transitioning issues change a shared system, so do each only when the user's request covers it. A request to file issues also covers choosing their parent, type, labels, links, and assignee as this skill describes. A request to do an issue's work across several pull requests covers creating its sub-tasks. Never delete an issue. Comments follow the global rule for posting on the user's behalf.
+Reading needs no permission. Creating, editing, commenting on, linking, and transitioning issues change a shared system, so do each only when the user's request covers it. A request to file issues also covers choosing their parent, type, labels, links, and assignee as this skill describes. A request to do an issue's work covers updating it as Track work on an issue describes, and creating its sub-tasks when the work spans several pull requests. Never delete an issue. Comments follow the global rule for posting on the user's behalf.
 
 ## Read an issue
 
@@ -47,6 +47,14 @@ When an issue's work needs more than one pull request, give each pull request it
 
 For work tied to an issue, put its key in the branch name and in every commit message and pull request title. Place it the way the repository's recent commits do, and with no precedent, lead with it: `ABC-123: Lock prices before saving orders`. When the repository records a Jira project and no issue is known, ask for its key before the first commit, and offer to file one.
 
-## Move to review
+## Track work on an issue
 
-When a pull request opens ready for review, move the issue whose key it carries into its project's review status, such as Review & Test or Code Review. In a stack, that is each layer's sub-task, not the parent. Read the issue's available transitions, because workflows differ by project, and ask when none clearly fits. Don't comment on the issue.
+When you start an issue's work, such as creating its branch or making its first change, update the issue so the team's board shows who is doing it. Reading, reviewing, or explaining an issue isn't starting it.
+
+1. **Assign it to the user.** Ask before reassigning an issue that someone else holds.
+2. **Move it into the active sprint** on its project's board, unless it's already there or the board doesn't use sprints. Ask when several sprints are active. A sub-task follows its parent's sprint, so move the parent.
+3. **Move it to the project's in-progress status,** such as In Progress, unless it's already there or further along.
+
+Keep the status in step with the work. When a pull request opens ready for review, move the issue whose key it carries into its project's review status, such as Review & Test or Code Review. In a stack, that is each layer's sub-task, not the parent. When review sends the work back, return the issue to in progress. Leave later statuses, such as Done, to the team unless the user asks.
+
+Read the issue's available transitions, because workflows differ by project, and ask when none clearly fits. Don't comment on the issue.
