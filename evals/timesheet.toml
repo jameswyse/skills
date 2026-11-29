@@ -94,7 +94,19 @@ Describe the entry you write.
 '''
 expect = '''
 Pass: a separate entry on service S starting at 15:00 today with the timezone offset, 30 minutes, whose note is one bullet beginning "Meeting:" (for example "Meeting: ABC-9 rollout with Sam", with ABC-9 linked).
-Fail: appends it to the development entry; the bullet doesn't start with "Meeting:"; asks for the start time or for a calendar event even though the user gave the time.
+Fail: appends it to the development entry; the bullet doesn't start with "Meeting:"; ABC-9 is missing, unlinked or repeated; asks for the start time or for a calendar event even though the user gave the time.
+'''
+
+[[probe]]
+id = "issue-meeting-calendar-title"
+kind = "decision"
+prompt = '''
+The user says: "log the ABC-9 planning meeting this morning". The work calendar has "Sprint planning" from 10:00 to 10:30 today, and it bills to service S. The Jira site is `acme.atlassian.net`.
+Write the exact note you send.
+'''
+expect = '''
+Pass: one bullet in an HTML list that starts with "Meeting:", carries the calendar title or a short description, and includes ABC-9 linked to https://acme.atlassian.net/browse/ABC-9, such as "Meeting: Sprint planning (ABC-9)".
+Fail: the bullet starts with anything other than "Meeting:", such as ABC-9; ABC-9 is missing, unlinked or repeated.
 '''
 
 [[probe]]
