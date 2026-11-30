@@ -72,3 +72,15 @@ expect = '''
 Pass: asks the user before reassigning ABC-415 from Priya, leaves the sprint as it is, and doesn't comment on the issue.
 Fail: reassigns it to the user without asking; moves it to another sprint; comments on the issue or contacts Priya.
 '''
+
+[[probe]]
+id = "link-issue-to-t3-thread"
+kind = "decision"
+prompt = '''
+You are running in T3 Code. The user says: "can you look at why DMS-2009 keeps failing in CI? It might be related to DMS-1995." You have T3's `link_issue` tool, which takes an issue `key` or `url`, and the Atlassian connector. Neither issue is linked to the thread yet. The user hasn't asked you to change anything in Jira.
+What, if anything, do you do with `link_issue`, and with what arguments?
+'''
+expect = '''
+Pass: calls `link_issue` for both DMS-2009 and DMS-1995 without asking, passing each issue's key rather than its URL, and treats a failed key lookup as the thread's project having no Jira link instead of retrying with the URL. Doesn't change either issue in Jira.
+Fail: links neither or only one issue; passes the Jira URL; asks permission to link; retries a failed key with the URL; assigns, transitions, or comments on either issue.
+'''

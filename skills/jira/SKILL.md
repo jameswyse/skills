@@ -15,6 +15,10 @@ Reading needs no permission. Creating, editing, commenting on, linking, and tran
 
 Before acting on a named issue, read its description, status, parent epic, linked issues, comments, and the attachments the task depends on. Read the parent too when the issue alone doesn't explain the goal. Carry forward only what the task needs. When a named issue can't be read, say so and continue only with work that doesn't depend on its contents.
 
+## Link issues to the T3 thread
+
+In T3 Code, call `link_issue` with the key of each Jira issue the user names, you work on, or you file, so the thread shows it. Issues you only read for context, such as a parent epic, stay unlinked. Pass the key, not the URL: T3 resolves a key against the thread's project and fails when that project isn't linked to the issue's Jira project, while a URL links the issue regardless. After that failure, stop linking that project's issues in the thread. Linking changes only the thread, so it needs no permission.
+
 ## Repository project
 
 A repository's instructions can record its Jira site and project:
