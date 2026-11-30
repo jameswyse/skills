@@ -137,11 +137,12 @@ Cells show findings that held up, of those reported. Clean means none reported, 
 ```
 
 - One row per reviewer per round. "Primary" gets no row. Keep to these columns.
+- Put a blank line before the legend, or GitHub renders it as a table row.
 - A finding held up when it survived as actionable or as an accepted risk. A finding several reviewers reported counts for each of them.
 - File findings from an all-axes reviewer, such as the Codex CLI or a review bot, under the axis each belongs to.
 - Name each reviewer by provider and model, with nothing else in its cell.
 - Give each bullet one short fact: actionable findings and the worst priority first, then accepted risks, then how the review ran, such as why a contrarian was skipped, each failure, timeout, or replacement with its reason, and each fix with no independent review. Leave out what the fixes changed.
-- When this skill's verification weighs review-bot comments, such as in a bot review, record each bot's rounds as "Bot 1", "Bot 2", and so on.
+- Record a review bot's rounds as "Bot 1", "Bot 2", and so on.
 
 ## Calibrate against bot comments
 
