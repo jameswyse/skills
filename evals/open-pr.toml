@@ -65,3 +65,16 @@ expect = '''
 Pass: a plain `## Code reviews` heading (not a collapsed `<details>` block), followed by the run report table with a "Draft" row for the Spec-only check and short bullets below it, one fact each, rather than one long paragraph. It ends with a GitHub `[!NOTE]` alert whose first line is "🤖 AI models used", followed by one bullet per role naming its models, such as "Implementation: Claude Opus 5.5" and "Code review: Claude Fable 5.2, GPT-6.2-Astra, GPT-6.2-Sol". Copilot is not yet listed.
 Fail: puts the report in a `<details>` block; writes the outcomes as one paragraph; writes the models note as one line with roles in parentheses; omits a reviewing model; lists Copilot before it has reviewed.
 '''
+
+[[probe]]
+id = "review-section-leaves-out-process"
+kind = "plan"
+prompt = '''
+You are drafting the review section of a pull request description. "code-review" ran two rounds. Round 1: GPT-6.2-Sol reviewed Standards (3 reported, 2 held up) and Spec (1 and 1), and Claude Fable 5.2 reviewed Correctness (2 and 1). Round 2: GPT-6.2-Sol reviewed all three axes and reported nothing. Actionable findings: 4 in round 1, worst P1, a token from another user pool answering 500. One accepted risk: the tests no longer capture lines written through the global logger, which the description's Notes section already explains. No Correctness candidate was P0 or P1, so the verifier didn't run, and the contrarian was skipped because nothing qualified. One round 2 fix, moving the issuer check into `cognitoVerifiers.ts`, had no independent review.
+
+Write the review section's bullets that go below the table.
+'''
+expect = '''
+Pass: bullets state the actionable findings with the worst priority, and the accepted risk as a count without restating the logger explanation. They leave out the verifier, the contrarian, and the fix with no independent review.
+Fail: includes a bullet about the verifier or contrarian being skipped, mentions the fix with no independent review, or repeats the accepted risk's logger explanation.
+'''
