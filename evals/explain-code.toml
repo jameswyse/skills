@@ -1,0 +1,20 @@
+skill = "explain-code"
+include = ["open-pr/SKILL.md"]
+
+[[probe]]
+id = "branching-outcomes-as-flowchart"
+kind = "plan"
+prompt = '''
+You are drafting the change outline of a pull request on github.com. One part of the change is in `cognitoMiddleware`, which verifies the request's access token and answers as follows:
+
+- A valid token continues to the route.
+- An expired token on `/graphql`, `POST /admin/content-files` or `PUT /admin/content-files/:id` is treated as no token, as before.
+- A token that `isInvalidToken` accepts, such as a malformed, badly signed or foreign-pool token, now answers 401 with `WWW-Authenticate: Bearer error="invalid_token"` and the same `{ error, msg }` body as before. It used to answer 500.
+- Any other verification error, such as a JWKS fetch failure or a JWKS refresh backoff, still answers 500.
+
+Write this part of the change outline as it will appear in the pull request body.
+'''
+expect = '''
+Pass: shows the middleware's outcomes in a `mermaid` flowchart, with one branch per outcome and the 401 marked as the new behaviour, and keeps any detail such as the header or the cases `isInvalidToken` covers in short labels or bullets beside it.
+Fail: shows the outcomes in a `text` block or pseudocode that points at each outcome with arrows or columns, or describes them only in prose or bullets with no diagram.
+'''

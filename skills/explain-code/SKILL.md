@@ -8,9 +8,9 @@ Before answering how code behaves, read the code that decides the answer, follow
 
 Use a visual when the user requests one or it clarifies code structure, flow, or a change. For a simple fact, lookup, or change best explained in a sentence, answer in prose and stop. Loading this skill does not require a diagram or HTML file.
 
-When a visual helps, skip the preamble and pick the smallest view that makes the key point clear.
+When a visual helps, skip the preamble and pick the smallest view that makes the key point clear. Choose the view by the shape the reader has to follow:
 
-- Show logic or an algorithm as pseudocode:
+- Show steps inside one function, where order, loops, or early returns are the point, as pseudocode:
 
 ```text
 on(save)
@@ -20,7 +20,7 @@ on(save)
   return fresh result
 ```
 
-- Show runtime control flow as a call tree:
+- Show which function calls which as a call tree:
 
 ```text
 submitForm
@@ -48,7 +48,18 @@ src/
 └── transport/      # sends API requests
 ```
 
-- Show component interaction, control flow, or data flow with Mermaid:
+- Show branches that end in different outcomes, such as responses, states, or error paths, as a Mermaid flowchart. A text block that points at outcomes with `->` or lines them up in columns is a flowchart drawn by hand, so draw it in Mermaid:
+
+```mermaid
+flowchart TD
+    Webhook --> Signature{signature valid?}
+    Signature -->|no| Reject["401"]
+    Signature -->|yes| Seen{event already handled?}
+    Seen -->|yes| Ignore["200, no work"]
+    Seen -->|no| Handle[handle event] --> Done["200"]
+```
+
+- Show messages between components or services over time as a Mermaid sequence diagram:
 
 ```mermaid
 sequenceDiagram
@@ -123,4 +134,4 @@ function expandSkill(command: string): string {
 
 ### guidance
 
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
+Place each visual next to the short text it supports. Keep each line of a text view short enough to read without wrapping or scrolling. When a line needs a list of cases or a trailing note, move that detail into bullets under the view, or switch to the view that matches its shape. Quote a Mermaid label that contains parentheses, brackets, or quotes, such as `Reject["401 (was 500)"]`, because Mermaid fails to parse it unquoted. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
