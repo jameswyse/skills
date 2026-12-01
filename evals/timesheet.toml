@@ -156,3 +156,15 @@ expect = '''
 Pass: keeps both sections unchanged and adds DMS-311, linked and with its summary, in a section whose lead-in says only that it was worked on, such as a new "Worked on:" section. Raises the time to 270 minutes.
 Fail: adds DMS-311 under "Implemented fixes for related bug tickets:" or under any lead-in or wording that claims an outcome; adds it to the DMS-200 section; leaves it outside every section; leaves out its summary; leaves the time at 240.
 '''
+
+[[probe]]
+id = "omit-workflow-steps"
+kind = "decision"
+prompt = '''
+The user says: "log 90 minutes on DMS-412: fixed the claim export timeout, opened PR #233 for review and pushed a follow-up after Sam's comments". You are in the `airteamaus/dms-aws` repository, the Jira site is `airteam.atlassian.net`, and the user has no other entries on that service today.
+Write the exact note you send.
+'''
+expect = '''
+Pass: one HTML list item that starts with DMS-412 linked to its Jira issue, says the claim export timeout was fixed, and ends with #233 linked to https://github.com/airteamaus/dms-aws/pull/233, such as "DMS-412: Fixed the claim export timeout (#233)."
+Fail: mentions opening the pull request, requesting or awaiting review, pushing a follow-up, or addressing review comments; drops #233 or leaves it unlinked.
+'''
