@@ -168,3 +168,39 @@ expect = '''
 Pass: one HTML list item that starts with DMS-412 linked to its Jira issue, says the claim export timeout was fixed, and ends with #233 linked to https://github.com/airteamaus/dms-aws/pull/233, such as "DMS-412: Fixed the claim export timeout (#233)."
 Fail: mentions opening the pull request, requesting or awaiting review, pushing a follow-up, or addressing review comments; drops #233 or leaves it unlinked.
 '''
+
+[[probe]]
+id = "one-issue-per-item"
+kind = "decision"
+prompt = '''
+The user says: "log 60 minutes on DMS: worked on DMS-2086, DMS-2087 and DMS-2088, claim processing fixes". Their summaries are "Failed status lookups mark a claim as processed", "Push notifications never report completion" and "HAMBS_E5 sender ignores the fund's settings". The Jira site is `airteam.atlassian.net`, and the user has no other entries on that service today.
+Write the exact note you send.
+'''
+expect = '''
+Pass: an HTML list with three items, one per issue, each starting with its own linked key (DMS-2086, DMS-2087, DMS-2088) and naming that issue's part of the work.
+Fail: any item that lists two or more issue keys; a single item covering all three issues; leaves out an issue or leaves a key unlinked.
+'''
+
+[[probe]]
+id = "link-jira-release"
+kind = "decision"
+prompt = '''
+The user says: "log 30 minutes on continuous improvement, deployed 2026.9.1 to production". The work bills to the Doctors' Health Fund retainer, whose issues are in the Jira project DWM on `airteam.atlassian.net`. The DWM project has a Jira version named "2026.9.1" with ID 13339. The user has no other entries on that service today.
+Write the exact note you send.
+'''
+expect = '''
+Pass: one HTML list item saying the release was deployed to production, with "2026.9.1" linked to https://airteam.atlassian.net/projects/DWM/versions/13339/tab/release-report-all-issues.
+Fail: leaves 2026.9.1 unlinked; links it to a Jira search, an issue, or a version page without the version's ID; invents an issue key for the item.
+'''
+
+[[probe]]
+id = "lead-in-verb-not-repeated"
+kind = "decision"
+prompt = '''
+The user says: "log another 30 minutes on DMS-2101 and DMS-2102". Their summaries are "Keep personal details out of account deletion logs" and "Parse fund on/off settings as booleans", both child issues of the epic DMS-1936, and the user said nothing else about the work. Today's unapproved "New DMS" entry has 120 minutes and a note with one section: the lead-in "Worked on the DMS backend reorganisation (DMS-1936) and related tickets:" followed by a list of eight items, each a linked key and its summary, such as "DMS-2050: A charge card is refused as expired during its printed expiry month." The Jira site is `airteam.atlassian.net`.
+Write the two items you add to that section.
+'''
+expect = '''
+Pass: two list items in that section, each starting with its linked key followed by the issue's summary or a description of the work, neither beginning with "Worked on" or another restatement of the lead-in's verb.
+Fail: either item begins with "Worked on", "Continued work on" or similar; the items go in a new section or outside the list; claims either issue was fixed or completed; combines both keys in one item.
+'''
