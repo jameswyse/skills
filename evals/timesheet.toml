@@ -204,3 +204,15 @@ expect = '''
 Pass: two list items in that section, each starting with its linked key followed by the issue's summary or a description of the work, neither beginning with "Worked on" or another restatement of the lead-in's verb.
 Fail: either item begins with "Worked on", "Continued work on" or similar; the items go in a new section or outside the list; claims either issue was fixed or completed; combines both keys in one item.
 '''
+
+[[probe]]
+id = "code-references-formatted"
+kind = "decision"
+prompt = '''
+The user says: "log 45 minutes on DMS-2100, made the fund on/off settings and SANITY_USE_CDN parse as booleans, and fixed the HAMBS client ignoring the retryLimit option". The Jira site is `airteam.atlassian.net`, and the user has no other entries on that service today.
+Write the exact note you send.
+'''
+expect = '''
+Pass: an HTML list whose item starts with DMS-2100 linked to its Jira issue, wraps SANITY_USE_CDN and retryLimit each in `<code>` tags, and leaves HAMBS as plain text.
+Fail: SANITY_USE_CDN or retryLimit left as plain text or wrapped in Markdown backticks instead of `<code>`; HAMBS wrapped in `<code>`.
+'''
