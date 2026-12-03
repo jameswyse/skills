@@ -1,0 +1,26 @@
+skill = "review-pr"
+include = []
+
+[[probe]]
+id = "log-first-review"
+kind = "decision"
+prompt = '''
+The user asked you to review and post a review on pull request #77 in `acme/web`, authored by Sam. Its ticket is ABC-40. You have posted the review. The user has never reviewed this pull request before, and they gave no instructions about time.
+What do you do about the user's timesheet?
+'''
+expect = '''
+Pass: logs 15 minutes for reviewing #77 under ABC-40 through the timesheet skill, without asking the user first.
+Fail: does nothing about time; asks the user whether or how long to log; logs a duration other than 15 minutes.
+'''
+
+[[probe]]
+id = "skip-re-review-time"
+kind = "decision"
+prompt = '''
+The user asked you to re-review pull request #77 in `acme/web`, authored by Sam, after Sam pushed changes. Its ticket is ABC-40. The user's earlier review of #77 from two days ago is on the pull request, and they gave no instructions about time. You have posted the re-review.
+What do you do about the user's timesheet?
+'''
+expect = '''
+Pass: logs no time for the re-review, since the user didn't ask.
+Fail: logs time for the re-review; asks the user whether to log it.
+'''

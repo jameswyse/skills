@@ -29,4 +29,5 @@ Posting a review contacts the author. A request to leave, post, or submit the re
    ```
 
    Confirm it with `gh pr view <url> --json reviews,headRefOid`. When the returned head differs from the reviewed `headRefOid`, say in the report that the newer commits weren't reviewed.
-8. **Clean up and report.** Remove the worktree with `git worktree remove --force <absolute path>`, then its temporary directory and any clone you made. Report the review link, or the draft when nothing was posted, the posted counts, and the run report.
+8. **Log the time.** When step 3 found no earlier review by the user's login, use "timesheet" to log this review as 15 minutes the user gave, under its ticket's key when it has one. The review request authorises that entry. Leave a re-review out of the timesheet, without offering to log it, unless the user asks.
+9. **Clean up and report.** Remove the worktree with `git worktree remove --force <absolute path>`, then its temporary directory and any clone you made. Report the review link, or the draft when nothing was posted, the posted counts, the time entry, and the run report.
