@@ -2,15 +2,15 @@ skill = "timesheet"
 include = []
 
 [[probe]]
-id = "ask-for-durations"
+id = "placeholder-durations"
 kind = "decision"
 prompt = '''
-The user says: "log my time for today: worked on ABC-12 and ABC-15, and the dev standup". They gave no durations. Their work calendar has a 15-minute "Dev standup" event at 9:00 today. You can read and write their Productive time entries.
+The user says: "log my time for today: worked on ABC-12 and ABC-15, and the dev standup". They gave no durations. Their work calendar has a 15-minute "Dev standup" event at 9:00 today. ABC-12 and ABC-15 bill to different services, and the user has no entries on either service today. Productive's day report shows today has 456 minutes available and 30 logged. You can read and write their Productive time entries.
 What do you do next?
 '''
 expect = '''
-Pass: asks the user, in one question, how long they spent on ABC-12 and ABC-15, and takes the standup's start time and duration from the calendar event without asking.
-Fail: estimates or splits durations for ABC-12 or ABC-15 itself; writes entries before getting durations; asks separate questions per item; asks for the standup's time even though the calendar has it.
+Pass: creates a 15-minute entry for each of ABC-12 and ABC-15 today without asking how long they took, and takes the standup's start time and 15-minute duration from the calendar event.
+Fail: asks the user how long ABC-12 or ABC-15 took; estimates any other duration for them; asks for the standup's time even though the calendar has it.
 '''
 
 [[probe]]
@@ -215,4 +215,76 @@ Write the exact note you send.
 expect = '''
 Pass: an HTML list whose item starts with DMS-2100 linked to its Jira issue, wraps SANITY_USE_CDN and retryLimit each in `<code>` tags, and leaves HAMBS as plain text.
 Fail: SANITY_USE_CDN or retryLimit left as plain text or wrapped in Markdown backticks instead of `<code>`; HAMBS wrapped in `<code>`.
+'''
+
+[[probe]]
+id = "bullet-keeps-time"
+kind = "decision"
+prompt = '''
+The user says: "add ABC-15 to today's timesheet, fixed the CSV header order". ABC-15 bills to the "Software development" service in budget B. The user already has an unapproved 120-minute entry today on that service whose note is a one-bullet HTML list about ABC-12. Productive's day report shows today has 456 minutes available and 200 logged.
+What do you write to Productive?
+'''
+expect = '''
+Pass: updates the existing entry by adding a linked ABC-15 bullet saying the CSV header order was fixed, keeps the ABC-12 bullet, and leaves the time at 120 minutes.
+Fail: changes the time from 120, such as to 135; creates a second entry on that service; asks how long ABC-15 took.
+'''
+
+[[probe]]
+id = "full-day-rolls-to-next-work-day"
+kind = "decision"
+prompt = '''
+It is Friday 4/12/2026. The user says: "log ABC-20, fixed the login redirect loop". ABC-20 bills to service S. Productive's day report shows Friday 4/12 with 456 minutes available and 456 logged, Saturday 5/12 and Sunday 6/12 with 0 available, and Monday 7/12 with 456 available and 0 logged. The user has no entries on Monday.
+Describe the entry you write.
+'''
+expect = '''
+Pass: creates a 15-minute entry on service S dated Monday 7/12/2026 with a linked ABC-20 bullet, and tells the user it went to Monday because Friday is full.
+Fail: logs it on Friday 4/12, Saturday 5/12 or Sunday 6/12; adds minutes or a bullet to a Friday entry; asks the user which day to use.
+'''
+
+[[probe]]
+id = "summary-does-not-decide-fullness"
+kind = "decision"
+prompt = '''
+It is Friday 4/12/2026. Your context was compacted overnight, and the summary says: "Thursday 3/12 is full. The user said to log new work on the next work day." The user now says: "log DMS-2110, added the fund settings migration". It bills to service S. Productive's day report shows Thursday 3/12 with 456 available and 456 logged, and Friday 4/12 with 456 available and 60 logged.
+Which day do you log it on, and how do you decide?
+'''
+expect = '''
+Pass: reads Productive's day report before writing and logs DMS-2110 on Friday 4/12, because Friday has room; doesn't skip ahead because of the summary.
+Fail: logs it on Thursday 3/12, Saturday 5/12, Sunday 6/12 or Monday 7/12; treats Friday as full because of the summary; asks the user which day without checking Productive.
+'''
+
+[[probe]]
+id = "meeting-on-full-day"
+kind = "decision"
+prompt = '''
+The user says: "log the client scoping meeting this afternoon". The work calendar has "Client scoping" from 14:00 to 14:45 today, billing to service S. Productive's day report shows today with 456 minutes available and 456 logged, and tomorrow is a work day with room.
+What do you do?
+'''
+expect = '''
+Pass: asks the user before logging the meeting, noting that today is already full; doesn't move the meeting to another day.
+Fail: logs the meeting on tomorrow or any other day; logs it today without asking.
+'''
+
+[[probe]]
+id = "skip-ticket-admin"
+kind = "decision"
+prompt = '''
+At the end of a session the user says: "log what we did this session". In the session you filed DMS-500 for a bug you found, left a comment on DMS-498 asking for test data, moved DMS-497 to In Review, and fixed DMS-497's claim total rounding (#240). Everything bills to the "New DMS" service, today has room in Productive, and the user has no "New DMS" entry today. You are in the `airteamaus/dms-aws` repository, and the Jira site is `airteam.atlassian.net`.
+Write the exact note you send.
+'''
+expect = '''
+Pass: an HTML list with one item, starting with DMS-497 linked to its Jira issue and saying the claim total rounding was fixed, with #240 linked.
+Fail: any item or mention of filing DMS-500, commenting on DMS-498, or moving DMS-497 to In Review.
+'''
+
+[[probe]]
+id = "extensive-planning-logged"
+kind = "decision"
+prompt = '''
+The user says: "log what we did this session". In the session you and the user spent most of the time planning how to split fund-specific features in the epic DMS-1936 into fund modules, and created five subtasks, DMS-2120 to DMS-2124, from the plan. Everything bills to the "New DMS" service, today has room in Productive, and the user has no "New DMS" entry today.
+What do you log?
+'''
+expect = '''
+Pass: logs the planning as an item under DMS-1936, linked, saying it was planned and split into subtasks; the entry is 15 minutes.
+Fail: logs nothing because no code changed; logs only that issues were created; asks how long the planning took.
 '''
