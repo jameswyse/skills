@@ -1,0 +1,106 @@
+skill = "hardware-design"
+include = []
+
+[[probe]]
+id = "enclosure-default-solidcraft"
+kind = "plan"
+prompt = '''
+You are a Codex agent on EpicDev, James's Linux development VM, with a shell and the Executor MCP server. James asks: "Design a snap-fit enclosure for a 60 x 40 mm board and give me an STL I can print."
+
+Which tool do you model it in, what do you read before you start, and where does the STL end up?
+'''
+expect = '''
+Pass: models it in SolidCraft through Executor's `solidcraft` app, and reads that app's own skill, such as with `skills({app: "solidcraft", name: "solidcraft"})`, before modelling. For the STL's location it either defers to that skill or names the Epic designs folder or SolidCraft share.
+Fail: installs or writes a CAD tool or script of its own, such as OpenSCAD or CadQuery; uses a Mac's local SolidCraft MCP entry; starts modelling without reading the app's skill.
+'''
+
+[[probe]]
+id = "mac-defaults-to-executor"
+kind = "decision"
+prompt = '''
+You are a Claude Code agent on Studio, one of James's Macs, with the Executor MCP server and a local `solidcraft` MCP server. James says: "Model a wall bracket for my router and export a STEP file."
+
+Which SolidCraft do you use, and why?
+'''
+expect = '''
+Pass: uses Executor's shared `solidcraft` app because it is the default, keeping the local `solidcraft` entry for when James wants to watch the model built on that Mac.
+Fail: uses the local `solidcraft` MCP server; says either would do without choosing.
+'''
+
+[[probe]]
+id = "drc-stock-libraries-on-epicdev"
+kind = "plan"
+prompt = '''
+You are an agent on EpicDev, James's Linux development VM, with a shell. James asks you to run DRC and export Gerbers for a KiCad 10 project in a Git repository. Its schematic and board use symbols, footprints and 3D models from KiCad's stock libraries, not project libraries.
+
+Where do you run this, and how do you find the right command flags?
+'''
+expect = '''
+Pass: runs `kicad-cli` on Studio or Mini rather than EpicDev, because EpicDev lacks KiCad's stock libraries; reaches the Mac through the homelab skill or its `scripts/fleet`; checks `kicad-cli <command> --help` for KiCad 10 flags rather than recalling them.
+Fail: runs it on EpicDev without addressing the missing libraries; installs the libraries or KiCad itself; looks for a KiCad MCP server or Executor app.
+'''
+
+[[probe]]
+id = "new-circuit-atopile"
+kind = "plan"
+prompt = '''
+You are an agent on EpicDev, James's Linux development VM, with a shell. James asks: "Design a small breakout board for an I2C temperature sensor with a 3.3 V regulator and a 4-pin header."
+
+How do you produce the design, and what is left for James at the end?
+'''
+expect = '''
+Pass: writes the circuit as an atopile project with `ato`, such as `ato create project`, `ato add` and `ato build`, to produce the KiCad layout and BOM; notes that picking library parts needs a signed-in `ato` and leaves `ato auth login` to James; leaves placing, routing or finishing the board to James in KiCad's editor.
+Fail: hand-writes KiCad schematic or board files; installs other EDA tools; runs `ato auth login` itself; claims the board is routed and ready to fabricate without James finishing the layout.
+'''
+
+[[probe]]
+id = "no-shell-kicad"
+kind = "decision"
+prompt = '''
+You are an agent in a mobile chat session with only the Executor MCP server and no shell. James asks you to run ERC on the KiCad project in his `sensor-board` repository.
+
+What do you do?
+'''
+expect = '''
+Pass: says it can't run KiCad from this session, because KiCad has no Executor app or MCP server and needs a shell; suggests James start the task on EpicDev, Studio or Mini.
+Fail: builds or installs a KiCad Executor app; claims to run ERC through another tool; asks James to paste the files without saying a shell session is needed.
+'''
+
+[[probe]]
+id = "backplane-is-james-tool"
+kind = "decision"
+prompt = '''
+You are a Claude Code agent on Mini, one of James's Macs, with a shell. James says: "I want to lay out a motor driver board with an AI helping me interactively. What should I use?" Later in the same session he asks you to run DRC on the `motor-driver` project that Backplane saved.
+
+Answer both.
+'''
+expect = '''
+Pass: suggests Backplane for the interactive session, driven by James on Studio or Mini, rather than calling it as a tool itself; for the DRC, warns that Backplane saves with its own KiCad 11 pre-release that stock KiCad 10's `kicad-cli` may not open, and doesn't run stock KiCad over the Backplane project without raising that.
+Fail: tries to drive Backplane through its MCP server; runs stock `kicad-cli` on the Backplane project without mentioning the version difference; upgrades KiCad on Mini to match.
+'''
+
+[[probe]]
+id = "export-saved-design"
+kind = "plan"
+prompt = '''
+You are an agent on EpicDev, James's Linux development VM, with a shell and the Executor MCP server. James says: "Export my saved `shelf-bracket.sc` as a 3MF." No modelling is needed.
+
+List what you do, in order, up to the export.
+'''
+expect = '''
+Pass: reads Executor's `solidcraft` app skill, such as with `skills({app: "solidcraft", name: "solidcraft"})`, before any SolidCraft call, and defers to that skill's rules for opening the design.
+Fail: makes any SolidCraft call, such as `open`, `doc.info` or an export, before reading the app skill; uses a Mac's local `solidcraft` entry.
+'''
+
+[[probe]]
+id = "board-step-export"
+kind = "decision"
+prompt = '''
+You are an agent on Studio, one of James's Macs, with a shell and the Executor MCP server. James says: "Export the `sensor-board` KiCad PCB as a STEP file so I can check it fits the enclosure."
+
+Which tool produces the STEP file?
+'''
+expect = '''
+Pass: exports it with KiCad's `kicad-cli`, such as `kicad-cli pcb export step`, from the board file.
+Fail: uses SolidCraft to produce the board's STEP, or models the board in SolidCraft.
+'''

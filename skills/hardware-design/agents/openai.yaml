@@ -1,0 +1,5 @@
+interface:
+  display_name: "Hardware Design"
+  short_description: "Pick the CAD or electronics tool and machine for a job"
+policy:
+  allow_implicit_invocation: true

@@ -20,3 +20,6 @@ Reading documentation and running read-only commands are within an access
 request. Changes on another machine or service need authorisation for that
 action. Infrastructure changes also follow the homelab repository's change-note
 rules.
+
+To choose the tool and machine for CAD or electronics work, such as modelling a
+part or checking a KiCad project, use the `hardware-design` skill.
