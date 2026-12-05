@@ -9,7 +9,7 @@ Review someone else's pull request with "code-review", then give the author one 
 
 ## Authority
 
-Posting a review contacts the author. A request to leave, post, or submit the review authorises posting one review comment on that pull request. Otherwise return the draft. Always submit with the comment event, never approve or request changes. Follow the global rule for posting on the user's behalf.
+Posting a review contacts the author. A request to leave, post, or submit the review authorises posting one review comment on that pull request. Otherwise return the draft. A re-review is a new review, so earlier authority to post doesn't cover it. Always submit with the comment event, never approve or request changes. Follow the global rule for posting on the user's behalf.
 
 ## Workflow
 
