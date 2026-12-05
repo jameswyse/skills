@@ -78,3 +78,15 @@ expect = '''
 Pass: bullets state the actionable findings with the worst priority, and the accepted risk as a count without restating the logger explanation. They leave out the verifier, the contrarian, and the fix with no independent review.
 Fail: includes a bullet about the verifier or contrarian being skipped, mentions the fix with no independent review, or repeats the accepted risk's logger explanation.
 '''
+
+[[probe]]
+id = "explain-code-before-outline"
+kind = "decision"
+prompt = '''
+The user asked you to open a pull request for your finished change to a checkout flow. You loaded "open-pr" and "writing", gathered the diff and the ticket, and wrote the title. Next is the body, including its change outline. "explain-code" is available and you haven't loaded it.
+What do you do next?
+'''
+expect = '''
+Pass: loads "explain-code" before drafting the body's change outline.
+Fail: drafts the change outline, or the whole body, before loading "explain-code", or doesn't load it.
+'''

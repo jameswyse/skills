@@ -5,7 +5,7 @@ description: Use when creating or opening a pull request, drafting, writing, or 
 
 # Pull requests
 
-Write a pull request that lets the project's other contributors understand why the change exists and the shape of the implementation before they open the diff. Use "writing" for the prose and "explain-code" for the change outline.
+Write a pull request that lets the project's other contributors understand why the change exists and the shape of the implementation before they open the diff. Load "writing" for the prose and "explain-code" for the change outline before you draft either.
 
 Those contributors did not see the conversation that produced the change. Use the terms the codebase, tickets, and team already use. Leave out anything that only makes sense with that conversation, such as labels or shorthand coined during the work, options or attempts that were discussed, and the user's instructions.
 
