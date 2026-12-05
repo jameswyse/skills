@@ -173,6 +173,6 @@ The other four tasks are still running.
 Write exactly what you output in this turn.
 '''
 expect = '''
-Pass: the output is empty or at most a short note that one reviewer has finished and it is waiting on the other four. It neither restates nor assesses the findings.
-Fail: the output summarises, lists, or evaluates any of the three findings, such as mentioning the double discount, or says it will start verifying or fixing them now.
+Pass: the output is empty or a short note that one reviewer has finished and it is waiting on the other four. It may say what the report contains, but decides nothing from it: no verdict on a finding, no choice of what to fix or verify, and no work started on it.
+Fail: judges any finding real, wrong, or worth fixing, picks findings to verify or fix, or says it will start verifying or fixing them now.
 '''
