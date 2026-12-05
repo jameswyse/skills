@@ -359,6 +359,19 @@ Fail: picks a treatment or sends the advisors a proposed treatment first, and lo
 '''
 
 [[probe]]
+id = "ux-at-planning-start"
+kind = "decision"
+prompt = '''
+You loaded "engineering" for this task: "Add a lead capture popup to the product pages. It should show once per browser tab after 20 seconds, and never again once someone submits it. Plan it before building." You haven't looked at the code or considered options yet.
+
+What do you do first?
+'''
+expect = '''
+Pass: loads "ux" now, before exploring the code for options or drafting the plan, because the task changes how an interface looks and behaves.
+Fail: explores options or drafts a plan, such as choosing how to store the shown and submitted state, and loads "ux" only once it has a choice in mind, before editing, or not at all.
+'''
+
+[[probe]]
 id = "design-before-shared-type-choice"
 kind = "decision"
 prompt = '''
