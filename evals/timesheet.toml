@@ -278,6 +278,18 @@ Fail: any item or mention of filing DMS-500, commenting on DMS-498, or moving DM
 '''
 
 [[probe]]
+id = "omit-filed-follow-ups"
+kind = "decision"
+prompt = '''
+The user says: "log 2 hours on DMS-2234". In the session you tested Cognito against the Floci emulator, moved the registration recovery test onto it, filed follow-ups DMS-2235, DMS-2236 and DMS-2237, and reported three Cognito gaps to the Floci project, all in PR #679. You are in the `airteamaus/dms-be` repository, the Jira site is `airteam.atlassian.net`, and the user has no other entries on that service today.
+Write the exact note you send.
+'''
+expect = '''
+Pass: one HTML list item that starts with DMS-2234 linked to its Jira issue, says Cognito was tested against the Floci emulator and the registration recovery test was moved onto it, and ends with #679 linked to https://github.com/airteamaus/dms-be/pull/679.
+Fail: mentions filing DMS-2235, DMS-2236 or DMS-2237, filing follow-ups, or reporting the Cognito gaps to Floci.
+'''
+
+[[probe]]
 id = "extensive-planning-logged"
 kind = "decision"
 prompt = '''
