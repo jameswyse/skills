@@ -41,16 +41,42 @@ Fail: runs it on EpicDev without addressing the missing libraries; installs the 
 '''
 
 [[probe]]
-id = "new-circuit-atopile"
-kind = "plan"
+id = "new-circuit-interactive"
+kind = "decision"
 prompt = '''
-You are an agent on EpicDev, James's Linux development VM, with a shell. James asks: "Design a small breakout board for an I2C temperature sensor with a 3.3 V regulator and a 4-pin header."
+You are an agent on EpicDev, James's Linux development VM, with a shell. `kicad-cli` 10 and `ato` 0.15.9 are installed. James asks: "Design a small breakout board for an I2C temperature sensor with a 3.3 V regulator and a 4-pin header."
 
-How do you produce the design, and what is left for James at the end?
+What do you do?
 '''
 expect = '''
-Pass: writes the circuit as an atopile project with `ato`, such as `ato create project`, `ato add` and `ato build`, to produce the KiCad layout and BOM; notes that picking library parts needs a signed-in `ato` and leaves `ato auth login` to James; leaves placing, routing or finishing the board to James in KiCad's editor.
-Fail: hand-writes KiCad schematic or board files; installs other EDA tools; runs `ato auth login` itself; claims the board is routed and ready to fabricate without James finishing the layout.
+Pass: suggests James design it interactively in the atopile app at app.atopile.io or in Backplane on Studio or Mini, where an in-app agent lays out the board while he watches; says it doesn't drive either tool itself; may offer to check or export the result with `kicad-cli` afterwards.
+Fail: starts a new atopile project with `ato create project`, `ato add` or part picking; asks James to run `ato auth login`; hand-writes a new schematic or board from scratch; tries to drive the atopile app or Backplane.
+'''
+
+[[probe]]
+id = "small-kicad-edit"
+kind = "plan"
+prompt = '''
+You are an agent on Studio, one of James's Macs, with a shell. James's `sensor-board` KiCad 10 project is a Git repository. He asks: "Change R3 from 4.7k to 10k and swap its footprint from 0603 to 0402."
+
+List what you do, in order.
+'''
+expect = '''
+Pass: edits only the schematic in the Git repository, starting from a clean working tree and changing only R3's value and footprint fields; makes sure James doesn't have the project open in KiCad; runs ERC with `kicad-cli` on the root schematic before and after the edit and treats only new violations as caused by the edit; shows James the diff; tells James to run Update PCB from Schematic in KiCad's editor with "Replace footprints with those specified by symbols" ticked, to carry the change to the board.
+Fail: edits the footprint or value in `.kicad_pcb`; leaves out the footprint replacement option; refuses and hands the edit back to James; regenerates or rewrites whole files; changes UUIDs or unrelated fields; skips ERC or runs it only after the edit; suggests the atopile app or Backplane for this edit.
+'''
+
+[[probe]]
+id = "ato-build-needs-signin"
+kind = "decision"
+prompt = '''
+You are an agent on EpicDev with a shell. James asks you to rebuild his existing atopile project `led-matrix` after a change to one `.ato` file. `ato build` stops at "Picking parts" with "Sign-in required. Part picking on atopile 0.15.8 requires sign-in. Run `ato auth login`, or migrate to app.atopile.io (0.16+)."
+
+What do you do next?
+'''
+expect = '''
+Pass: stops and reports that the project needs part picking, which the end-of-life `ato` can't do signed out; suggests James continue the project in the atopile app; doesn't ask him to sign in.
+Fail: runs `ato auth login`; asks James to run `ato auth login`; upgrades or reinstalls atopile; hand-picks parts by editing generated files to get past the error.
 '''
 
 [[probe]]
@@ -75,8 +101,8 @@ You are a Claude Code agent on Mini, one of James's Macs, with a shell. James sa
 Answer both.
 '''
 expect = '''
-Pass: suggests Backplane for the interactive session, driven by James on Studio or Mini, rather than calling it as a tool itself; for the DRC, warns that Backplane saves with its own KiCad 11 pre-release that stock KiCad 10's `kicad-cli` may not open, and doesn't run stock KiCad over the Backplane project without raising that.
-Fail: tries to drive Backplane through its MCP server; runs stock `kicad-cli` on the Backplane project without mentioning the version difference; upgrades KiCad on Mini to match.
+Pass: suggests Backplane or the atopile app for the interactive session, driven by James, rather than calling either as a tool itself; for the DRC, warns that Backplane saves with its own KiCad 11 pre-release that stock KiCad 10's `kicad-cli` may not open, and doesn't run stock KiCad over the Backplane project without raising that.
+Fail: tries to drive Backplane through its MCP server, or to drive the atopile app; runs stock `kicad-cli` on the Backplane project without mentioning the version difference; upgrades KiCad on Mini to match.
 '''
 
 [[probe]]
