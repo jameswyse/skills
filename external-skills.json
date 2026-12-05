@@ -5,6 +5,9 @@
   "https://cli.sentry.dev": [
     "sentry-cli"
   ],
+  "floci-io/floci-cli": [
+    "floci"
+  ],
   "github/gh-stack": [
     "gh-stack"
   ],
