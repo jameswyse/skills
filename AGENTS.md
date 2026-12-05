@@ -5,4 +5,4 @@
 - Run `scripts/test-skills` for script changes.
 - Changes to skill text, probes, the global instructions and `external-skills.json` need no "code-review", because validation and the eval check them. Script changes still need one.
 - Run the sync script after all changes are completed and validated. When a change moves a skill from `external-skills.json` into this repository, run `scripts/setup-external-skills` first, because the sync script reports a conflict while the external copy is installed.
-- After skill changes are committed and pushed, run `scripts/update-fleet-skills` only when asked to update the fleet. It changes other machines. It reaches them through the homelab checkout's `scripts/fleet` itself, so it needs no "homelab" skill.
+- Once skill changes are validated and synced, commit them, push `master`, and run `scripts/update-fleet-skills` without asking. It rolls the pushed commit out to the other machines through the homelab checkout's `scripts/fleet`, so it needs no "homelab" skill.
