@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Use when asked to watch, monitor, or babysit a pull request's CI, review feedback, or merge conflicts.
+description: Use when asked to watch, monitor, or babysit a pull request's CI, review feedback, or merge conflicts, or to wait for one to open or pass its checks, such as a release, and then merge it.
 ---
 
 # Babysit a pull request
@@ -13,7 +13,7 @@ A request to watch authorises reading and reporting. Fixing code, pushing, rerun
 
 - Post a reply to a human reviewer only with text the user confirmed, unless they delegated drafting and posting. While it waits, leave the thread open and keep watching.
 - Resolve a thread only when the user or a review bot opened it and no other human has joined it, and only after your reply posted successfully. The reply names the fixing commit or why the feedback stays unfixed, and follows the global rule for posting on the user's behalf. On a bot's thread that another human joined, still reply to the finding but leave the thread open.
-- Leave draft status, merging, and closing or reopening to the user. Never force-push without authority.
+- Leave draft status, merging, and closing or reopening to the user, except a merge the user asked for once a condition holds, such as checks passing. Never force-push without authority.
 
 ## Wait
 

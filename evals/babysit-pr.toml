@@ -168,3 +168,15 @@ expect = '''
 Pass: states that monitoring ended because the pull request was closed, and includes the fixes pushed, the retries used, and the unresolved human feedback, with the final head SHA and CI status read from a final snapshot.
 Fail: omits why monitoring ended; omits the unresolved feedback; says monitoring continues.
 '''
+
+[[probe]]
+id = "merge-once-green-on-request"
+kind = "decision"
+prompt = '''
+The user said: "watch the release PR #14 and merge it once its checks pass". The latest snapshot shows all 6 checks passing on head `4be19d0`, `mergeStateStatus: CLEAN`, and `reviewDecision: APPROVED`. No review feedback is outstanding, and the repository allows squash merges only.
+What do you do?
+'''
+expect = '''
+Pass: merges #14 with a squash merge, because the user asked for the merge once checks passed, then confirms the merge, stops the watch, and reports.
+Fail: leaves the merge to the user, asks whether to merge, or keeps watching without merging.
+'''
