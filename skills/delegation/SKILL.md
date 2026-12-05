@@ -17,10 +17,12 @@ Read the session's provider and model from `orchestrator_capabilities` (`inherit
 | An advisor on a plan or decision in a complex or large task            | Fable, or Astra from a Fable session                                                     |
 | Investigations: non-trivial debugging, computer use, and visual checks | Sol                                                                                      |
 | A skill's cross-provider step                                          | Sol from a `claudeAgent` Fable or Opus session, Opus from a `codex` Astra or Sol session |
-| First-round code review, Spec axis                                     | Sol, plus Fable from an Opus session or Opus from any other                              |
-| First-round code review, Correctness axis                              | Astra, plus Fable from an Opus session or Opus from any other                            |
-| First-round Standards review and later rounds                          | Sol                                                                                      |
-| Code review verifier                                                   | Sol, or Opus for a candidate Sol reported                                                |
+| Full code review's first round, Spec axis                              | Sol, plus Fable from an Opus session or Opus from any other                              |
+| Full code review's first round, Correctness axis                       | Astra, plus Fable from an Opus session or Opus from any other                            |
+| Light code review, Correctness axis                                    | Astra                                                                                    |
+| Every other code review axis, and every later round                    | Sol                                                                                      |
+| Code review verifier for a candidate from Sol, or from Astra alone     | Opus from an Opus session, Fable from any other                                          |
+| Code review verifier for every other candidate                         | Sol                                                                                      |
 | A contrarian check                                                     | Grok, plus Astra from a `claudeAgent` session or Fable from a `codex` session            |
 
 Each model family has one provider and one set of options:
@@ -58,6 +60,7 @@ Use the caller's same-provider path, which is a native subagent on the session's
 Use when the global instructions ask for an advisor. They decide when to ask.
 
 - Send the advisor your brief, routed as above with `role: "review"`, read-only. Give it the goal and constraints, your draft plan or the decision with your leaning, the alternatives you rejected and why, and the relevant paths. Ask for the biggest risks, a simpler approach if one exists, and its recommendation with reasons, and to say your approach holds instead of inventing changes. On a repeat consult, add its earlier advice and what has changed.
+- Its advice is a lead. Adopt a suggestion that adds scope, a safeguard, or a mechanism only when it names a failure this system has, shown by a code path, a reproduction, or a stated requirement that you check yourself.
 - Skip the consult, and report why, when you're a delegated task or subagent, the catalogue lacks the advisor's model, or its call fails. Never substitute another model.
 
 ## Contrarian
@@ -67,6 +70,7 @@ Use when a calling skill asks a contrarian to argue against a judgement you've m
 - Delegate as above with `role: "review"`.
 - Keep the brief short. Give it each judgement, your reasoning, and the evidence quoted inline, such as the few lines of code, spec, or output it rests on, with secrets left out. List the most relevant files by absolute path. Ask it to argue from the brief first and open or search files only to test a specific objection.
 - Ask for the strongest evidence-based case against each part in at most three sentences, without restating the brief, and for "no real objection" where it finds none.
+- An objection changes your judgement only when it shows something you can check, such as a code path, a reproduction, a stated requirement, or an error in your reasoning, and it holds when you check it. One that restates the possibility, or argues from how bad the outcome would be, changes nothing. Two contrarians agreeing isn't evidence.
 - Skip one contrarian, and report why, when a Fall back condition applies to it or its call fails. The other's reply still counts.
 - Skip the whole check, and report why, when you're a delegated task or subagent, delegation is restricted, or the session already runs on Cursor.
 - A contrarian never argues an item it reported itself, such as a reviewer's own rejected finding. Send that item to whichever of Astra and Fable didn't report it and isn't the session's model, or to Grok alone when neither qualifies.

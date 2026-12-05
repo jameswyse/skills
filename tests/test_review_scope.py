@@ -133,6 +133,36 @@ class ReviewScopeTest(unittest.TestCase):
         self.assertEqual(second["round"], 2)
         self.assertEqual(second["from"], first["from"])
 
+    def test_scope_counts_the_lines_the_change_adds_and_removes(self) -> None:
+        self.write("kept.txt", "changed\n")
+        self.write("new.txt", "one\ntwo\n")
+
+        scope = self.scope()
+
+        self.assertEqual(scope["lines"], {"added": 3, "removed": 1})
+
+    def test_later_round_keeps_the_round_one_line_count_beside_the_current_one(self) -> None:
+        self.write("kept.txt", "first attempt\n")
+        first = self.scope()
+        self.write("fix.txt", "the fix\nand a guard\n")
+        second = self.scope("--packet", str(first["packet"]))
+        self.write("fix.txt", "the fix\nand a guard\nand another\n")
+
+        third = self.scope("--packet", str(first["packet"]))
+
+        self.assertEqual(first["round_one_lines"], {"added": 1, "removed": 1})
+        self.assertEqual(second["lines"], {"added": 3, "removed": 1})
+        self.assertEqual(third["round_one_lines"], {"added": 1, "removed": 1})
+        self.assertEqual(third["lines"], {"added": 4, "removed": 1})
+
+    def test_binary_file_is_left_out_of_the_line_count(self) -> None:
+        (self.repository / "image.bin").write_bytes(b"\x00\x01\x02")
+        self.write("kept.txt", "changed\n")
+
+        scope = self.scope()
+
+        self.assertEqual(scope["lines"], {"added": 1, "removed": 1})
+
     def test_text_that_is_not_utf8_reaches_the_diff_unchanged(self) -> None:
         (self.repository / "kept.txt").write_bytes("caf\u00e9\n".encode("latin-1"))
 
@@ -183,6 +213,7 @@ class ReviewScopeTest(unittest.TestCase):
 
         self.assertNotEqual(second["from"], first["from"])
         self.assertNotIn("main-only.txt", Path(second["diff"]).read_text())
+        self.assertEqual(second["lines"], second["round_one_lines"])
         self.assertIn("+committed", Path(second["diff"]).read_text())
 
     def test_diff_ignores_color_and_external_diff_configuration(self) -> None:

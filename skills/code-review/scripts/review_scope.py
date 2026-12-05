@@ -115,6 +115,16 @@ def snapshot_working_tree(environment: dict[str, str]) -> str:
         return git("write-tree", environment=environment).strip()
 
 
+def line_counts(start: str, end: str, environment: dict[str, str]) -> dict[str, int]:
+    added = removed = 0
+    for entry in git(*PLAIN_DIFF, "--numstat", start, end, environment=environment).splitlines():
+        added_lines, removed_lines, _ = entry.split("\t", 2)
+        if added_lines != "-":
+            added += int(added_lines)
+            removed += int(removed_lines)
+    return {"added": added, "removed": removed}
+
+
 def freeze(base: str | None, packet: Path | None) -> dict[str, object]:
     previous = None
     if packet:
@@ -137,6 +147,7 @@ def freeze(base: str | None, packet: Path | None) -> dict[str, object]:
     commits = git("log", "--oneline", "--no-color", "--no-show-signature", f"{start}..HEAD")
     (packet / "commits.txt").write_text(commits)
 
+    lines = line_counts(start, tree, snapshot_store)
     scope: dict[str, object] = {
         "packet": str(packet),
         "base": base_ref,
@@ -145,6 +156,8 @@ def freeze(base: str | None, packet: Path | None) -> dict[str, object]:
         "tree": tree,
         "round": previous["round"] + 1 if previous else 1,
         "changed_files": len(changed_files.splitlines()),
+        "lines": lines,
+        "round_one_lines": previous["round_one_lines"] if previous else lines,
         "commits": len(commits.splitlines()),
         "diff": str(packet / "scope.diff"),
         "dirty_submodules": submodules_with_uncommitted_changes(),

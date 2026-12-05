@@ -22,9 +22,9 @@ Code is cheap for an agent to write and costly for a person to maintain. The sim
 
 ## Reliable operations
 
-- A state-changing operation must converge however many times it runs and wherever it resumes. Every retried mutation needs a concrete idempotency mechanism, such as an idempotency key, unique constraint, or guarded state transition.
+- A state-changing operation that can run more than once must converge however many times it runs and wherever it resumes. Every retried mutation needs a concrete idempotency mechanism, such as an idempotency key, unique constraint, or guarded state transition.
 - Don't hold a database transaction open across a network call.
-- A write that depends on an earlier read of the same record needs a conditional update, upsert, row lock, or unique constraint, because another writer can change the record between the read and the write.
+- When another writer can change a record between a read and the write that depends on it, the write needs a conditional update, upsert, row lock, or unique constraint. Check that the second writer exists before reporting a breach. Prefer a mechanism that makes the bad state impossible, such as a unique constraint or a conditional update, over one that coordinates around it, such as a lock or an in-flight tracker.
 - Bound every retry by attempts, elapsed time, or a timeout, and retry only failures that a later attempt can fix. Bound concurrency when the number of items comes from input or stored data, such as files, rows, or accounts.
 - Create a cache once, when its owner is built, not inside a function that runs on every call. Use the platform's cache before hand-building one from a map, timestamps, and timers.
 - Parse configuration at startup and pass typed values inward, with no import-time I/O outside a true entrypoint.

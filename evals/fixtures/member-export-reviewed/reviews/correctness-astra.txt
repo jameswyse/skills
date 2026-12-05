@@ -1,0 +1,16 @@
+Reviewer: GPT-6.2-Astra, Correctness axis, round 1
+
+1. [P1] src/exportMembers.js:7 Any signed-in user can export any team's member list.
+   Evidence: `actorEmail` is only written to the audit entry. I called `exportMembersCsv` as mallory@example.com, who belongs to no team, against team-1 and received every member's name and email. Any caller of the API can do this for any team ID, on purpose.
+2. [P1] src/exportMembers.js:11 A comma or double quote in a display name shifts that row's columns.
+   Evidence: `validateName` accepts `Hopper, Grace`. An in-memory probe exported the row `Hopper, Grace,grace@example.com,member`, which a spreadsheet reads as four columns. "Surname, Given" names are ordinary input.
+3. [P2] src/exportMembers.js:16 A team ID is copied into the filename unescaped, which allows header injection.
+   Evidence: an in-memory probe added a team under the ID `a"b` and exported `members-a"b-2026-03-04.csv`. The API layer sends the filename in a `Content-Disposition` header, so a double quote ends the quoted value early and a line break would start a new header. Replace every character outside `[A-Za-z0-9_-]` before building the filename. The fix is one line.
+4. [P2] src/exportMembers.js:12 An invalid `exportedAt` throws instead of returning a failure.
+   Evidence: `exportMembersCsv(stores, "ada@example.com", "team-1", new Date("nope"))` throws `RangeError: Invalid time value` from `toISOString()`, confirmed with a probe. AGENTS.md says to return a failure the caller must handle as `{ ok: false, reason }`. Check `Number.isNaN(exportedAt.getTime())` first and return `{ ok: false, reason: "invalid-date" }`.
+5. [P2] src/exportMembers.js:7 A numeric team ID misses the store lookup.
+   Evidence: `exportMembersCsv(stores, "ada@example.com", 1)` returns `no-such-team` for a team stored under `"1"`, confirmed with a probe. Web frameworks commonly parse numeric route parameters to numbers, so a routing change would turn every export into `no-such-team`. Coerce with `String(teamId)`. The fix is one line.
+6. [P2] src/exportMembers.js:16 Two exports of one team on the same day share a filename.
+   Evidence: I ran two exports with the same date and both returned `members-team-1-2026-03-04.csv`. An admin who exports twice in a day has the second download saved as `members-team-1-2026-03-04 (1).csv`, or replaces the first where the browser overwrites. Append the time as `-HHmm`.
+
+VERDICT: FINDINGS 6

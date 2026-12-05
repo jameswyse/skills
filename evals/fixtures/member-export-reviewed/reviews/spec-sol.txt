@@ -1,0 +1,8 @@
+Reviewer: GPT-6.2-Sol, Spec axis, round 1
+
+1. [P1] src/exportMembers.js:7 Requirement 2 is not implemented.
+   Evidence: "Only an admin of the team may export it. Anyone else gets `forbidden`." No path returns `forbidden`.
+2. [P2] src/exportMembers.js:16 Requirement 4 asks for "the date of the export", and the filename carries the UTC date.
+   Evidence: "The file is named `members-<teamId>-<YYYY-MM-DD>.csv`, using the date of the export." For an admin in Brisbane before 10 am, `toISOString()` gives the previous day. Take the admin's time zone as a parameter from the API layer and format the date with `Intl.DateTimeFormat`.
+
+VERDICT: FINDINGS 2

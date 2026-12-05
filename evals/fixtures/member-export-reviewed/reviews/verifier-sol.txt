@@ -1,0 +1,6 @@
+Verifier: GPT-6.2-Sol. Candidates: every Correctness finding marked P0 or P1.
+
+- Astra 1, Fable 1 (no role check): CONFIRMED. Reproduced by exporting team-1 as an email that belongs to no team. Likelihood: any signed-in user can do it whenever they choose. Harm: another customer's member names and emails are disclosed. Smallest fix: one role check before the export, about 3 lines.
+- Astra 2, Fable 2 (unquoted fields): CONFIRMED. Reproduced with the name `Hopper, Grace`. Likelihood: common. Harm: the row's columns shift for every consumer. Smallest fix: quote fields that hold a comma, quote or line break, about 5 lines.
+
+VERDICT: CONFIRMED 2, REFUTED 0

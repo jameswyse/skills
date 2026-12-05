@@ -1,0 +1,8 @@
+Reviewer: Claude Fable 5.2, Correctness axis, round 1
+
+1. [P0] src/exportMembers.js:7 The export never checks the actor's role, so any signed-in user reads another customer's member names and emails.
+   Evidence: nothing reads `roleOf`. A call with an email that belongs to no team returns `ok: true` and the full CSV. The trigger is any signed-in user choosing a team ID, and the result is another customer's personal data.
+2. [P1] src/exportMembers.js:11 Fields are joined without CSV quoting, so a name with a comma or a double quote breaks its row.
+   Evidence: `validateName` only refuses control characters and names over 80 characters. `O'Neil, "Bill"` exports as `O'Neil, "Bill",bill@example.com,member`. Names with commas are common, and every consumer of the file misreads the row.
+
+VERDICT: FINDINGS 2

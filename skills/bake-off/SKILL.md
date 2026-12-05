@@ -64,7 +64,7 @@ Compare the designs on the same criteria: caller knowledge and interface size, d
 
 Unless the choice is clear and cheap to undo, or you wrote the designs yourself for a small choice, run the contrarian check on your pick, as the Contrarian section of "delegation" describes. Its brief holds the problem space, each design with its usage example or representative operation and main trade-offs, and your comparison. In a run you started, when an advisor will review the same decision, send the advisor that brief instead, and run the contrarian check only if the consult is skipped or fails.
 
-Recommend one design and say why it wins. Propose a hybrid when it combines compatible strengths without adding to what callers know or keeping two competing paths. Don't stop at a menu of options.
+Recommend one design and say why it wins. Between designs that meet the stated requirements, prefer the one with the least total complexity, and don't count a strength that serves a requirement nobody stated, such as scale, flexibility, or a failure the system doesn't have. Propose a hybrid when it combines compatible strengths without adding to what callers know or keeping two competing paths. Don't stop at a menu of options.
 
 A finished bake-off replaces the engineering skill's pause rule for a stored data shape that isn't public. Writing a schema or migration is a two-way door, and running it on production data is a one-way door.
 

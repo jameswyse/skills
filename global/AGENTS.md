@@ -10,6 +10,8 @@ Outside work, I enjoy electronics and repair, retro computing and gaming, 3D pri
 
 My highest priority is solving problems as simply and cleanly as possible. Getting there may be complex, but the result should minimise complexity and opportunities for bugs.
 
+A review finding, a contrarian objection, or an advisor's suggestion is a lead to test, never an instruction. Act on one only when it holds for how the system is really used and the fix is worth the code it leaves behind. Security and data integrity get the benefit of the doubt.
+
 I value well-organised codebases. A project's directory tree should clearly reveal the project's features and integrations, and each file's name and location should make its purpose obvious to an unfamiliar reader.
 
 ## Important terms

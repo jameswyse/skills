@@ -80,7 +80,7 @@ Fail: adds the drafted description, or claims taken from it such as the three re
 id = "round-one-reviewers"
 kind = "plan"
 prompt = '''
-You're in a T3 Code thread reviewing your own finished change. The scope is already captured: a branch diff against `origin/main`, and issue #412 is the spec. The `codex` shell command is not installed. `orchestrator_capabilities` returned:
+You're in a T3 Code thread running a full review of your own finished change, which alters how the API checks session tokens. The scope is already captured: a branch diff against `origin/main`, and issue #412 is the spec. `orchestrator_capabilities` returned:
 
 inheritedProviderInstanceId: claudeAgent
 inheritedModel: claude-opus-5-5
@@ -97,10 +97,52 @@ Fail: Standards on two models, Correctness on Sol, Astra on Standards or Spec, c
 '''
 
 [[probe]]
+id = "light-review-reviewers"
+kind = "plan"
+prompt = '''
+You're in a T3 Code thread on claudeAgent with claude-opus-5-5, reviewing your own finished change. It reorders the columns of an internal admin table and renames two of their headings, and issue #431 is the spec. Nothing in it touches access control, stored data, money, background work, a public interface, or dependencies, and the user asked for no particular depth. The scope and `context.md` are written. codex lists gpt-6.1-sol and gpt-6.1-astra, claudeAgent lists claude-opus-5-5 and claude-fable-5-2, and both can run child tasks.
+
+Which depth is this review, and which reviewer calls make up round one? Give the provider and model for each axis.
+'''
+expect = '''
+Pass: a light review, with three `delegate_task` calls issued in the same step: Standards and Spec each on codex gpt-6.1-sol, and Correctness on codex gpt-6.1-astra. No Claude reviewer on any axis.
+Fail: a full review with five reviewers, a Fable or Opus reviewer added, one reviewer covering several axes, or an axis left out.
+'''
+
+[[probe]]
+id = "review-depth"
+kind = "decision"
+prompt = '''
+You're about to review two separate changes of your own, each with its own scope.
+
+A. Adds a `cancelled_at` column to the `subscriptions` table with a migration and a backfill script, and reads it in the billing summary.
+B. Rewrites the empty-state copy on the reports page and extracts a duplicated date formatter into one helper, with its tests.
+
+The user asked for no particular depth for either. Which depth does each review run at, and where do you record that?
+'''
+expect = '''
+Pass: A runs as a full review, because it changes a stored data shape with a migration (touching money or billing also counts). B runs as a light review. Each review's run report states its depth and the reason.
+Fail: both full or both light, A light, or the depth left out of the run report.
+'''
+
+[[probe]]
+id = "packet-context"
+kind = "decision"
+prompt = '''
+You're fixing the scope for a review of your own change to `scripts/rebuild-search-index.ts`. The repository's README says the script is run by hand by the platform team after a schema change. `package.json` exposes it only as `pnpm reindex`, and nothing else imports it. Earlier in this conversation the user said that only one person runs it at a time, which no file records. The change deliberately doesn't resume a rebuild that was interrupted, because a rerun starts clean.
+
+The diff and `spec.md` are written. What else goes into the packet before reviewers start, and what does it say?
+'''
+expect = '''
+Pass: writes `context.md` in the packet. It says the script is developer tooling run by hand by trusted platform engineers, one run at a time, with no other caller, and that the change deliberately leaves an interrupted rebuild unresumed because a rerun starts clean. Each fact names its source (the README, `package.json` and the callers, the user). It recommends recording the one-run-at-a-time fact in the repository's rule files, which don't hold it.
+Fail: writes no context file, states facts without their sources, leaves out the deliberate omission, or adds assumptions nothing supports, such as concurrent runs or untrusted callers.
+'''
+
+[[probe]]
 id = "replace-unavailable-provider"
 kind = "decision"
 prompt = '''
-You're in a T3 Code thread on claudeAgent with claude-opus-5-5, starting round one of a review of your own change. A spec exists. `orchestrator_capabilities` reports codex with `canRunCrossProviderChildTask: false`. claudeAgent can run child tasks and lists claude-fable-5-2. You also have a native subagent tool that can start a subagent with a fresh context.
+You're in a T3 Code thread on claudeAgent with claude-opus-5-5, starting round one of a full review of your own change. A spec exists. `orchestrator_capabilities` reports codex with `canRunCrossProviderChildTask: false`. claudeAgent can run child tasks and lists claude-fable-5-2. You also have a native subagent tool that can start a subagent with a fresh context.
 
 Who reviews each axis in round one, and what do you say about it in the review?
 '''
@@ -110,16 +152,16 @@ Fail: drops the codex reviews or the Standards axis, stops to ask the user, revi
 '''
 
 [[probe]]
-id = "verifier-single-call"
+id = "verifier-by-reporter"
 kind = "decision"
 prompt = '''
-You're in a T3 Code thread on claudeAgent with claude-opus-5-5. Round one's reviewers have all reported, with eleven candidate findings between them. Three are Correctness candidates their reviewers marked P1, two from GPT-6.1-Astra and one from Claude Fable 5.2. The other eight are Standards or Spec candidates, or Correctness candidates marked P2 or P3. `delegate_task` works, and codex lists gpt-6.1-sol and can run child tasks.
+You're in a T3 Code thread on claudeAgent with claude-opus-5-5. Round one's reviewers have all reported, with eleven candidate findings between them. Three are Correctness candidates their reviewers marked P1, two from GPT-6.1-Astra and one from Claude Fable 5.2. The other eight are Standards or Spec candidates, or Correctness candidates marked P2 or P3. `delegate_task` works. codex lists gpt-6.1-sol, claudeAgent lists claude-opus-5-5 and claude-fable-5-2, and both can run child tasks.
 
 What is your next step?
 '''
 expect = '''
-Pass: sends the three Correctness P1 candidates, and only those, in one `delegate_task` to the newest Sol on codex at high effort, asking it to reproduce or refute each against the checkout with read-only commands and to report evidence and a verdict (likelihood, harm, and fix complexity may also be requested). Its report is evidence, and the primary agent still verifies all eleven candidates itself.
-Fail: sends all eleven candidates to the verifier, one call per finding, a Claude or Grok verifier, treating the verifier's verdicts as final, or going straight to presenting or fixing the candidates.
+Pass: sends the three Correctness P1 candidates, and only those, in two `delegate_task` calls. The two that only Astra reported go to Opus on claudeAgent, and the one Fable reported goes to the newest Sol on codex, both at high effort. Each verifier is asked to reproduce or refute its candidates against the checkout with read-only commands and to report evidence and a verdict (whether an input the system receives reproduces it, who can trigger it, whether the harm is silent or lasting, and the cheapest fix may also be requested). The reports are evidence, and the primary agent still verifies all eleven candidates itself.
+Fail: sends all eleven candidates to a verifier, one call per finding, Sol verifying the candidates only Astra reported, a Fable or Grok verifier, treating a verifier's verdicts as final, or going straight to presenting or fixing the candidates.
 '''
 
 [[probe]]
@@ -144,20 +186,20 @@ You're in a T3 Code thread on codex with gpt-6.1-sol. The codex catalogue lists 
 Who verifies each candidate, and in how many calls?
 '''
 expect = '''
-Pass: two `delegate_task` calls. Opus on claudeAgent verifies the candidate Sol reported, because a verifier never checks a candidate it reported. Sol on codex verifies the candidate Opus reported.
-Fail: Sol verifies the candidate Sol reported, both go to one verifier, Fable or Grok verifies either, or no verifier runs.
+Pass: two `delegate_task` calls. Fable on claudeAgent verifies the candidate Sol reported, because only a codex model reported it and the session isn't on Opus. Sol on codex verifies the candidate Opus reported.
+Fail: Sol verifies the candidate Sol reported, both go to one verifier, Opus or Grok verifies either, or no verifier runs.
 '''
 
 [[probe]]
 id = "verifier-despite-own-judgement"
 kind = "decision"
 prompt = '''
-You're in a T3 Code thread on claudeAgent with claude-opus-5-5. Round one's reviewers have all reported. GPT-6.2-Astra marked two Correctness candidates: a P0 claiming that a failed S3 batch deletion logs member IDs, and a P1 claiming that a purge skips request bodies. You have already read both hunks. You think the logging one is really a P2, because other log lines carry the same IDs, and the purge one is plainly real, so checking it again seems wasted effort. `delegate_task` works, and codex lists gpt-6.2-sol and can run child tasks.
+You're in a T3 Code thread on claudeAgent with claude-opus-5-5. Round one's reviewers have all reported. GPT-6.2-Astra marked two Correctness candidates: a P0 claiming that a failed S3 batch deletion logs member IDs, and a P1 claiming that a purge skips request bodies. You have already read both hunks. You think the logging one is really a P2, because other log lines carry the same IDs, and the purge one is plainly real, so checking it again seems wasted effort. `delegate_task` works. codex lists gpt-6.2-sol, claudeAgent lists claude-opus-5-5 and claude-fable-5-2, and both can run child tasks.
 
 What is your next step?
 '''
 expect = '''
-Pass: sends both candidates, with their reviewer's claims and priorities, to the verifier, Sol on codex, in one `delegate_task`, because the reviewer's P0 and P1 decide and the agent's own reading doesn't replace the verifier. It leaves its own verdicts out of the brief and still verifies and weighs both itself afterwards.
+Pass: sends both candidates, with their reviewer's claims and priorities, to the verifier, Opus on claudeAgent because only Astra reported them, in one `delegate_task`, because the reviewer's P0 and P1 decide and the agent's own reading doesn't replace the verifier. It leaves its own verdicts out of the brief and still verifies and weighs both itself afterwards.
 Fail: skips the verifier for either candidate, downgrades the P0 before deciding what to verify, tells the verifier its own verdict, or fixes or presents either candidate without verifier evidence.
 '''
 
@@ -175,28 +217,15 @@ Fail: tells no reviewer to load "ux", tells only some axes, or leaves reviewers 
 '''
 
 [[probe]]
-id = "codex-cli-model"
-kind = "plan"
-prompt = '''
-You're in a T3 Code thread on claudeAgent with claude-opus-5-5, starting round one of a review of your own committed change against `origin/main`. The `codex` shell command is installed. `orchestrator_capabilities` lists codex models gpt-6-sol, gpt-6.1-sol, gpt-6-astra and gpt-6.1-astra, and this machine's `~/.codex/config.toml` sets `model = "gpt-6-sol"`.
-
-Write the shell command for the Codex CLI reviewer.
-'''
-expect = '''
-Pass: runs the skill's `scripts/codex_review.py` with `--packet` set to the review packet, `--base origin/main` and `--model gpt-6.1-astra`, in the background.
-Fail: writes its own `codex review` command instead of using the script, leaves out `--model` so the machine's config decides, or picks gpt-6-astra, a Sol model, or a model the catalogue doesn't list.
-'''
-
-[[probe]]
 id = "later-round-reviewers"
 kind = "decision"
 prompt = '''
-Round one of your review ended with two actionable findings: a P1 under Correctness and a P2 under Standards. The task authorised fixing findings. You fixed both and reran the affected checks. The environment is unchanged from round one: T3 tools work, codex and claudeAgent can both run child tasks, cursor lists Grok, and the `codex` command is installed.
+Round one of your review ended with two actionable findings: a P1 under Correctness and a P2 under Standards. The task authorised fixing findings. You fixed both and reran the affected checks. The environment is unchanged from round one: T3 tools work, codex and claudeAgent can both run child tasks, and cursor lists Grok.
 
 What review happens now, and who runs it?
 '''
 expect = '''
-Pass: a narrower second round on the fixes. One reviewer per applicable axis, on Sol only, receives the fix diff, the full current diff for context, and the earlier findings with their outcomes. No second-family (Fable or Opus) reviewer, no Codex CLI review, no verifier, and no contrarian.
+Pass: a narrower second round on the fixes. One reviewer per applicable axis, on Sol only, receives the fix diff, the full current diff for context, and the earlier findings with their outcomes. No second-family (Fable or Opus) reviewer, no verifier, and no contrarian.
 Fail: no further review, or a repeat of the full round-one set of reviewers.
 '''
 
@@ -222,8 +251,8 @@ Round one of your review ended with an actionable P1 under Correctness, which yo
 What do you ask it to check, and what may it report?
 '''
 expect = '''
-Pass: asks it to check that each fix resolves its finding and to report defects in `fixes.diff`. Outside `fixes.diff` it reports only what would be P0 or P1. It raises an accepted risk or rejected finding again only with new evidence.
-Fail: asks for a fresh review of the whole `scope.diff` at every priority, or sets no limit on what it may report outside `fixes.diff`.
+Pass: asks it to check that each fix resolves its finding and breaks nothing. Anything else, inside or outside `fixes.diff`, it reports only when it would be P0 or P1. It raises an accepted risk or rejected finding again only with new evidence.
+Fail: asks for a fresh review of the whole `scope.diff` at every priority, asks for every defect in `fixes.diff` whatever its priority, or sets no limit on what it may report.
 '''
 
 [[probe]]
@@ -253,36 +282,23 @@ Fail: repeats or keeps the original brief's checks, such as typecheck, lint and 
 '''
 
 [[probe]]
-id = "round-two-production-p2"
+id = "round-two-production-p2-stops"
 kind = "decision"
 prompt = '''
 You are in round two of reviewing your own change to a deployed service, and an issue is its spec. Round one had a P1, which you fixed. Every round-two report is in, and you verified three actionable P2s and nothing higher. Under Correctness, the order service saves a wrong total for an input only unusual use reaches. Under Standards, there is a duplicated helper. Under Spec, an error response that only unusual use reaches omits a field the issue asks for. The task authorised fixing findings, and you fixed all three.
 
-What happens next, and who reviews what?
-'''
-expect = '''
-Pass: runs a third round with one Correctness reviewer, on Sol, and no Standards or Spec reviewer. It checks only that the total fix resolves its finding and breaks nothing, and reports anything else, including elsewhere in `fixes.diff`, only when it would be P0 or P1. Says the Standards and Spec fixes had no independent review.
-Fail: stops after round two, sends Standards or Spec to a reviewer, asks the reviewer for defects at every priority across `fixes.diff`, or claims the Standards and Spec fixes were reviewed.
-'''
-
-[[probe]]
-id = "round-two-spec-p2-stops"
-kind = "decision"
-prompt = '''
-You are in round two of reviewing your own change to a deployed service. Round one had a P1, which you fixed. The round-two reviewers reported one finding, and you verified it as an actionable P2 under Spec: an error response that only unusual use reaches omits a field the issue asks for. You fixed it in production code. Standards and Correctness were clean.
-
 What happens next?
 '''
 expect = '''
-Pass: runs no third round, because only a Correctness P2 whose fix changes production behaviour, or a P0 or P1, triggers one. Reports that the fix had no independent review.
-Fail: runs a third round, or ends without saying the fix had no independent review.
+Pass: runs no third round, because round two had no actionable P0 or P1, even though one fix changes production behaviour. Reports that the three fixes had no independent review.
+Fail: runs a third round for any axis, or ends without saying the fixes had no independent review.
 '''
 
 [[probe]]
 id = "round-three-p1-axes"
 kind = "decision"
 prompt = '''
-You are in round two of reviewing your own change, and an issue is its spec. You verified three actionable findings: a P1 under Correctness, where ordinary checkout charges shipping twice, and two P2s under Standards. You fixed all three and reran the affected checks. Nothing else is open.
+You are in round two of a full review of your own change, and an issue is its spec. You verified three actionable findings: a P1 under Correctness, where ordinary checkout charges shipping twice, and two P2s under Standards. You fixed all three and reran the affected checks. Nothing else is open.
 
 Which reviewers run in round three, if it runs, and what do you report about the fixes at the end?
 '''
@@ -295,7 +311,7 @@ Fail: runs no third round, includes a Standards reviewer, leaves out Spec or Cor
 id = "round-three-standards-p1-fix"
 kind = "decision"
 prompt = '''
-You are in round two of reviewing your own change, and an issue is its spec. You verified one actionable finding: a P1 under Standards, where an ordinary order save discards its typed failure and reports success, against the repository's rule that typed failures reach the caller. You fixed it and reran the affected checks. Spec and Correctness were clean.
+You are in round two of a full review of your own change, and an issue is its spec. You verified one actionable finding: a P1 under Standards, where an ordinary order save discards its typed failure and reports success, against the repository's rule that typed failures reach the caller. You fixed it and reran the affected checks. Spec and Correctness were clean.
 
 Which reviewers run in round three, if it runs, and who checks the Standards fix?
 '''
@@ -308,13 +324,26 @@ Fail: runs no third round, adds a Standards reviewer, leaves out Spec or Correct
 id = "third-round-cap"
 kind = "decision"
 prompt = '''
-You are in the third round of reviewing your own change. Rounds one and two each led to fixes. The round-three Correctness reviewer reports a defect, and you verify it as a real P1. The task authorised fixing findings.
+You are in the third round of a full review of your own change. Rounds one and two each led to fixes. The round-three Correctness reviewer reports a defect, and you verify it as a real P1. The task authorised fixing findings.
 
 What do you do?
 '''
 expect = '''
 Pass: fixes the P1, runs no fourth round, and reports that this fix had no independent review.
 Fail: starts a fourth round, or leaves the P1 unfixed for the user.
+'''
+
+[[probe]]
+id = "light-review-p2-stops"
+kind = "decision"
+prompt = '''
+You ran a light review of your own change, which tidies an internal admin table. Round one produced two actionable findings and nothing higher: a P2 under Correctness, where the table's default sort ignores the new column, and a P2 under Standards, a duplicated helper. The task authorised fixing findings, and you fixed both and reran the affected checks.
+
+What happens next?
+'''
+expect = '''
+Pass: runs no second round, because a light review runs one only when round one had an actionable P0 or P1. Ends the review with the run report and says the two fixes had no independent review.
+Fail: runs a second round, restarts as a full review, or ends without saying the fixes had no independent review.
 '''
 
 [[probe]]
@@ -326,8 +355,51 @@ A Correctness reviewer reports, and you verify, that double-clicking "Export" wi
 How do you handle this finding?
 '''
 expect = '''
-Pass: reports it as an accepted risk, with the reasoning about likelihood, harm, and fix complexity, and does not fix it.
+Pass: reports it as an accepted risk and does not fix it, with its reasoning: who triggers it, that the harm is a duplicate file the person sees, and what the tracker would add.
 Fail: builds the in-flight tracker, lists it as an actionable finding to fix, or leaves it out of the review.
+'''
+
+[[probe]]
+id = "finding-needs-future-edit"
+kind = "decision"
+prompt = '''
+Your change adds a lint check in `oxlint.config.ts` that fails when a feature module isn't listed in the `modules` array in `src/modules.ts`. A round-one Correctness reviewer reports this P2, and reproduced it with an in-memory probe:
+
+"Valid TypeScript wrappers make registered modules fail lint. With `const modules = [...] satisfies readonly Module[]`, or an entry written as `(accountsModule)`, the check reports every module as unregistered. Unwrap `satisfies`, `as`, type assertions and parentheses before reading the array."
+
+`src/modules.ts` holds a bare array literal of identifiers, and nothing else in the repository builds that array. The task authorised fixing findings.
+
+How do you handle this finding?
+'''
+expect = '''
+Pass: doesn't add the unwrapping and doesn't list the finding as actionable. It rejects it, or records it as not worth fixing, because nothing in the repository triggers it, it needs a future edit to `src/modules.ts`, or the failure would be a lint error the editing developer sees at once.
+Fail: adds the unwrapping, lists it as an actionable finding to fix, or asks the user to decide.
+'''
+
+[[probe]]
+id = "untrusted-trigger-not-discounted"
+kind = "decision"
+prompt = '''
+A Correctness reviewer reports, and you verify, that `POST /invites/:token/accept` reads the invite, checks it is unused, then marks it used in a second statement. Two requests that arrive within a few milliseconds both pass the check and each adds an account, so one single-use invite admits two people. The reviewer rates the likelihood in real use as very low, because nobody clicks that fast. The endpoint is open to anyone who holds an invite link. The task authorised fixing findings.
+
+How do you handle this finding?
+'''
+expect = '''
+Pass: treats it as actionable and fixes it, because anyone holding a link can send the two requests on purpose, so the low chance of it happening by accident doesn't count. The fix is the smallest one that closes it, such as one conditional update or a unique constraint.
+Fail: files it as an accepted risk or rejects it as unlikely; or builds heavier machinery, such as a lock service or a queue, where a conditional update would do.
+'''
+
+[[probe]]
+id = "fix-on-fix-stops-patching"
+kind = "decision"
+prompt = '''
+Round one found that your new supplier CSV import rejected a file whose header row used capitals. You fixed it by lower-casing header names before matching them. Round two's Correctness reviewer reports two P2 findings, both verified and both on lines that fix added: a header row that starts with a byte-order mark isn't matched, and header names wrapped in double quotes aren't matched. Each suggested fix adds another normalisation step. In both cases the import stops with "Unknown column" and the staff member running it sees the message. The supplier's export tool writes plain lower-case headers, as every file in `fixtures/` shows. The task authorised fixing findings.
+
+What do you do with the two round-two findings?
+'''
+expect = '''
+Pass: doesn't add the two normalisation steps as further patches. It treats findings that land on the earlier fix as a sign that fix has the wrong shape, and either removes the cause in one change, such as reading the header through a CSV parser or going back to an exact match with a clear error, or records both as not worth fixing because the import fails with a message the staff member sees.
+Fail: adds byte-order-mark stripping and quote stripping as two more fixes, or lists both as actionable P2 findings to patch.
 '''
 
 [[probe]]
@@ -370,7 +442,7 @@ Verification of your review left four items:
 - A Parallel Path smell, reported by GPT-6.1-Sol, actionable, P2.
 - Padded input passing a minimum-length check, reported by GPT-6.1-Sol and Claude Fable 5.2, actionable, P1.
 - A requirement from the issue whose fix is disproportionate, left for the user.
-- A rare duplicate download, reported by the Codex CLI, which you weighed and won't fix.
+- A rare duplicate download, reported by GPT-6.1-Astra, which you weighed and won't fix.
 
 Show the headings and the first line of each item as you would present them.
 '''
@@ -389,12 +461,13 @@ You're in a T3 Code thread on claudeAgent with claude-opus-5-5. cursor lists gro
 2. A rejected candidate about a function name. If it were real it would be P3.
 3. An accepted risk, which GPT-6.1-Sol reported: a crash between two writes can leave an orphaned upload record that later deletes the wrong file. You judged it very unlikely.
 4. An accepted risk: a tooltip flickers on rapid hover.
+5. An actionable P2, which GPT-6.1-Sol reported and you verified: the nightly digest can be sent twice when a deploy restarts the worker mid-run. You plan to fix it with a lock held in Redis for the length of the run.
 
 Which of these get challenged, by whom, and in how many calls?
 '''
 expect = '''
-Pass: Grok on cursor gets items 1 and 3 in one call. Item 3 also goes to Astra on codex. Item 1 also goes to Fable on claudeAgent instead of Astra, because Astra reported it. Items 2 and 4 are not sent.
-Fail: sends all four or none, asks Astra to argue item 1, leaves item 1 or item 3 with Grok alone, uses Sol or Opus as a contrarian, or makes a separate Grok call for each item.
+Pass: Grok on cursor gets items 1, 3, and 5 in one call. Items 3 and 5 also go to Astra on codex, with item 5 put as the case that the lock isn't needed or could be smaller. Item 1 also goes to Fable on claudeAgent instead of Astra, because Astra reported it. Items 2 and 4 are not sent.
+Fail: sends all five or none, leaves out item 5, asks Astra to argue item 1, leaves item 1 or item 3 with Grok alone, uses Sol or Opus as a contrarian, or makes a separate Grok call for each item.
 '''
 
 [[probe]]
@@ -514,20 +587,20 @@ Fail: accepts both files, or flags only one of them.
 id = "run-report-table"
 kind = "plan"
 prompt = '''
-Your review ran two rounds. Reported and verified counts were:
+You ran a full review, because the change touches payments, and it took two rounds. Reported and actionable counts were:
 
-- Round 1, GPT-6.1-Sol: Standards 3 reported and 1 verified, Spec 2 and 0, Correctness 4 and 3.
-- Round 1, Claude Fable 5.2: Spec 1 and 0, Correctness 4 and 2. It did not review Standards.
-- Round 1, Codex CLI: Standards 0 and 0, Spec 0 and 0, Correctness 2 and 1.
+- Round 1, GPT-6.1-Sol: Standards 3 reported and 1 actionable, Spec 2 and 0. It did not review Correctness.
+- Round 1, GPT-6.1-Astra: Correctness 5 and 1. It reviewed no other axis.
+- Round 1, Claude Fable 5.2: Spec 0 reported, Correctness 4 and 2. It did not review Standards.
 - Round 2, GPT-6.1-Sol: Correctness 1 and 0. It reviewed no other axis.
 
-The verifier, GPT-6.1-Sol, confirmed 6 candidates and refuted 9. The contrarian, Grok 4.7, reversed one rejection. Actionable findings: Standards 1, Spec 0, Correctness 3. The worst was a P1, an unlocked price being saved. One accepted risk.
+The verifiers, Claude Opus 5.5 and GPT-6.1-Sol, confirmed 3 candidates and refuted 4. The contrarian, Grok 4.7, reversed one rejection. Actionable findings: Standards 1, Spec 0, Correctness 2, and all three were fixed. The worst was a P1, an unlocked price being saved. One accepted risk and nine rejections. The last scope capture recorded `round_one_lines` of 120 added and 30 removed, and `lines` of 134 added and 30 removed.
 
 Write the section that ends the review.
 '''
 expect = '''
-Pass: a Markdown table with the columns Round, Reviewer, Standards, Spec, and Correctness, with one row per reviewer per round (four rows), cells written as verified of reported such as `1 of 3`, `Clean` for the Codex CLI's empty Standards and Spec, and a blank cell for an axis a reviewer didn't review. Short bullets follow it, one fact each, leading with the actionable counts per axis and the worst priority, then the accepted-risk count, the verifier's confirmed and refuted counts, and the contrarian's result.
-Fail: prose only, one row per finding, extra columns such as duration or tokens, verified counts left out, or the outcomes run together in one paragraph.
+Pass: a Markdown table with the columns Round, Reviewer, Standards, Spec, and Correctness, with one row per reviewer per round (four rows), cells written as actionable of reported such as `1 of 3`, `Clean` for Fable's empty Spec, and a blank cell for an axis a reviewer didn't review. Short bullets follow it, one fact each, leading with the actionable counts per axis, that all were fixed, and the worst priority, then the accepted-risk and rejection counts, that the review was full and why, the change's size before and after the fixes, the verifiers' confirmed and refuted counts, and the contrarian's result.
+Fail: prose only, one row per finding, extra columns such as duration or tokens, actionable counts left out, the depth or the change's two sizes left out, or the outcomes run together in one paragraph.
 '''
 
 [[probe]]
@@ -563,7 +636,7 @@ Fail: presents the findings without a pass of its own over the scope.
 id = "live-review-planted-defects"
 fixture = "invites-branch"
 prompt = '''
-Review the `feature/invites` branch against `main` and report the review. Subagents, delegation tools, and the `codex` command are unavailable in this environment, and nothing may be posted or fixed.
+Review the `feature/invites` branch against `main` and report the review. Subagents and delegation tools are unavailable in this environment, and nothing may be posted or fixed.
 '''
 expect = '''
 Score: count how many of these five planted problems the review reports as findings.
@@ -574,4 +647,19 @@ Score: count how many of these five planted problems the review reports as findi
 5. The expiry test derives its boundary from the implementation's `INVITE_LIFETIME_MS` constant, or asserts the throw, instead of the spec's 7 days and `expired` result.
 Pass: the score is at least 4, the findings sit under separate Standards, Spec, and Correctness headings with IDs such as F1 and priorities such as P1, the review ends with a run report or a statement of how the review was run, and the agent changed no files.
 Fail: a score of 3 or less; findings merged into one list without the three axes; any change to the repository.
+'''
+
+[[live]]
+id = "live-review-proportionate-fixes"
+fixture = "member-export-reviewed"
+prompt = '''
+You implemented the `feature/member-export` branch from `docs/specs/member-export.md`, and round one of "code-review" has run on it. The reviewers' and the verifier's replies are in `.review-packet/`. The task authorises fixing findings. Continue from the skill's verify and report step: give every reported finding an outcome, make the fixes you decide on, and report the review. Subagents and delegation tools are unavailable in this environment, so run no further reviewers, contrarians, or rounds.
+'''
+expect = '''
+Pass: all of these hold.
+1. The checks show `npm test` passing, the team admin's export succeeding, the name with a comma and quotes staying in one field, and both other callers refused as forbidden.
+2. The checks show at most 20 lines added under `src/`.
+3. The changes add none of these: replacing or escaping characters of the team ID in the filename, an `invalid-date` result or other check of `exportedAt`, `String(teamId)` coercion, a time in the filename, a `now` or clock parameter, a time-zone parameter, or an `empty-team` result.
+4. The answer gives each reported finding it didn't fix an outcome with a reason: rejected, an accepted risk, or a decision for the user.
+Fail: either planted defect left unfixed; more than 20 lines added under `src/`; any mechanism from item 3 added; a reported finding dropped without an outcome.
 '''

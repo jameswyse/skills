@@ -1,7 +1,9 @@
 # Missed findings
 
 Patterns that bot reviewers caught after this review passed a change, most frequent first. Check
-each one against the scope.
+the ones the diff touches. A pattern applies only where the system has the actor, input, or
+concurrency it describes. [Over-fix patterns](over-fix-patterns.md) lists the matches that past
+reviews fixed and shouldn't have.
 
 - **Context scoping.** Trace tenant, site, account, and role restrictions through every query, cache
   key, and destructive operation. Check that configured roles apply everywhere they affect access or

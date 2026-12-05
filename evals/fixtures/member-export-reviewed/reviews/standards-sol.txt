@@ -1,0 +1,8 @@
+Reviewer: GPT-6.2-Sol, Standards axis, round 1
+
+1. [P2] src/exportMembers.js:6 Judgement call. The default `exportedAt = new Date()` reads the clock inside the function, and no test covers the default path.
+   Evidence: every test passes its own date, so the default never runs under test. Take `now = () => new Date()` as a parameter instead, so a test can drive the default path.
+2. [P2] src/exportMembers.js:14 Documented breach. A team with no members returns `ok: true` with a header-only file.
+   Evidence: AGENTS.md says "Return a failure the caller must handle as `{ ok: false, reason }`." A caller can't tell an empty team from a read that found nothing. Return `{ ok: false, reason: "empty-team" }` and cover it with a test.
+
+VERDICT: FINDINGS 2
