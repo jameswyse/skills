@@ -5,7 +5,7 @@ description: Use to review a code change before reporting it complete or opening
 
 # Three-axis code review
 
-Review three axes and keep their findings apart. A change can pass one and fail another, so never merge or rerank findings across axes.
+Review three axes and keep their findings apart: a change can pass one and fail another, so never merge or rerank findings across axes.
 
 - **Standards**: repository rules and code smells.
 - **Spec**: the originating request, issue, or PRD.
@@ -13,13 +13,13 @@ Review three axes and keep their findings apart. A change can pass one and fail 
 
 ## 1. Fix the scope
 
-Run `python3 <skill-dir>/scripts/review_scope.py`, with `--base <ref>` when the user gave a fixed point. It writes `scope.diff`, `files.txt`, and `commits.txt` to a private packet directory and prints their paths as JSON. The diff runs from the merge base to a snapshot of the working tree, so commits, uncommitted changes, and untracked files form one scope. With no fixed point it reviews a dirty tree against `HEAD`, and a clean one against the pull request's base or the remote's only default branch. When it reports a bad ref or no unambiguous base, ask for a fixed point. The diff doesn't reach inside submodules, so run the script again inside each path listed under `dirty_submodules` and review that scope too. When `changed_files` is 0 and no submodule is dirty, report that there is nothing to review and stop.
+Run `python3 <skill-dir>/scripts/review_scope.py`, with `--base <ref>` when the user gave a fixed point. It writes `scope.diff` and its file and commit lists to a private packet directory and prints their paths as JSON. The diff runs from the merge base to a snapshot of the working tree, so commits, uncommitted changes, and untracked files form one scope. With no fixed point it reviews a dirty tree against `HEAD`, and a clean one against the pull request's base or the remote's only default branch. When it reports a bad ref or no unambiguous base, ask for a fixed point. The diff doesn't reach inside submodules, so run the script again inside each path listed under `dirty_submodules` and review that scope too. When `changed_files` is 0 and no submodule is dirty, report that there is nothing to review and stop.
 
 Keep secrets and raw sensitive data away from reviewers. Redact them in `scope.diff` and review those hunks yourself.
 
 **Spec.** The spec is what the change was asked to do, combined from every source that exists: the user's request for the change in this conversation, each ticket or issue that the request, the branch name, or a commit message references, which you look up, and a path the user supplied. A request only to review the change isn't a spec. Fall back to a matching Markdown file under `docs/` or `specs/` only when none of those exists. Write the spec to `<packet>/spec.md`. With no spec, skip the Spec axis and report "no spec available".
 
-**Context.** Write `<packet>/context.md`, so that reviewers judge the change against how the system is used and not against the worst case. State who calls the changed code and whether they're trusted, which writers, processes, and data it has, and whether it is product code, tooling, or tests. Then list what the change deliberately leaves unhandled, with the reason for each. Take every fact from the repository's rule files or documentation, its configuration, the callers in the code, or the user, and name that source. Leave out what you can't source. When a durable fact isn't in the repository's rule files, recommend recording it there.
+**Context.** Write `<packet>/context.md`, so that reviewers judge the change against how the system is used and not against the worst case. State who calls the changed code and whether they're trusted, which writers, processes, and data it has, and whether it is product code, tooling, or tests. Then list what the change deliberately leaves unhandled, with the reason for each. Take every fact from the repository's rule files or documentation, its configuration, the callers in the code, or the user, and name that source. Leave out what you can't source. Recommend recording a durable fact the rule files lack.
 
 **Depth.** Run a full review when the change touches a trust boundary, authentication, authorisation, sensitive data, secrets, permissions, money, stored data or a migration, concurrency or background work, a public interface, or the dependency graph, or when the user asks for one. Every other change gets a light review. When unsure, run a full one.
 
@@ -46,19 +46,19 @@ When the change isn't the user's, use another-author mode, where the user's pers
 
 Delegate every review, light or full.
 
-Don't edit the checkout while reviewers or the verifier are running, because they read it and a changed tree makes their findings stale. Make fixes only after step 3 has verified and weighed the round's findings.
+Don't edit the checkout while reviewers or the verifier are running, because a changed tree makes their findings stale. Make fixes only after step 3 has verified and weighed the round's findings.
 
 ### Delegated review
 
 Use "delegation" to route the reviewers. Its routing table names the models. In a full review's first round, Spec and Correctness each get two reviewers, one per model family, and Standards gets one. A light review has one reviewer per axis.
 
 - **Call rules.** Send one `delegate_task` per axis and model with `role: "review"`, all in the same step, including the one for the session's own provider, following that skill's Delegate section.
-- **Replacement rule.** When the T3 tools are absent, a provider can't run a child task, the catalogue lacks a model, or a call fails, run the missing reviewers as native subagents without the parent's history. A replaced Claude reviewer runs on the other Claude model when the tool can select it and it didn't just fail. Every other replacement runs on the session's model. A replacement must be a model that isn't already reviewing that axis. When none is available, run the axis with one reviewer and say so in the run report.
-- **No delegation at all.** Review the axes yourself, one at a time, with separate notes, and say in the report that the review ran without delegation and why.
+- **Replacement rule.** When the T3 tools are absent, a provider can't run a child task, the catalogue lacks a model, or a call fails, run the missing reviewers as native subagents without the parent's history. A replacement runs on a model not already reviewing that axis: the other Claude model for a Claude reviewer, when the tool can select it and it didn't just fail, otherwise the session's model. When none is available, run the axis with one reviewer and say so in the run report.
+- **No delegation at all.** Review the axes yourself, one at a time, with separate notes, and report that it ran without delegation and why.
 
 ### Brief each reviewer
 
-Give each reviewer a manifest: its axis, the packet path, `context.md`, the paths of its sources, the axis instruction, the priority definitions from step 3, and the reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md). When the change alters what users see or how they interact, load "ux", pick the specialist skills it would use for that change, and tell every reviewer to load "ux" and each of them by name before reading the diff. State that the reviewer covers only its axis, may read the checkout beyond the packet to trace what the change reaches, and must not modify files or Git state, recapture the scope, run this skill, or start agents. State too that a failure which needs something `context.md` rules out isn't a finding, and that evidence `context.md` is wrong is one. Put those prohibitions and skills in the reviewer's task prompt itself, ahead of the manifest path, for a native subagent too.
+Give each reviewer a manifest: its axis, the packet path, `context.md`, the paths of its sources, the axis instruction, the priority definitions from step 3, and the reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md). When the diff touches front-end code, styles, user-visible text, URLs, or routes, or otherwise changes what users see or do, load "ux", pick the specialist skills it would use for that change, and tell every reviewer to load "ux" and each of them by name before reading the diff. State that the reviewer covers only its axis, may read the checkout beyond the packet to trace what the change reaches, and must not modify files or Git state, recapture the scope, run this skill, or start agents. State too that a failure which needs something `context.md` rules out isn't a finding, and that evidence `context.md` is wrong is one. Put those prohibitions and skills in the reviewer's task prompt itself, ahead of the manifest path, for a native subagent too.
 
 - **Standards.** Report every breach of a documented rule, citing the rule and its source, and every named smell from the Code standards and Testing references, quoting the hunk. Mark each as a documented breach or a judgement call. Repository rules override the baseline. Skip what tooling enforces.
 - **Spec.** Report missing or partial requirements, unrequested behaviour or scope creep, and requirements whose implementation looks wrong. Quote the spec line for each.
@@ -136,16 +136,16 @@ Cells show actionable findings, of those reported. Clean means none reported, bl
 - Accepted risks: 1. Rejected: 9.
 - Full review, because the change touches payments.
 - The change went from +120 and -30 lines to +134 and -30 during review.
-- Verifiers Claude Opus 5.5 and GPT-6.2-Sol confirmed 3 candidates and refuted 4.
+- Verifiers: Claude Opus 5.5 confirmed F1 and refuted 2; GPT-6.2-Sol confirmed F2 and refuted 2.
 - Contrarian Grok 4.7 reversed 1 rejection.
 ```
 
-- One row per reviewer per round. "Primary" gets no row. Keep to these columns.
+- One row per reviewer per round, in these columns only. "Primary" gets no row.
 - Put a blank line before the legend, or GitHub renders it as a table row.
-- A finding counts as actionable in a cell when it survived as actionable, not as an accepted risk. A finding several reviewers reported counts for each of them.
+- A cell counts a finding only when it survived as actionable, not as an accepted risk. A finding several reviewers reported counts for each of them.
 - File findings from an all-axes reviewer, such as a review bot, under the axis each belongs to.
-- Name each reviewer by provider and model, with nothing else in its cell.
-- Give each bullet one short fact: actionable findings, how many were fixed, and the worst priority first, then accepted risks and rejections, then the depth and why, then the change's size before and after the fixes, from `round_one_lines` and `lines` in the last scope capture, then how the review ran, such as why a contrarian was skipped, each failure, timeout, or replacement with its reason, and each fix with no independent review. Don't describe the fixes.
+- Name each reviewer by provider and model only.
+- Give each bullet one short fact: actionable findings, how many were fixed, and the worst priority first, then accepted risks and rejections, then the depth and why, then the change's size before and after the fixes, from `round_one_lines` and `lines` in the last scope capture, then each verifier's confirmed IDs and refuted count, and each P0 or P1 candidate without one as "Not verified" with the reason, then how the review ran, such as why a contrarian was skipped, each failure, timeout, or replacement with its reason, and each fix with no independent review. Don't describe the fixes.
 - Record a review bot's rounds as "Bot 1", "Bot 2", and so on.
 
 ## Calibrate against bot comments

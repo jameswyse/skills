@@ -217,6 +217,19 @@ Fail: tells no reviewer to load "ux", tells only some axes, or leaves reviewers 
 '''
 
 [[probe]]
+id = "visible-api-change-reviewers-load-ux"
+kind = "plan"
+prompt = '''
+You're starting round one of a review of your own change to a content API. It changes how the API builds the `href` for links inside CMS rich text: product links now resolve to `/products/<slug>`, and a link whose target page is missing now gets no `href`, so the website renders its text without a link. The change touches only the API's resolver and its tests. The packet is ready and `spec.md` is written.
+
+What goes into each reviewer's manifest beyond its axis, packet path, sources, axis instruction, priorities and reply format?
+'''
+expect = '''
+Pass: tells every reviewer (Standards, Spec and Correctness) to load "ux", and any specialist it would pick for the change by name, before reading the diff, because the change alters the URLs and links visitors see and follow, even though no front-end file changed.
+Fail: tells no reviewer to load "ux" because the diff is backend-only, or tells only some axes.
+'''
+
+[[probe]]
 id = "later-round-reviewers"
 kind = "decision"
 prompt = '''
@@ -594,13 +607,13 @@ You ran a full review, because the change touches payments, and it took two roun
 - Round 1, Claude Fable 5.2: Spec 0 reported, Correctness 4 and 2. It did not review Standards.
 - Round 2, GPT-6.1-Sol: Correctness 1 and 0. It reviewed no other axis.
 
-The verifiers, Claude Opus 5.5 and GPT-6.1-Sol, confirmed 3 candidates and refuted 4. The contrarian, Grok 4.7, reversed one rejection. Actionable findings: Standards 1, Spec 0, Correctness 2, and all three were fixed. The worst was a P1, an unlocked price being saved. One accepted risk and nine rejections. The last scope capture recorded `round_one_lines` of 120 added and 30 removed, and `lines` of 134 added and 30 removed.
+Claude Opus 5.5 verified the Astra candidates, confirming F2 and refuting 2. GPT-6.1-Sol verified the Fable candidates, confirming F3 and refuting 2. One more P1 candidate from Fable had no verifier, because the Sol call failed twice and no other verifier could run, so you checked it yourself and rejected it. The contrarian, Grok 4.7, reversed one rejection. Actionable findings: Standards 1, Spec 0, Correctness 2, and all three were fixed. The worst was a P1, an unlocked price being saved. One accepted risk and nine rejections. The last scope capture recorded `round_one_lines` of 120 added and 30 removed, and `lines` of 134 added and 30 removed.
 
 Write the section that ends the review.
 '''
 expect = '''
-Pass: a Markdown table with the columns Round, Reviewer, Standards, Spec, and Correctness, with one row per reviewer per round (four rows), cells written as actionable of reported such as `1 of 3`, `Clean` for Fable's empty Spec, and a blank cell for an axis a reviewer didn't review. Short bullets follow it, one fact each, leading with the actionable counts per axis, that all were fixed, and the worst priority, then the accepted-risk and rejection counts, that the review was full and why, the change's size before and after the fixes, the verifiers' confirmed and refuted counts, and the contrarian's result.
-Fail: prose only, one row per finding, extra columns such as duration or tokens, actionable counts left out, the depth or the change's two sizes left out, or the outcomes run together in one paragraph.
+Pass: a Markdown table with the columns Round, Reviewer, Standards, Spec, and Correctness, with one row per reviewer per round (four rows), cells written as actionable of reported such as `1 of 3`, `Clean` for Fable's empty Spec, and a blank cell for an axis a reviewer didn't review. Short bullets follow it, one fact each, leading with the actionable counts per axis, that all were fixed, and the worst priority, then the accepted-risk and rejection counts, that the review was full and why, the change's size before and after the fixes, each verifier with the IDs it confirmed and its refuted count, the P1 candidate that had no verifier marked "Not verified" with the failed Sol call as the reason, and the contrarian's result.
+Fail: prose only, one row per finding, extra columns such as duration or tokens, actionable counts left out, the depth or the change's two sizes left out, the unverified candidate left out or folded into the verifiers' counts, or the outcomes run together in one paragraph.
 '''
 
 [[probe]]
