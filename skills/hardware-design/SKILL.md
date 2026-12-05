@@ -8,6 +8,9 @@ description: Use when designing or changing a 3D part, enclosure or printable mo
 | Job                                                                                                               | Tool                         | Where                                                                            |
 | ----------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
 | Mechanical parts, enclosures, brackets and printable models, with renders and STEP, STL or 3MF                    | SolidCraft                   | Executor's `solidcraft` app, from any agent                                      |
+| Mesh modelling, sculpting, renders, print checks and mesh repair, watched by James in Blender on Studio           | Blender                      | Executor's `blender` app, from any agent                                         |
+| Batch conversion or checks of STL, STEP and 3MF files with no need to watch                                       | Blender's command line       | `blender -b --python <script>` on EpicDev or Studio                              |
+| Printer status, AMS filaments and camera, and slicing for the H2C, P1S and A1                                     | bambu-printer-mcp            | Executor's `bambu` app, from any agent. James starts prints himself.             |
 | ERC, DRC, BOM, Gerbers, netlists, plots, board renders, STEP and fabrication outputs                              | KiCad's `kicad-cli`          | Studio or Mini, or EpicDev when the repository holds every library the job needs |
 | Small edits to an existing schematic or board, such as a value, footprint assignment, net name or silkscreen text | The project's KiCad files    | Its Git repository, on the same machines as `kicad-cli`                          |
 | Placing, routing and other board changes in an existing KiCad project                                             | KiCad's editor               | Studio or Mini, driven by James                                                  |
@@ -22,6 +25,12 @@ KiCad and `ato` need a shell. An agent without one, such as a mobile or Executor
 ## SolidCraft
 
 Read the app's skill before any SolidCraft call: `skills({app: "solidcraft", name: "solidcraft"})`. It owns the shared session rules, where designs are saved, which commands pause for James's approval, and when to use a Mac's local `solidcraft` MCP entry instead, which is only when James wants to watch the model being built on that Mac.
+
+## Blender and the Bambu printers
+
+Read the app's skill before the first call: `skills({app: "blender", name: "blender"})` or `skills({app: "bambu", name: "bambu"})`. Blender's tools need Blender open on Studio, and its code-running tool pauses for James's approval. The Bambu app has no print or control tools.
+
+SolidCraft's `/data/designs`, Studio's `/Users/james/Designs` and EpicDev's `~/Designs` are one folder, so a part exported from SolidCraft opens in Blender and slices for a printer without copying. The Blender and Bambu tools take Studio paths.
 
 ## KiCad
 
@@ -58,6 +67,7 @@ The homelab repository owns install and version details. When you need more than
 
 - `hosts/macos/README.md#solidcraft` for the desktop app and local MCP entries.
 - `stacks/epic/solidcraft/README.md` for the shared server on Epic.
+- `hosts/macos/README.md#blender` and `#agent-mcp-servers` for Blender, the MCP servers and printer settings on Studio, and `stacks/epic/studio-mcp/README.md` for how Executor reaches them.
 - `hosts/macos/README.md#electronics-design` for KiCad, `ato` and Backplane on the Macs.
 - `hosts/truenas/epicdev/README.md#development-tools` for KiCad and `ato` on EpicDev.
 - The KiCad proposal under "Executor and development access" in `docs/backlog.md` for the deferred shared KiCad MCP server.
