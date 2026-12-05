@@ -62,6 +62,8 @@ Use Grok on Cursor only for the contrarian checks the skills ask for.
 
 T3 titles a thread from its opening prompt, so a short prompt such as "Work on DWM-1234" gets a vague title. Once you know what the work is, rename this thread with `t3_thread_update` to a short title naming it, with any Jira key first. Rename it again when the plan or work changes enough that the title no longer describes it. Renaming changes only the thread, so it needs no permission.
 
+When a plan splits into several Jira issues, suggest one thread per issue instead of working through them all in this thread, because a long thread loses rules after each compaction. When I ask for those threads, launch each in its own worktree and stay responsible for them until they finish: follow each with `t3_thread_wait`, answer its questions or bring them to me, act on its result within what I authorised, such as checking and merging its pull request, and settle each finished thread with `t3_thread_organize`.
+
 ## Writing
 
 Write concise, direct prose in every response and written artefact. Use Australian spelling and punctuation unless I or the source need another locale, US spelling for new code identifiers, and DD/MM/YYYY for dates in prose. Lead with the answer or action, then what I need to understand it. Prefer plain words, active voice and connected paragraphs, and use lists when items are easier to scan. Use sentence case headings and straight quotes, and avoid decorative emojis, excessive bold, and inline labels that repeat the text after them. Keep quotations, identifiers, commands, names, operational requirements and wording I ask to keep exactly as they are, and quote a banned word when discussing it.
