@@ -17,14 +17,16 @@ reviews fixed and shouldn't have.
   depends on it.
 - **Partial writes and external side effects.** Walk each failure point across database
   transactions and external storage. Look for partial commits, irreversible overwrites, orphaned
-  objects, and lost cleanup before trusting an all-or-nothing or deletion claim.
+  objects, and lost cleanup before trusting an all-or-nothing or deletion claim. The guarded or
+  reversible step runs first, such as the checked database delete before the storage delete.
 - **Canonical values.** Validation, comparison, storage keys, and output must use the same
   normalised value, such as trimmed text, lower-cased UUIDs, decoded paths, or normalised domains.
   Padded input such as `" J "` must not pass a minimum-length check.
-- **Static analysis by meaning.** Resolve bindings, renamed imports, reassignment after
-  initialisation, aliases, callback ownership, computed properties, and transparent wrappers before
-  matching, and tell reads from writes. Text matches, familiar identifier names, and blanket
-  exemptions suppress real violations or flag unrelated code.
+- **Static analysis by meaning.** For the forms the linted code uses, resolve bindings, renamed
+  imports, and aliases before matching, and tell reads from writes. Text matches, familiar
+  identifier names, and blanket exemptions suppress real violations or flag unrelated code. A rule
+  must accept ordinary valid code, such as a static method that recurses through its class name,
+  and its suggested fix must compile.
 - **Absence and shape.** Treat sparse arrays, omitted fields, nulls, and empty collections as
   distinct. A transformation must keep metadata and must not turn "absent" or "matches nobody" into
   a value with a different meaning. Lookups built from a parent's optional members, such as a clone
@@ -38,8 +40,8 @@ reviews fixed and shouldn't have.
   override saved view state that hides it, counters keep their intended expiry, and date
   calculations use one timezone.
 - **Parallel producers and consumers.** A changed format, tool, or dependency must agree with every
-  other producer and reader, including Dockerfiles, CI workflows, scripts, fixtures, alternate entry
-  points, editor settings, and consumers of the previous release.
+  other producer and reader, including Dockerfiles, CI workflows, code generator configuration,
+  scripts, fixtures, alternate entry points, editor settings, and consumers of the previous release.
 - **Whole inputs and batches.** Check both bounds, every occurrence, allowed enum or status values,
   and collisions between records that are each valid alone. A dry run must enforce the constraints
   the real write does.
@@ -54,7 +56,8 @@ reviews fixed and shouldn't have.
   flow.
 - **Failure outcomes through every layer.** Follow an error through catches, callbacks, shell
   commands, and background work to the final response, log, and cleanup. A failure must not become
-  success or remove an existing fallback.
+  success or remove an existing fallback, and a check that can't examine an input must report it,
+  not pass.
 - **Explicit pipeline order.** Enrich before filtering, exclude before counting, install
   dependencies before steps that inspect them, and sort explicitly wherever later steps depend on
   order. Database and filesystem enumeration order guarantees nothing.

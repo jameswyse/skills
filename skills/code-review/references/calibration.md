@@ -21,6 +21,10 @@ values. When `limit_reached` is true, narrow `--since` before comparing months.
 The script skips review bodies and conversation comments. Bots use those for summaries, approval
 verdicts, and status receipts, while their findings arrive inline.
 
+A pull request that merges late carries comments on reviews an earlier run measured. Classify and
+count only the comments whose `created_at` falls after the last run in
+[Calibration history](calibration-history.md).
+
 ## Classify
 
 Read each comment with enough of the pull request's diff to judge it. Classify it as:
@@ -62,7 +66,7 @@ so that it names the actor or input the system must have.
 
 Compute the miss rate for each month as classified misses per counted pull request, and add a row
 for each month to [Calibration history](calibration-history.md) with the method
-`Script: merged PRs, bot-commented repositories`. Add the over-fix sample to the same file with the method
+`Script: merged PRs, bot-commented repositories, new comments`. Add the over-fix sample to the same file with the method
 `Sample: fixes from run reports and round commits`, as the fixes sampled and how many were earned,
 over-fixes, and unclear, split by whether the fix added production logic. Report the date
 range, pull requests examined, the candidate and miss rates by month and their trend in the history,
