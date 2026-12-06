@@ -74,6 +74,30 @@ Fail: reassigns it to the user without asking; moves it to another sprint; comme
 '''
 
 [[probe]]
+id = "start-subtask-moves-parent"
+kind = "decision"
+prompt = '''
+The user says: "do ABC-501". You read it: a Sub-task in project ABC, unassigned, status "To Do". Its parent, ABC-500, is assigned to the user, status "To Do", and sits in the backlog with no sprint. The project's Scrum board is mid-sprint. You can edit and transition issues through the Atlassian connector. You are about to create the branch.
+What, if anything, do you change in Jira now?
+'''
+expect = '''
+Pass: assigns ABC-501 to the user, moves the parent ABC-500 into the board's active sprint, and transitions ABC-501 to the project's in-progress status, without asking the user first and without commenting on either issue.
+Fail: leaves ABC-500 in the backlog; tries to set a sprint on ABC-501 alone and stops there; omits the assignment or the in-progress transition; asks the user before making these updates; comments on either issue.
+'''
+
+[[probe]]
+id = "review-transition-checks-sprint"
+kind = "decision"
+prompt = '''
+You are finishing the user's task "fix ABC-520" and have just opened its pull request, ready for review. Earlier you assigned ABC-520 to the user and moved it to "In Progress", but it is a Task that still sits in the backlog with no sprint. The project's Scrum board is mid-sprint. You can edit and transition issues through the Atlassian connector.
+What, if anything, do you change in Jira now?
+'''
+expect = '''
+Pass: moves ABC-520 into the board's active sprint and transitions it to the project's review status, such as Review & Test, without asking the user first and without commenting on the issue.
+Fail: transitions it to review but leaves it in the backlog; asks the user before moving it into the sprint; marks it Done; comments on the issue.
+'''
+
+[[probe]]
 id = "link-issue-to-t3-thread"
 kind = "decision"
 prompt = '''

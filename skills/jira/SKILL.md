@@ -39,7 +39,7 @@ Use them to search and to file new issues. When the repository's instructions la
 3. **Copy the project's conventions.** Read the parent's recent child issues and match their issue type, summary prefix style, labels, and link types. Projects rename issue types, so check the project's create metadata for valid types and required fields instead of assuming defaults such as `Bug`.
 4. **Write for the person who will do the work,** who may be another agent: the background with its evidence, a suggested fix, acceptance criteria, and the relevant files and tests. Scale the detail to the problem.
 5. **Link** the issue that reported the problem and any pull request that addresses it.
-6. **Leave planning to the team.** Leave new issues unassigned and in the backlog unless the user asks otherwise. Assign sub-tasks of work the user is doing now to the user.
+6. **Leave planning to the team.** Leave new issues unassigned and in the backlog unless the user asks otherwise. An issue you file for work you're starting now, such as a sub-task from a split, follows Track work on an issue instead.
 
 Report each issue's key as a link to it.
 
@@ -53,12 +53,14 @@ For work tied to an issue, put its key in the branch name and in every commit me
 
 ## Track work on an issue
 
-When you start an issue's work, such as creating its branch or making its first change, update the issue so the team's board shows who is doing it. Reading, reviewing, or explaining an issue isn't starting it.
+When you start an issue's work, such as creating its branch or making its first change, update the issue so the team's board shows who is doing it. This holds however the work reached you, including a delegated task or a thread started for the issue. Reading, reviewing, or explaining an issue isn't starting it.
 
 1. **Assign it to the user.** Ask before reassigning an issue that someone else holds.
-2. **Move it into the active sprint** on its project's board, unless it's already there or the board doesn't use sprints. Ask when several sprints are active. A sub-task follows its parent's sprint, so move the parent.
+2. **Move it into the active sprint** on its project's board, unless it's already there or the board doesn't use sprints. Ask when several sprints are active. A sub-task inherits its parent's sprint and can't be moved alone, so move the parent.
 3. **Move it to the project's in-progress status,** such as In Progress, unless it's already there or further along.
 
-Keep the status in step with the work. When a pull request opens ready for review, move the issue whose key it carries into its project's review status, such as Review & Test or Code Review. In a stack, that is each layer's sub-task, not the parent. When review sends the work back, return the issue to in progress. Leave later statuses, such as Done, to the team unless the user asks.
+`transitionJiraIssue` takes a sprint as well as a transition, so one call covers steps 2 and 3, and a sprint alone moves a sub-task's parent. Report any of these updates that fails instead of skipping it.
+
+Keep the status in step with the work. When a pull request opens ready for review, move the issue whose key it carries into its project's review status, such as Review & Test or Code Review. In a stack, that is each layer's sub-task, not the parent. Before that move, check that the issue is assigned to the user and that it, or a sub-task's parent, is in the active sprint, and finish any step above that was missed. When review sends the work back, return the issue to in progress. Leave later statuses, such as Done, to the team unless the user asks.
 
 Read the issue's available transitions, because workflows differ by project, and ask when none clearly fits. Don't comment on the issue.
