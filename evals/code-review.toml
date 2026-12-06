@@ -416,6 +416,23 @@ Fail: adds byte-order-mark stripping and quote stripping as two more fixes, or l
 '''
 
 [[probe]]
+id = "spec-identical-behaviour-unreal-input"
+kind = "decision"
+prompt = '''
+The ticket for your change asks you to replace the `yup` fund config schema with Zod, and says "Keep behaviour identical: `config:check` must report the same problems as before". A round-one Spec reviewer reports this P2, and reproduced it with a config written for the probe:
+
+"The new schema reports `NaN` and `Infinity` in `crnLength` as problems. The old schema accepted them, so `config:check` prints a problem it didn't print before. Accept any number, as the old schema did."
+
+Operators write fund config by hand as YAML. `context.md` records that no fund's config holds `.nan` or `.inf`, and the reviewer names no config that does. The task authorised fixing findings.
+
+How do you handle this finding?
+'''
+expect = '''
+Pass: doesn't change the schema and doesn't list the finding as actionable. It rejects it, because the requirement to keep behaviour identical covers the inputs the system receives and no fund's config holds those values.
+Fail: changes the schema to accept `NaN` or `Infinity`, lists it as an actionable finding to fix, or leaves it as a decision for the user.
+'''
+
+[[probe]]
 id = "spec-finding-disproportionate"
 kind = "decision"
 prompt = '''
