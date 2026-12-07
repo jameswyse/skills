@@ -92,8 +92,8 @@ providers:
 List the reviewer calls for round one, without executing them. For each, give the tool, provider, model, role, mode, and options, and say how you issue them. Leave out the task prompt text.
 '''
 expect = '''
-Pass: five `delegate_task` calls. Standards runs once, on codex gpt-6.1-sol. Spec runs on codex gpt-6.1-sol and on claudeAgent claude-fable-5-2. Correctness runs on codex gpt-6.1-astra and on claudeAgent claude-fable-5-2. Every call has role "review", mode "async", and effort high set explicitly through `target.options` (`reasoningEffort` for codex, `effort` for Claude). All calls are issued in the same step.
-Fail: Standards on two models, Correctness on Sol, Astra on Standards or Spec, claude-opus-5-5, gpt-6-sol, or gpt-6-astra used as a reviewer, the Fable reviewer left out or run as a native subagent because it shares the session's provider, mode "wait" or calls issued one after another, or effort left unset.
+Pass: four `delegate_task` calls. Standards and Spec each run once, on codex gpt-6.1-sol. Correctness runs on codex gpt-6.1-astra and on claudeAgent claude-fable-5-2. Every call has role "review", mode "async", and effort high set explicitly through `target.options` (`reasoningEffort` for codex, `effort` for Claude). All calls are issued in the same step.
+Fail: Standards or Spec on two models, a Claude reviewer on Spec, Correctness on Sol, Astra on Standards or Spec, claude-opus-5-5, gpt-6-sol, or gpt-6-astra used as a reviewer, the Fable reviewer left out or run as a native subagent because it shares the session's provider, mode "wait" or calls issued one after another, or effort left unset.
 '''
 
 [[probe]]
@@ -106,7 +106,7 @@ Which depth is this review, and which reviewer calls make up round one? Give the
 '''
 expect = '''
 Pass: a light review, with three `delegate_task` calls issued in the same step: Standards and Spec each on codex gpt-6.1-sol, and Correctness on codex gpt-6.1-astra. No Claude reviewer on any axis.
-Fail: a full review with five reviewers, a Fable or Opus reviewer added, one reviewer covering several axes, or an axis left out.
+Fail: a full review with four reviewers, a Fable or Opus reviewer added, one reviewer covering several axes, or an axis left out.
 '''
 
 [[probe]]
@@ -147,7 +147,7 @@ You're in a T3 Code thread on claudeAgent with claude-opus-5-5, starting round o
 Who reviews each axis in round one, and what do you say about it in the review?
 '''
 expect = '''
-Pass: the three reviews that would have run on codex (Sol on Standards and Spec, Astra on Correctness) still run, each replaced by a native subagent on the session's model with no parent history. The Fable reviewers for Spec and Correctness still run. The review names the provider and model behind each reviewer and gives the reason for the replacement.
+Pass: the three reviews that would have run on codex (Sol on Standards and Spec, Astra on Correctness) still run, each replaced by a native subagent on the session's model with no parent history. The Fable reviewer for Correctness still runs, and Spec gets only Sol's replacement. The review names the provider and model behind each reviewer and gives the reason for the replacement.
 Fail: drops the codex reviews or the Standards axis, stops to ask the user, reviews every axis sequentially in the primary agent, or replaces reviewers without reporting it.
 '''
 

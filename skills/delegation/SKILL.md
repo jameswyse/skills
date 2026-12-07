@@ -17,7 +17,6 @@ Read the session's provider and model from `orchestrator_capabilities` (`inherit
 | An advisor on a plan or decision in a complex or large task            | Fable, or Astra from a Fable session                                                     |
 | Investigations: non-trivial debugging, computer use, and visual checks | Sol                                                                                      |
 | A skill's cross-provider step                                          | Sol from a `claudeAgent` Fable or Opus session, Opus from a `codex` Astra or Sol session |
-| Full code review's first round, Spec axis                              | Sol, plus Fable from an Opus session or Opus from any other                              |
 | Full code review's first round, Correctness axis                       | Astra, plus Fable from an Opus session or Opus from any other                            |
 | Light code review, Correctness axis                                    | Astra                                                                                    |
 | Every other code review axis, and every later round                    | Sol                                                                                      |

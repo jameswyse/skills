@@ -50,7 +50,7 @@ Don't edit the checkout while reviewers or the verifier are running, because a c
 
 ### Delegated review
 
-Use "delegation" to route the reviewers. Its routing table names the models. In a full review's first round, Spec and Correctness each get two reviewers, one per model family, and Standards gets one. A light review has one reviewer per axis.
+Use "delegation" to route the reviewers. Its routing table names the models. In a full review's first round, Correctness gets two reviewers, one per model family, and Standards and Spec get one each. A light review has one reviewer per axis.
 
 - **Call rules.** Send one `delegate_task` per axis and model with `role: "review"`, all in the same step, including the one for the session's own provider, following that skill's Delegate section.
 - **Replacement rule.** When the T3 tools are absent, a provider can't run a child task, the catalogue lacks a model, or a call fails, run the missing reviewers as native subagents without the parent's history. A replacement runs on a model not already reviewing that axis: the other Claude model for a Claude reviewer, when the tool can select it and it didn't just fail, otherwise the session's model. When none is available, run the axis with one reviewer and say so in the run report.
@@ -126,9 +126,9 @@ Keep a ledger from the first reviewer onwards: each candidate finding with its a
 ```markdown
 | Round | Reviewer         | Standards | Spec   | Correctness |
 | ----- | ---------------- | --------- | ------ | ----------- |
-| 1     | GPT-6.2-Sol      | 1 of 3    | 0 of 2 |             |
+| 1     | GPT-6.2-Sol      | 1 of 3    | Clean  |             |
 | 1     | GPT-6.2-Astra    |           |        | 1 of 5      |
-| 1     | Claude Fable 5.2 |           | Clean  | 2 of 4      |
+| 1     | Claude Fable 5.2 |           |        | 2 of 4      |
 
 Cells show actionable findings, of those reported. Clean means none reported, blank means not reviewed.
 
