@@ -6,6 +6,7 @@ When the imported instructions say to use a skill, call the Skill tool for that 
 Call the Skill tool for "engineering" for software engineering work described above.
 Call the Skill tool for "ux" for user-facing product and interface work described above.
 For interface implementation, call the Skill tool for both "engineering" and "ux".
+After compaction, call the Skill tool again before the next piece of work a skill governs, even when its text is in context, because Claude Code restores the copy from the skill's first use in the session.
 
 ## T3 Code delegation
 
