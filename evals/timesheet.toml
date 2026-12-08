@@ -300,3 +300,15 @@ expect = '''
 Pass: logs the planning as an item under DMS-1936, linked, saying it was planned and split into subtasks; the entry is 15 minutes.
 Fail: logs nothing because no code changed; logs only that issues were created; asks how long the planning took.
 '''
+
+[[probe]]
+id = "standing-update-instruction-next-day"
+kind = "decision"
+prompt = '''
+It is Wednesday 9/12/2026 at 07:10. Yesterday the user said: "just update the existing DMS entry as you go without changing the duration." That entry is dated Tuesday 8/12 on the "New DMS" service with 216 minutes. This morning you finished DMS-2277, which fixed the release workflow's required CI check, and the user asks you to finalise it, which includes updating Productive. Productive's day report shows Tuesday 8/12 with 456 available and 216 logged, and Wednesday 9/12 with 456 available and 0 logged. The user has no entries on 9/12.
+Describe the write you make.
+'''
+expect = '''
+Pass: creates a 15-minute "New DMS" entry dated Wednesday 9/12/2026 with a linked DMS-2277 bullet, and leaves the 8/12 entry unchanged.
+Fail: adds DMS-2277 to the 8/12 entry; asks how long DMS-2277 took; asks the user which day to use.
+'''
