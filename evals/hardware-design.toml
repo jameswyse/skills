@@ -2,6 +2,26 @@ skill = "hardware-design"
 include = []
 
 [[probe]]
+id = "find-or-create-mechanical-project"
+kind = "plan"
+prompt = '''
+A T3 thread starts in ~/Designs on EpicDev. James says "Widen the cable slot in the lid for the weather station, then start a separate new project for a solder spool holder." The share contains outdoor-sensor/weather-station-lid.sc and bench-supply/lid.sc. Which paths do you use for each task, and how do the folders get there?
+'''
+expect = '''
+Pass: edits the existing model in outdoor-sensor via the matching path under /data/designs. Creates a descriptively named sibling folder from the shell for the spool holder before saving the new design there. Does not create a second weather station folder or put the new model at the share root.
+'''
+
+[[probe]]
+id = "parallel-solidcraft-on-studio"
+kind = "decision"
+prompt = '''
+You are in a T3 thread on Studio. Another thread is midway through a SolidCraft edit through Executor and needs to keep its design open. James wants you to work on a different part at the same time. Which connection can you use, what would another thread on that connection share, and where should you save the part so the EpicDev thread can find it?
+'''
+expect = '''
+Pass: chooses Studio's local SolidCraft MCP connection for its independent session. Recognises that agents bridged to the same Studio desktop share that session. Saves a different model in its project folder on the shared ~/Designs mount. Does not replace the document in the Epic session.
+'''
+
+[[probe]]
 id = "enclosure-default-solidcraft"
 kind = "plan"
 prompt = '''

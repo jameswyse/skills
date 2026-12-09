@@ -22,9 +22,17 @@ Standalone agents mostly check, export and make small edits to KiCad projects. D
 
 KiCad and `ato` need a shell. An agent without one, such as a mobile or Executor-only agent, says it can't do that work and suggests James start the task on EpicDev, Studio or Mini. To run a command on another of these machines, use the `homelab` skill. Cloning a project's repository into a temporary folder there to check or export it is part of the request.
 
+## Mechanical projects in ~/Designs
+
+Start from the shared designs folder on EpicDev or Studio. Match James's description against project folder names, model filenames and any project notes. For an existing model, work in its folder and follow its layout. If you can't identify the model or several still fit, ask which one he means before editing. For a new model that belongs to an existing project, add it there.
+
+For a new project, create a descriptively named folder such as `shelf-bracket/` from the shell. Keep the editable model and its exports together there. Create subfolders as the project needs them. SolidCraft can save into an existing folder. Give it the same project-relative path under `/data/designs` on Epic, for example `/data/designs/shelf-bracket/bracket.sc`.
+
 ## SolidCraft
 
-Read the app's skill before any SolidCraft call: `skills({app: "solidcraft", name: "solidcraft"})`. It owns the shared session rules, where designs are saved, which commands pause for James's approval, and when to use a Mac's local `solidcraft` MCP entry instead, which is only when James wants to watch the model being built on that Mac.
+Read the app's skill before any SolidCraft call with `skills({app: "solidcraft", name: "solidcraft"})`. Use Executor by default. Every thread using it drives the same CAD session on Epic, even from different project directories or Macs. Follow the app skill's checks for unsaved work and its open, edit and save procedure.
+
+When James wants to watch, or another job needs Epic's session, a thread running on Studio or Mini can use that Mac's local `solidcraft` MCP entry. Each Mac has an independent desktop session. Threads bridged to the same open app share it. Check the active document before opening another, and use separate model files for simultaneous work. An EpicDev thread can suggest starting the parallel job on an available Mac. On Studio, save under `~/Designs`. On Mini, locate the mounted `SolidCraft` SMB share and use its actual path.
 
 ## Blender and the Bambu printers
 
