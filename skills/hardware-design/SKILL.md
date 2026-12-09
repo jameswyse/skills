@@ -24,9 +24,11 @@ KiCad and `ato` need a shell. An agent without one, such as a mobile or Executor
 
 ## Mechanical projects in ~/Designs
 
-Start from the shared designs folder on EpicDev or Studio. Match James's description against project folder names, model filenames and any project notes. For an existing model, work in its folder and follow its layout. If you can't identify the model or several still fit, ask which one he means before editing. For a new model that belongs to an existing project, add it there.
+Start from the shared designs folder on EpicDev or Studio. Match James's description against project folders, model filenames and project notes. Use the revision he names, or the highest numbered revision of the matching design by default. In an older project with named variants, identify the one he means before editing. Ask if several still fit.
 
-For a new project, create a descriptively named folder such as `shelf-bracket/` from the shell. Keep the editable model and its exports together there. Create subfolders as the project needs them. SolidCraft can save into an existing folder. Give it the same project-relative path under `/data/designs` on Epic, for example `/data/designs/shelf-bracket/bracket.sc`.
+Create a new project's first revision from the shell, for example `~/Designs/shelf-bracket/v001/`. SolidCraft saves into the same folder at `/data/designs/shelf-bracket/v001/` on Epic. Keep working saves and export retries in the active revision. For a requested revision or a design change after handoff or a test print, create the next numbered sibling, such as `v002/`. If another thread has already created that number, reserve the next unused one.
+
+Copy the chosen base revision's editable parts, assembly and referenced inputs into the new folder before editing. Keep part filenames stable and check that assembly references resolve to the new copies. Generate exports and previews from that revision's sources and keep its fit tests inside it. Preserve earlier revisions. For an unnumbered design, start its first numbered folder from the selected legacy files and leave those originals in place. Give James the revision-relative filenames with the project and revision in the path.
 
 ## SolidCraft
 

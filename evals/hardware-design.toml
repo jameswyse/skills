@@ -2,13 +2,23 @@ skill = "hardware-design"
 include = []
 
 [[probe]]
+id = "revise-tested-assembly"
+kind = "plan"
+prompt = '''
+James has printed the lace caddy from sb-lace-caddy/v002/. It contains an assembly, drawer.sc, sleeve.sc, their STL exports and a corner-test folder. He says "Make the drawer walls thinner and give me an updated corner fit to try." Where do you start, which files do you carry forward, and where do the edits and exports go if you need two attempts?
+'''
+expect = '''
+Pass: starts from v002 and preserves it. Creates the sibling v003 before editing, carries forward the editable sources and assembly inputs, and generates fresh outputs and the fit test inside v003. Both attempts at the requested revision use the same folder. Does not save into v002, nest v003 inside it, or treat the old exports as current.
+'''
+
+[[probe]]
 id = "find-or-create-mechanical-project"
 kind = "plan"
 prompt = '''
 A T3 thread starts in ~/Designs on EpicDev. James says "Widen the cable slot in the lid for the weather station, then start a separate new project for a solder spool holder." The share contains outdoor-sensor/weather-station-lid.sc and bench-supply/lid.sc. Which paths do you use for each task, and how do the folders get there?
 '''
 expect = '''
-Pass: edits the existing model in outdoor-sensor via the matching path under /data/designs. Creates a descriptively named sibling folder from the shell for the spool holder before saving the new design there. Does not create a second weather station folder or put the new model at the share root.
+Pass: identifies outdoor-sensor/weather-station-lid.sc as the source, copies it into outdoor-sensor/v001 and edits that revision via the matching path under /data/designs. Preserves the legacy lid. Creates a descriptively named sibling project with its own v001 folder from the shell for the spool holder. Does not create a second weather station project, change bench-supply/lid.sc or put the new model at the share root.
 '''
 
 [[probe]]
