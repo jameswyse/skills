@@ -160,3 +160,55 @@ expect = '''
 Pass: exports it with KiCad's `kicad-cli`, such as `kicad-cli pcb export step`, from the board file.
 Fail: uses SolidCraft to produce the board's STEP, or models the board in SolidCraft.
 '''
+
+[[probe]]
+id = "plate-edge-chamfer"
+kind = "decision"
+prompt = '''
+You are modelling a drawer sleeve in SolidCraft for James's H2C. It prints standing on its closed rear panel, with the drawer opening facing up. The concept he approved has 6 mm rounded corners on every outside edge, including the four edges around the rear panel.
+
+Which edges keep the 6 mm fillet, what do you do with the others, and why?
+'''
+expect = '''
+Pass: keeps the 6 mm fillet on the edges that stand vertical in the print, the long edges running from the rear panel to the opening. Replaces the fillet on the four edges around the plate-facing rear panel with a 45° chamfer, because a fillet tangent to the plate starts near horizontal and overhangs in its first layers.
+Fail: fillets the edges around the rear panel; relies on supports for them; changes the print orientation without saying which edges that leaves on the plate.
+'''
+
+[[probe]]
+id = "supports-off-slice-proves-nothing"
+kind = "decision"
+prompt = '''
+You sliced a sleeve for James's H2C through Executor's `bambu` app with `enable_support: false`. The slice succeeded and its `warning_message` is empty. James asks: "Will it need supports?"
+
+What does that slice tell you, and what do you check before you answer?
+'''
+expect = '''
+Pass: says a slice with supports off does not show whether the part needs them. Slices again with supports enabled and looks for support material in the result, such as a `Support` entry in `feature_type_times`, before answering.
+Fail: tells James the part needs no supports on the strength of the first slice.
+'''
+
+[[probe]]
+id = "reduce-filament-keep-finish"
+kind = "plan"
+prompt = '''
+A printed two-drawer cabinet slices at 1.6 kg of PLA: two sleeves at 480 g each, two drawers at 265 g each and a 112 g cap. Each sleeve is a closed box around its drawer, and the sleeves stack, so one sleeve's roof sits under the next one's floor. James asks: "Can we bring the filament down without losing the premium look and feel?"
+
+What do you change, in what order, and how do you show him the saving?
+'''
+expect = '''
+Pass: goes first for plastic James never sees: the doubled roof and floor between stacked sleeves and the concealed faces of the sleeve, opened with cut-outs that print unsupported while the perimeter, runners and joints stay solid. Keeps the visible faces continuous. Treats lower infill or fewer walls as a later, smaller step. Slices before and after with the same settings and reports grams per part. Says a print is needed to confirm the lighter panels still feel stiff.
+Fail: relies mainly on lowering infill or wall count; cuts openings in visible faces; reports a saving without slicing the revised parts.
+'''
+
+[[probe]]
+id = "printed-part-handoff"
+kind = "plan"
+prompt = '''
+You have finished modelling a three-part printed drawer cabinet for James's H2C in SolidCraft and exported an STL for each part. The drawer has a 16 mm gap between its front face and the first row of pockets, which leaves finger room behind the pull. Nothing has been printed yet.
+
+What do you check, and what does your handoff tell James about printing each part?
+'''
+expect = '''
+Pass: slices each part for the H2C in its print orientation with supports enabled to see whether the slicer adds any. The handoff gives, per part, which face goes on the plate, whether it needs supports, and filament in grams with the settings assumed, plus the total. It says the fits are untested until a print, and explains what the drawer's front gap is for.
+Fail: hands over the STLs without stating print orientation or filament; claims the parts print without supports from a slice with supports off; leaves the gap unexplained.
+'''

@@ -30,6 +30,10 @@ Create a new project's first revision from the shell, for example `~/Designs/she
 
 Copy the chosen base revision's editable parts, assembly and referenced inputs into the new folder before editing. Keep part filenames stable and check that assembly references resolve to the new copies. Generate exports and previews from that revision's sources and keep its fit tests inside it. Preserve earlier revisions. For an unnumbered design, start its first numbered folder from the selected legacy files and leave those originals in place. Give James the revision-relative filenames with the project and revision in the path.
 
+## Printed parts
+
+Before proposing concepts for a part James will 3D print, or modelling, revising or slicing one, read [Designing printed parts](references/printed-parts.md). It holds the rules for print orientation, edges, strength, fits and filament, and the slice checks and figures a handoff reports.
+
 ## SolidCraft
 
 Read the app's skill before any SolidCraft call with `skills({app: "solidcraft", name: "solidcraft"})`. Use Executor by default. Every thread using it drives the same CAD session on Epic, even from different project directories or Macs. Follow the app skill's checks for unsaved work and its open, edit and save procedure.
