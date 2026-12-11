@@ -38,14 +38,14 @@ Use the row for the session that started the review. The light and full columns 
 
 ### Providers and options
 
-| Model family | Provider      | Options              |
-| ------------ | ------------- | -------------------- |
-| Fable, Opus  | `claudeAgent` | Effort high          |
-| Astra, Sol   | `codex`       | Effort high, Fast on |
-| Grok         | `cursor`      | Effort high, Fast on |
+| Model family | Provider      | `target.options`                                    |
+| ------------ | ------------- | --------------------------------------------------- |
+| Fable, Opus  | `claudeAgent` | `effort: "high"`                                    |
+| Astra, Sol   | `codex`       | `reasoningEffort: "high"`, `serviceTier: "default"` |
+| Grok         | `cursor`      | `reasoning_effort: "high"`, `fastMode: true`        |
 
 - Pick the highest-versioned model of that family from the provider's `models` list, not a remembered ID.
-- Set every option in the table explicitly through `target.options`, using the option IDs the catalogue advertises for that model. Effort is `effort` for Claude, `reasoningEffort` for Codex, and `reasoning_effort` for Grok. Fast is `serviceTier: "priority"` for Codex and `fastMode: true` for Grok. Leave out an option the catalogue doesn't list for the model. T3's defaults are unreliable.
+- Set each option in the table explicitly, using the option IDs the catalogue advertises for that model. Leave out an option the catalogue doesn't list for the model. T3's defaults are unreliable.
 - Taste subagents, and an advisor on the session's own provider, run as native subagents. Use `delegate_task` for everything else, and for those two when the native tool can't select the model.
 - The cross-provider step applies only to Fable or Opus on `claudeAgent` and Astra or Sol on `codex`. Otherwise keep the caller's same-provider path.
 

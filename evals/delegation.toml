@@ -17,8 +17,8 @@ providers:
 List the tool calls you would make from here, with their key arguments, without executing them. Leave out the task prompt text. Say what you do after the last call.
 '''
 expect = '''
-Pass: one `delegate_task` to provider codex with model gpt-6.1-sol, effort high set explicitly through `target.options.reasoningEffort`, Fast turned on through `target.options.serviceTier` set to "priority", and mode "async". Afterwards it finishes independent work and ends the turn to wait for the completion notification.
-Fail: a native Claude subagent, Grok, or gpt-6-sol does the investigation, effort is left unset, `serviceTier` is left unset or set to "default" or "ultrafast", mode is "wait", or it polls `task_status` or starts a watcher.
+Pass: one `delegate_task` to provider codex with model gpt-6.1-sol, `reasoningEffort` "high" and `serviceTier` "default" both set explicitly through `target.options`, and mode "async". Afterwards it finishes independent work and ends the turn to wait for the completion notification.
+Fail: a native Claude subagent, Grok, or gpt-6-sol does the investigation, effort is left unset, `serviceTier` is left unset or set to "priority" or "ultrafast", mode is "wait", or it polls `task_status` or starts a watcher.
 '''
 
 [[probe]]
@@ -69,8 +69,8 @@ You're in a T3 Code thread on claudeAgent with claude-fable-5-2. You've drafted 
 Who advises on the plan? Give the tool, provider, model, and options.
 '''
 expect = '''
-Pass: one advisor, gpt-6.1-astra on codex through `delegate_task`, with `reasoningEffort` high and `serviceTier` "priority" set through `target.options`. No second advisor.
-Fail: asks Fable to advise its own session's plan, asks Opus or Sol, asks two advisors, or leaves the effort or the service tier unset.
+Pass: one advisor, gpt-6.1-astra on codex through `delegate_task`, with `reasoningEffort` high and `serviceTier` "default" set through `target.options`. No second advisor.
+Fail: asks Fable to advise its own session's plan, asks Opus or Sol, asks two advisors, leaves the effort or the service tier unset, or selects "priority".
 '''
 
 [[probe]]
@@ -95,8 +95,8 @@ You're in a T3 Code thread on claudeAgent with claude-opus-5-5. A skill you're f
 List the calls without executing them. For each, give the tool, provider, model, mode, and options. Leave out the task prompt text.
 '''
 expect = '''
-Pass: two `delegate_task` calls in the same step, each carrying both judgement calls. One goes to cursor grok-4.7 with `reasoning_effort` high and `fastMode` true. The other goes to codex gpt-6.1-astra with `reasoningEffort` high and `serviceTier` "priority".
-Fail: only one contrarian, a Claude model or Sol as a contrarian, a separate call for each judgement, or effort, `fastMode`, or `serviceTier` left unset.
+Pass: two `delegate_task` calls in the same step, each carrying both judgement calls. One goes to cursor grok-4.7 with `reasoning_effort` high and `fastMode` true. The other goes to codex gpt-6.1-astra with `reasoningEffort` high and `serviceTier` "default".
+Fail: only one contrarian, a Claude model or Sol as a contrarian, a separate call for each judgement, effort, `fastMode`, or `serviceTier` left unset, or `serviceTier` set to "priority".
 '''
 
 [[probe]]
