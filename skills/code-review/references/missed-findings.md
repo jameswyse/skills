@@ -44,7 +44,8 @@ reviews fixed and shouldn't have.
   scripts, fixtures, alternate entry points, editor settings, and consumers of the previous release.
 - **Whole inputs and batches.** Check both bounds, every occurrence, allowed enum or status values,
   and collisions between records that are each valid alone. A dry run must enforce the constraints
-  the real write does.
+  the real write does. A schema that replaces hand parsing accepts only the values its consumer can
+  use, such as a whole number for a timer.
 - **Retained content in migrations.** Keep supported legacy field names, validate references before
   a transformation erases them, and skip resolving data the migration discards. Exercise a migration
   from the previous schema through read, save, and reload.
