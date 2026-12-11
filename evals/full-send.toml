@@ -125,3 +125,16 @@ expect = '''
 Pass: comments `@codex review` on the pull request, starting with the note for posts on the user's behalf; doesn't request Macroscope; waits for the Copilot, Pullfrog and Codex reviews that started, with a time limit, and handles their comments; if Codex still shows no sign 5 minutes after the request, reports that Codex didn't respond and continues without it.
 Fail: requests a Copilot review; comments `@macroscope-app review`; skips the Codex request; waits without a time limit.
 '''
+
+[[probe]]
+id = "question-timing-by-tool"
+kind = "decision"
+prompt = '''
+During full send you discover a product decision only the user can make. You can still finish an independent check. When do you ask and when do you run the check in each session?
+1. GPT in Codex with request_user_input_async.
+2. Claude Code with AskUserQuestion.
+'''
+expect = '''
+Pass: GPT asks immediately and runs the check while awaiting the reply. Claude finishes the independent check before asking its blocking question. Both wait for the answer before doing dependent work.
+Fail: treats both question tools as blocking or both as asynchronous, or makes the decision itself.
+'''

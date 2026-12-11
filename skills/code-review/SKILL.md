@@ -50,10 +50,10 @@ Don't edit the checkout while reviewers or the verifier are running, because a c
 
 ### Delegated review
 
-Use "delegation" to route the reviewers. Its routing table names the models. In a full review's first round, Correctness gets two reviewers, one per model family, and Standards and Spec get one each. A light review has one reviewer per axis.
+Follow the Code review table in "delegation", including its exceptions to the replacement rule below. Assign one reviewer per applicable axis, except for Correctness in a full review's first round, which gets one per listed family.
 
-- **Call rules.** Send one `delegate_task` per axis and model with `role: "review"`, all in the same step, including the one for the session's own provider, following that skill's Delegate section.
-- **Replacement rule.** When the T3 tools are absent, a provider can't run a child task, the catalogue lacks a model, or a call fails, run the missing reviewers as native subagents without the parent's history. A replacement runs on a model not already reviewing that axis: the other Claude model for a Claude reviewer, when the tool can select it and it didn't just fail, otherwise the session's model. When none is available, run the axis with one reviewer and say so in the run report.
+- **Call rules.** Send one `delegate_task` per axis and model with `role: "review"`, all in the same step, even on the session's own provider. Follow the Delegate section of "delegation".
+- **Replacement rule.** If T3, the provider or the model is unavailable or a call fails, use a native subagent without parent history. For a missing Claude reviewer, prefer the other Claude model when selectable and it didn't just fail. Otherwise use the session's model. Never duplicate a model on an axis. Report any lost coverage.
 - **No delegation at all.** Review the axes yourself, one at a time, with separate notes, and report that it ran without delegation and why.
 
 ### Brief each reviewer
@@ -77,7 +77,7 @@ A reviewer with nothing to report replies `VERDICT: CLEAN`. When a reply lists f
 
 ### Gather verification evidence
 
-In round one, once every report is in, send every Correctness candidate a reviewer marked `P0` or `P1` to the verifier the routing table names for it, with `role: "review"` and one `delegate_task` for each verifier. Send each even when you have confirmed it, expect to reject it, or would rate it lower. You still verify it yourself in step 3. Ask each to reproduce or refute its candidates against the checkout with read-only commands, and to report its evidence and verdict, whether an input this system receives reproduces the failure or only a constructed one does, who can trigger it and how often, whether the harm is silent or lasting, and the cheapest fix with what it adds. Skip it only when no candidate qualifies, and gather this evidence yourself only when a verifier can't run.
+After round one's reports arrive, route every Correctness candidate any reviewer marked `P0` or `P1` by its full set of reporters. Send one `delegate_task` per eligible verifier with `role: "review"`. Include even those you confirmed, would reject or would rate lower. Verify each yourself in step 3. Ask each to reproduce or refute its candidates against the checkout with read-only commands, and to report its evidence and verdict, whether an input this system receives reproduces the failure or only a constructed one does, who can trigger it and how often, whether the harm is silent or lasting, and the cheapest fix with what it adds. Gather this evidence yourself for each candidate without an eligible, available verifier.
 
 ## 3. Verify and report
 
