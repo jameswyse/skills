@@ -25,6 +25,21 @@ A pull request that merges late carries comments on reviews an earlier run measu
 count only the comments whose `created_at` falls after the last run in
 [Calibration history](calibration-history.md).
 
+Then run `python3 <skill-dir>/scripts/collect_review_fixes.py --since <ISO-time> --output <temporary-json-path>`
+with the time of the last run. It reads the run reports and round outcome files that reviews left
+in T3 Code's threads on the machine it runs on. It counts one review for each report table, and its
+totals count only the rows of numbered rounds. Before computing a share from it, read:
+
+- Every report under `unparsed_reports`, whose table the script couldn't read.
+- Every thread in `threads_reporting_more_reviews_than_they_ran`, which repeats another thread's
+  report or restates its own.
+- Every review with a row whose label `uncounted_row_labels` lists, apart from a review bot's row
+  and the `Draft` row for a pull request description check. Any other label marks a second review in
+  the same table.
+
+Leave out the repeats and the reviews of other authors' changes, and count each second review
+separately.
+
 ## Classify
 
 Read each comment with enough of the pull request's diff to judge it. Classify it as:
@@ -37,10 +52,10 @@ Read each comment with enough of the pull request's diff to judge it. Classify i
 For noise that recurs, recommend tuning that bot, such as repository instructions for Copilot,
 instead of changing this review.
 
-Then sample the fixes this review made in the same period, from its run reports and the commits
-that followed each round. Note whether each fix added production logic, and for one that did,
-complete the fix gate from step 3 of the skill against the code as merged. Classify every sampled
-fix as:
+Then sample the fixes this review made in the same period, from the collected run reports and
+outcome files and the commits that followed each round. Note whether each fix added production
+logic, and for one that did, complete the fix gate from step 3 of the skill against the code as
+merged. Classify every sampled fix as:
 
 - **Earned.** The fix removes a real cost and adds no more than that needs. For production logic,
   the gate passes, because a named actor reaches the failure through a sequence the system produces
