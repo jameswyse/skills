@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Probe how Opus and Sol behave with no skill text, the base ref's text, and the working tree's text."""
+"""Probe how models behave with no skill text, the base ref's text, and the working tree's text."""
 
 from __future__ import annotations
 
@@ -27,8 +27,8 @@ REPOSITORY = Path(__file__).resolve().parents[1]
 EVALS = REPOSITORY / "evals"
 REGRESSIONS = "Regressions, where before passes and after fails"
 ARMS = ("none", "before", "after")
-MODELS = {"opus": "claude-opus-5-5", "sol": "gpt-6.1-sol"}
-JUDGE_MODEL = "claude-opus-5-5"
+MODELS = {"opus": "claude-opus-5-5", "astra": "gpt-6.3-astra"}
+JUDGE_MODEL = MODELS["opus"]
 JUDGE_EFFORT = "medium"
 SUBJECT_EFFORT = "high"
 CODEX_ITEM_TYPES_WITHOUT_TOOL_USE = {"reasoning", "error"}

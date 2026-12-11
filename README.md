@@ -42,7 +42,7 @@ This repository's `code-review` replaces Claude Code's bundled `/code-review`. U
 - `babysit-pr` and `open-pr` need an authenticated GitHub CLI. Attaching screenshots needs a version whose `gh pr edit` has `--attach`.
 - `triage-sentry` works best with the [Sentry CLI](https://cli.sentry.dev/).
 - `ux` and `writing` hand some work to the optional skills in [`external-skills.json`](external-skills.json).
-- `bake-off`, `code-review` and `debugging` hand work to other models as `delegation` describes, through T3 Code when it's available, and use the current agent's subagents otherwise.
+- `bake-off`, `code-review` and `debugging` hand work to other models as `delegation` describes, through T3 Code when it's available, and follow the fallback rules for the session and task otherwise.
 - Several skills rely on rules in [`global/AGENTS.md`](global/AGENTS.md), which describes me and my machines. Copy the rules you want into your agent's global instructions.
 
 ## Development
@@ -52,7 +52,7 @@ This repository's `code-review` replaces Claude Code's bundled `/code-review`. U
 | `scripts/sync-skills`                 | Links every skill and the global instructions into `~/.agents`, `~/.claude` and the Codex homes, so edits apply straight away. |
 | `scripts/validate-skills [skill ...]` | Checks each skill's frontmatter against the Agent Skills specification and Claude Code's extensions, and its `SKILL.md` size.  |
 | `scripts/test-skills`                 | Runs the repository's tooling tests.                                                                                           |
-| `scripts/eval-skills [skill ...]`     | Probes skills on Opus and Sol with no skill text, the committed text and the working tree's text, and reports regressions.     |
+| `scripts/eval-skills [skill ...]`     | Compares model responses with no skill text, the committed text and the working tree's text, and reports regressions.          |
 | `scripts/setup-external-skills`       | Installs and updates the skills in `external-skills.json`, and removes ones it no longer lists.                                |
 | `scripts/update-fleet-skills`         | Rolls the pushed commit out to my machines.                                                                                    |
 

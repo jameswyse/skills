@@ -19,7 +19,7 @@ It doesn't authorise merging, force-pushing, production changes, or replying to 
 
 ## Decide or ask
 
-Decide everything yourself except the cases below, which replace the engineering skill's pause rule for this task. Ask only in these cases, after finishing whatever doesn't depend on the answer:
+Decide everything yourself except the cases below, which replace the engineering skill's pause rule for this task. Ask only in these cases:
 
 - the request can't be delivered as written, such as conflicting requirements, evidence that the requested approach fails, or a Spec finding that "code-review" leaves to the user;
 - neither the request nor the codebase settles a choice about product behaviour, a public interface, stored data, dependencies, or infrastructure, and a wrong guess would mean rework after review;
@@ -27,7 +27,7 @@ Decide everything yourself except the cases below, which replace the engineering
 - missing access, or a check failure the branch didn't cause, still blocks progress after the retries "babysit-pr" allows;
 - the pull request is in a merge queue.
 
-Ask with the session's question tool, such as `AskUserQuestion` in Claude Code or `request_user_input` in Codex, because a question in an ordinary message leaves the thread looking finished. The tool holds the turn until the user answers, which is why the independent work comes first. Put the blocker, the pull request link when there is one, and the options in the question, with your recommended option first. Without a question tool, or when it returns no answer, leave any pull request open and lead the final account with the question.
+Use the question tool when available because an ordinary message leaves the thread looking finished. On GPT with `request_user_input_async`, ask as soon as the blocker is clear and continue independent work while the answer is pending. Wait for the answer before taking any step that depends on it. In Claude Code or with a blocking question tool, finish independent work first, then ask with `AskUserQuestion` or the available question tool. Put the blocker, the pull request link when there is one, and the options in the question, with your recommended option first. Without a question tool, or when it returns no answer, leave any pull request open and lead the final account with the question.
 
 ## Other issues
 

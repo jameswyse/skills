@@ -9,17 +9,15 @@ This skill owns experience, interaction, visual presentation, accessibility, int
 
 ## Experience first
 
-The product is the experience. When implementation convenience conflicts with user delight, choose delight. The user is the person completing the task, so explain trade-offs from their seat. Foundational thinking governs the order of the work, and this section sets its target.
+Explain trade-offs from the perspective of the person completing the task. Put their experience ahead of implementation convenience. Prefer fewer polished features and keep only controls that support the central workflow.
 
-- Say no to features, controls, and options that don't earn their place, and ship fewer polished features instead of more rough ones.
-- Improve the central workflow. Each feature should support it or be removed.
 - When the user asked to explore a design, prototype before committing to production code.
 - Refine transitions, alignment, spacing, feedback, and error states.
 
 ## Route the task
 
 - For a generated HTML report, use "html-report".
-- Three interface skills are user-invoked, so you can only recommend them, and only when one is installed and fits the request: `interface-review` reviews uncommitted changes, a branch, a commit range, or a pull request for interface quality. `variant` builds several genuinely different versions of one piece of UI behind a picker. `explain-interface` explains how a live interface or named visual effect was built, or reconstructs it from a screenshot.
+- Three interface skills are user-invoked, so you can only recommend them, and only when one is installed and fits the request: `interface-review` reviews uncommitted changes, a branch, a commit range, or a pull request for interface quality. `variant` builds several genuinely different versions of one piece of UI behind a picker. `explain-interface` explains how a live interface or named visual effect was built, or reconstructs it from a screenshot. When you recommend one, continue the requested work with the tools you can use yourself.
 - Give each design decision one owner, and load that skill before the edit it governs. Before writing or changing any user-facing text, load `better-writing`. Before changing a transition, animation, icon, or surface detail such as alignment, radius, or shadow, load `better-ui`, which owns motion values and behaviour. Before changing focus, keyboard behaviour, a transition, or an animation, load `better-accessibility`, which owns reduced-motion requirements.
 
 ## Avoid generated-page defaults

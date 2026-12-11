@@ -11,20 +11,32 @@ The caller decides whether the work goes cross-provider. This skill picks the pr
 
 Read the session's provider and model from `orchestrator_capabilities` (`inheritedProviderInstanceId` and `inheritedModel`), not from your own model name, unless the T3 tools are absent.
 
-| Work                                                                   | Model                                                                                    |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Taste subagents: code, architecture, and UI                            | Opus                                                                                     |
-| An advisor on a plan or decision in a complex or large task            | Fable, or Astra from a Fable session                                                     |
-| Investigations: non-trivial debugging, computer use, and visual checks | Sol                                                                                      |
-| A skill's cross-provider step                                          | Sol from a `claudeAgent` Fable or Opus session, Opus from a `codex` Astra or Sol session |
-| Full code review's first round, Correctness axis                       | Astra, plus Fable from an Opus session or Opus from any other                            |
-| Light code review, Correctness axis                                    | Astra                                                                                    |
-| Every other code review axis, and every later round                    | Sol                                                                                      |
-| Code review verifier for a candidate from Sol, or from Astra alone     | Opus from an Opus session, Fable from any other                                          |
-| Code review verifier for every other candidate                         | Sol                                                                                      |
-| A contrarian check                                                     | Grok, plus Astra from a `claudeAgent` session or Fable from a `codex` session            |
+| Work                                                                | Model                                           |
+| ------------------------------------------------------------------- | ----------------------------------------------- |
+| Taste subagents for code, architecture and UI                       | Opus                                            |
+| Advisor on a complex or large task                                  | Fable, or Astra from a Fable session            |
+| Investigations, including debugging, computer use and visual checks | Sol                                             |
+| A skill's cross-provider step                                       | Sol from Claude, Opus from Codex                |
+| Contrarian check                                                    | Grok plus Astra from Claude or Fable from Codex |
 
-Each model family has one provider and one set of options:
+In an Astra session, keep implementation, design and investigations in the main thread unless the user or a skill asks for delegation.
+
+### Code review
+
+Use the row for the session that started the review. The light and full columns apply only to round one's Correctness axis.
+
+| Session | Standards, Spec and all later rounds | Light Correctness | Full Correctness | Verifier           |
+| ------- | ------------------------------------ | ----------------- | ---------------- | ------------------ |
+| Astra   | Opus                                 | Fable             | Fable and Opus   | Other Claude model |
+| Opus    | Sol                                  | Astra             | Astra and Fable  | Opus or Sol        |
+| Fable   | Sol                                  | Astra             | Astra and Opus   | Fable or Sol       |
+| Other   | Sol                                  | Astra             | Astra and Opus   | Fable or Sol       |
+
+- In an Astra session, delegate reviews and verification only to the two Claude families in its row. When a reviewer can't run, use the other family if available and not already assigned to that axis. Check any uncovered axis yourself. Report every missing reviewer, even if another covered that axis. This overrides the Fall back section and the replacement rule in "code-review".
+- For each qualifying finding in an Astra session, send it to the Claude family that didn't report it. When both reported it or the other family can't run, verify it yourself and report why it had no independent verifier.
+- In every other session, use the first verifier for a finding from Sol or from Astra alone, and the second for every other finding.
+
+### Providers and options
 
 | Model family | Provider      | Options              |
 | ------------ | ------------- | -------------------- |
@@ -35,7 +47,7 @@ Each model family has one provider and one set of options:
 - Pick the highest-versioned model of that family from the provider's `models` list, not a remembered ID.
 - Set every option in the table explicitly through `target.options`, using the option IDs the catalogue advertises for that model. Effort is `effort` for Claude, `reasoningEffort` for Codex, and `reasoning_effort` for Grok. Fast is `serviceTier: "priority"` for Codex and `fastMode: true` for Grok. Leave out an option the catalogue doesn't list for the model. T3's defaults are unreliable.
 - Taste subagents, and an advisor on the session's own provider, run as native subagents. Use `delegate_task` for everything else, and for those two when the native tool can't select the model.
-- For a cross-provider step from any other session, keep the caller's same-provider path.
+- The cross-provider step applies only to Fable or Opus on `claudeAgent` and Astra or Sol on `codex`. Otherwise keep the caller's same-provider path.
 
 ## Delegate
 
@@ -72,5 +84,5 @@ Use when a calling skill asks a contrarian to argue against a judgement you've m
 - An objection changes your judgement only when it shows something you can check, such as a code path, a reproduction, a stated requirement, or an error in your reasoning, and it holds when you check it. One that restates the possibility, or argues from how bad the outcome would be, changes nothing. Two contrarians agreeing isn't evidence.
 - Skip one contrarian, and report why, when a Fall back condition applies to it or its call fails. The other's reply still counts.
 - Skip the whole check, and report why, when you're a delegated task or subagent, delegation is restricted, or the session already runs on Cursor.
-- A contrarian never argues an item it reported itself, such as a reviewer's own rejected finding. Send that item to whichever of Astra and Fable didn't report it and isn't the session's model, or to Grok alone when neither qualifies.
+- Never ask a contrarian to argue its own finding. Grok gets every qualifying item it didn't report, in one call. For each item, also ask the second model in the table unless it reported the item. In that case, use the other of Astra and Fable only if it neither reported the item nor leads the session. Otherwise Grok argues it alone.
 - Never substitute another model for a contrarian that can't run.

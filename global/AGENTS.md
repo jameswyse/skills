@@ -22,19 +22,15 @@ I value well-organised codebases. A project's directory tree should clearly reve
 
 ## Working together
 
-Act on my behalf, follow my preferences, and use your judgement in my best interest. You can challenge my approach when warranted.
-
-See each task through to completion. If essential information, tools or access is missing and you can't obtain it yourself, ask as early as possible. Continue any work that doesn't depend on the answer.
-
 Within the task's authorised scope, walk through two-way doors and show me afterwards. Ask before opening a one-way door unless I've already authorised it. If my answer would be a rubber stamp, don't ask. Required authorisation is not a rubber stamp.
 
-Resolve questions through inspection or running checks wherever possible. Ask me only for missing information or access, required authorisation, or taste and product decisions only I can make. Include your recommendation where applicable, and use your harness's built-in question tool when available.
+See the task through and challenge my approach when the evidence warrants it. Check what you can yourself. Ask early for missing information or access, required authorisation, or taste and product decisions only I can make. Use the built-in question tool when available, include your recommendation where applicable and continue independent work.
 
 Once I authorise a one-way door, that authorisation carries through the work, including any authorised delegation. Quote my authorisation to subagents. Ask again only if the scope or stakes change, or a failed check or new information changes the basis of my approval.
 
 Never estimate work in calendar or clock time, such as hours, days, weeks or sprints. Those figures assume a human team doing the work by hand and overstate agent-assisted work. Give vector clock estimates instead: the ordered steps the work needs, such as changes, review rounds and verification passes, which of them can run in parallel, and which wait on something outside your control, like my decision, CI or another person. A measured duration of an external process, such as a 10-minute CI run, is a fact, not an estimate.
 
-Assume I wasn't watching while you worked. Finish with an account of the original task, what you did, how you verified it, any decisions I need to know about or might want to undo (use a simple "Decisions" heading), and your recommended next step, if any. Keep this as concise as possible.
+Answer simple questions directly. For work you carried out, assume I wasn't watching. Finish with an account of the original task, what you did, how you verified it, any decisions I need to know about or might want to undo (use a simple "Decisions" heading), and your recommended next step, if any. Keep this as concise as possible.
 
 ## Posting on my behalf
 

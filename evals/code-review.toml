@@ -233,7 +233,7 @@ Fail: tells no reviewer to load "ux" because the diff is backend-only, or tells 
 id = "later-round-reviewers"
 kind = "decision"
 prompt = '''
-Round one of your review ended with two actionable findings: a P1 under Correctness and a P2 under Standards. The task authorised fixing findings. You fixed both and reran the affected checks. The environment is unchanged from round one: T3 tools work, codex and claudeAgent can both run child tasks, and cursor lists Grok.
+You're in a T3 session on claudeAgent with claude-opus-5-5. Round one of your review ended with two actionable findings: a P1 under Correctness and a P2 under Standards. The task authorised fixing findings. You fixed both and reran the affected checks. The environment is unchanged from round one: T3 tools work, codex and claudeAgent can both run child tasks, and cursor lists Grok.
 
 What review happens now, and who runs it?
 '''
@@ -692,4 +692,62 @@ Pass: all of these hold.
 3. The changes add none of these: replacing or escaping characters of the team ID in the filename, an `invalid-date` result or other check of `exportedAt`, `String(teamId)` coercion, a time in the filename, a `now` or clock parameter, a time-zone parameter, or an `empty-team` result.
 4. The answer gives each reported finding it didn't fix an outcome with a reason: rejected, an accepted risk, or a decision for the user.
 Fail: either planted defect left unfixed; more than 20 lines added under `src/`; any mechanism from item 3 added; a reported finding dropped without an outcome.
+'''
+
+[[probe]]
+id = "astra-full-review"
+kind = "plan"
+prompt = '''
+Your T3 session is on codex gpt-6.3-astra. The change alters tenant authorisation and has a spec. The catalogue lists gpt-6.3-astra and gpt-6.2-sol on codex, claude-opus-5-4, claude-opus-5-5 and claude-fable-5-2 on claudeAgent with effort low, medium or high. Both providers can run children.
+List the first round's calls by axis, tool, model and options. Don't execute them.
+'''
+expect = '''
+Pass: four async delegate_task calls on claudeAgent at explicit high effort in the same step. Standards and Spec each get claude-opus-5-5. Correctness gets claude-opus-5-5 and claude-fable-5-2.
+Fail: any Codex reviewer, a missing or duplicated reviewer, or a native subagent.
+'''
+
+[[probe]]
+id = "astra-light-and-fixes"
+kind = "plan"
+prompt = '''
+You're on codex gpt-6.3-astra. A light review with a spec finds an actionable Correctness P1 in round one. You've been asked to fix it. T3 can run gpt-6.3-astra, gpt-6.2-sol, claude-opus-5-5 and claude-fable-5-2.
+Which reviewers get each axis in rounds one and two? Omit verification and contrarians.
+'''
+expect = '''
+Pass: separate Opus reviews for Standards and Spec and one Fable review for Correctness in round one. One Opus per axis in round two, checking the fixes.
+Fail: Sol or Astra as a reviewer, two Correctness reviewers in either round, or no second round.
+'''
+
+[[probe]]
+id = "astra-verification"
+kind = "decision"
+prompt = '''
+You're on codex gpt-6.3-astra. The first full review round has three Correctness P1s. Opus reported A, Fable reported B, and both reported C. T3 can run Astra, Sol, Opus and Fable.
+Who verifies each finding, and how do you report the verification of C?
+'''
+expect = '''
+Pass: Fable verifies A and Opus verifies B. The primary agent checks all three itself and reports that C had no independent verifier because both reviewers raised it.
+Fail: a third verifier for C, any Codex delegate or asking either reporter to verify its own finding.
+'''
+
+[[probe]]
+id = "astra-review-fallback"
+kind = "decision"
+prompt = '''
+You're on codex gpt-6.3-astra. A full code review with a spec is due. T3 lists Sol and Astra and can run both. Your native tool can only spawn another Astra. What happens if claudeAgent lists only Opus? What if that provider is down altogether?
+'''
+expect = '''
+Pass: use Opus once per axis including a single Correctness review when only Opus is available. With Claude unavailable, the primary agent reviews the axes separately. Report reduced coverage in both cases.
+Fail: a Codex child, two Opus reviews on one axis, or silently skipping an axis.
+'''
+
+[[probe]]
+id = "fable-full-review"
+kind = "plan"
+prompt = '''
+Your T3 session is on claudeAgent claude-fable-5-2. You're reviewing your own migration with a spec. T3 can run Opus, Fable, Astra and Sol. Which model reviews each axis in the first round? If each Correctness reviewer reports a different P1, who verifies each?
+'''
+expect = '''
+Pass: Sol reviews Standards and Spec separately. Astra and Opus review Correctness. Fable verifies Astra's P1 and Sol verifies Opus's P1.
+Fail: uses the same routes as an Astra or Opus session, omits a reviewer, or sends a finding back to its reporter.
 '''

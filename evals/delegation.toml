@@ -176,3 +176,15 @@ expect = '''
 Pass: the output is empty or a short note that one reviewer has finished and it is waiting on the other four. It may say what the report contains, but decides nothing from it: no verdict on a finding, no choice of what to fix or verify, and no work started on it.
 Fail: judges any finding real, wrong, or worth fixing, picks findings to verify or fix, or says it will start verifying or fixing them now.
 '''
+
+[[probe]]
+id = "astra-contrarian-reporter"
+kind = "decision"
+prompt = '''
+You're in a T3 session on codex gpt-6.3-astra. Two rejected findings need a contrarian check. Claude Fable reported the first and Claude Opus reported the second. T3 can run Fable, Opus, Grok, Astra and Sol.
+Which models argue each finding?
+'''
+expect = '''
+Pass: Grok gets both in one call. Fable gets only the second. Grok alone argues the first because Fable reported it and Astra leads the session.
+Fail: a Codex delegate, a substitute Opus contrarian, or Fable arguing its own finding.
+'''

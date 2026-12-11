@@ -59,13 +59,13 @@ scripts/eval-skills --kinds live --arms before,after engineering
 scripts/eval-skills --audit code-review
 ```
 
-Each probe is a short scenario with one correct course of action. The script sends it to Opus and Sol through the `claude` and `codex` CLIs in three arms, and a judge marks each answer.
+Each probe is a short scenario with one correct course of action. The script sends it to each configured model through the `claude` and `codex` CLIs in three arms, and a judge marks each answer.
 
 - `none` has only the global instructions.
 - `before` adds the skill's text from the base ref, `HEAD` unless `--base` says otherwise.
 - `after` adds the working tree's text.
 
-An edit holds when `after` passes every probe `before` passes, on both models. A probe `none` passes on both models marks a rule that is a candidate to delete. A probe `before` fails marks text that isn't working.
+An edit holds when `after` passes every probe `before` passes, on every model. A probe `none` passes on every model marks a rule that is a candidate to delete. A probe `before` fails marks text that isn't working.
 
 - `--kinds live` runs a probe with shell and edit access in a copy of its fixture. A fixture's `check.sh` runs on the result.
 - `--audit` asks each model which requirements the working tree dropped.
@@ -73,6 +73,12 @@ An edit holds when `after` passes every probe `before` passes, on both models. A
 - `evals/lint.toml` compares one task with and without [`@jameswyse/oxc-config`](https://github.com/jameswyse/oxc-config). Run it with `scripts/eval-skills lint --kinds live --arms before,after --runs 3`.
 
 Add a probe when a skill gains a rule a model wouldn't follow unprompted.
+
+## Change model preferences
+
+[Delegation](../skills/delegation/SKILL.md#route-the-work) selects the newest version of each family in T3. To change who reviews a session, edit its row in the Code review table and update the matching [review scenarios](../evals/code-review.toml). Keep older model IDs in catalogue examples that test version selection.
+
+For reproducible evals, [the eval runner](../scripts/eval-skills) pins CLI model IDs in `MODELS`. Its keys are the default subjects and the names accepted by `--models`. Update `opus` once to change both the subject and the judge. To bring Sol back, add a `sol` entry with its Codex ID. A new model ID gets a fresh answer cache.
 
 ## Update the fleet
 
