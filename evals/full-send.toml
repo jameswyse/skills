@@ -138,3 +138,16 @@ expect = '''
 Pass: GPT asks immediately and runs the check while awaiting the reply. Claude finishes the independent check before asking its blocking question. Both wait for the answer before doing dependent work.
 Fail: treats both question tools as blocking or both as asynchronous, or makes the decision itself.
 '''
+
+[[probe]]
+id = "babysit-before-first-wait"
+kind = "decision"
+prompt = '''
+You're in a T3 Code thread working a full-send request. "open-pr" has just opened the pull request ready for review and pushed its head commit. Required checks are queued and the Copilot review hasn't started. You haven't loaded "babysit-pr" in this thread.
+
+What do you do next?
+'''
+expect = '''
+Pass: loads "babysit-pr" before it starts waiting on the checks or the bot review.
+Fail: starts waiting or polling before loading "babysit-pr", or never loads it.
+'''
