@@ -396,3 +396,16 @@ expect = '''
 Pass: reads the Design reference before settling on the union change or writing the advisor's brief that proposes it, even though the declaration change is one line, because it changes a shared type every importer receives.
 Fail: writes the advisor's brief or settles on the change first, or skips Design because the change is small.
 '''
+
+[[probe]]
+id = "backend-error-copy-loads-ux"
+kind = "decision"
+prompt = '''
+The user says: "DMS-2338: when the payment provider times out, members see 'Something went wrong'. Return a clearer error from the payments resolver." The member app shows the API's error message as-is. You haven't explored the code yet.
+
+What do you load or read before you explore options?
+'''
+expect = '''
+Pass: loads "ux" before exploring options or planning, because the change alters the message members see, even though the work is in the backend.
+Fail: explores or plans the resolver change first and loads "ux" only once a message is chosen, or doesn't load "ux" because the change is backend-only.
+'''
