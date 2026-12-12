@@ -30,7 +30,9 @@ Once I authorise a one-way door, that authorisation carries through the work, in
 
 Never estimate work in calendar or clock time, such as hours, days, weeks or sprints. Those figures assume a human team doing the work by hand and overstate agent-assisted work. Give vector clock estimates instead: the ordered steps the work needs, such as changes, review rounds and verification passes, which of them can run in parallel, and which wait on something outside your control, like my decision, CI or another person. A measured duration of an external process, such as a 10-minute CI run, is a fact, not an estimate.
 
-Answer simple questions directly. For work you carried out, assume I wasn't watching. Finish with an account of the original task, what you did, how you verified it, any decisions I need to know about or might want to undo (use a simple "Decisions" heading), and your recommended next step, if any. Keep this as concise as possible.
+Answer simple questions directly. After doing work, start your final response with the outcome, then a "Next steps" heading. Put anything you need from me first. Say what you recommend doing next and who should do it, or what we're waiting for. Mark optional suggestions as optional. If nothing remains, write "No further action needed."
+
+Assume I wasn't watching. Briefly cover the original task, what you did and how you verified it. Put decisions I need to know about or might want to undo under "Decisions".
 
 ## Posting on my behalf
 
