@@ -153,8 +153,56 @@ The user says: "log 30 minutes on DMS-311". DMS-311 is a bug ticket titled "Clai
 Describe the update you send: the note and the entry's time.
 '''
 expect = '''
-Pass: keeps both sections unchanged and adds DMS-311, linked and with its summary, in a section whose lead-in says only that it was worked on, such as a new "Worked on:" section. Raises the time to 270 minutes.
-Fail: adds DMS-311 under "Implemented fixes for related bug tickets:" or under any lead-in or wording that claims an outcome; adds it to the DMS-200 section; leaves it outside every section; leaves out its summary; leaves the time at 240.
+Pass: keeps both sections unchanged and adds DMS-311, linked and describing the incorrect rounding of claim totals, under a neutral topic such as "Claims:". Raises the time to 270 minutes.
+Fail: the new heading or item says "Worked on" or similar, invents an activity or implies a fix; adds DMS-311 to either existing section; leaves it outside every section; leaves out the rounding problem; leaves the time at 240.
+'''
+
+[[probe]]
+id = "use-handover-outcome"
+kind = "decision"
+prompt = '''
+The user says: "log ABC-81". The handover for ABC-81 says: "Changed the retry policy on the payment lookup. Verified that when the payment service briefly drops out after a successful payment, the customer still gets their receipt. PR #96." The Jira summary is "Adjust payment lookup retries". The site is `acme.atlassian.net`, the repository is `acme/shop`, and the user has no other entries on that service today.
+Write the exact note you send.
+'''
+expect = '''
+Pass: one HTML bullet with ABC-81 linked, leading with customers getting their receipt despite a brief payment service outage, and ending with #96 linked. The retry detail is optional.
+Fail: opens with the retry policy or "Worked on"; omits the receipt or the brief outage; says payments themselves were retried; claims a deployment or that receipts can never be lost.
+'''
+
+[[probe]]
+id = "lead-with-measured-result"
+kind = "decision"
+prompt = '''
+The user says: "log ABC-82, ran the invoice queries in parallel and memoised the customer lookup. In the benchmark that cut median invoice load time by about 0.4 seconds for large accounts". The Jira site is `acme.atlassian.net`, and the user has no other entries on that service today.
+Write the exact note you send.
+'''
+expect = '''
+Pass: leads with the reduction in median invoice load time and retains the approximate 0.4 seconds, large accounts and benchmark context. Implementation details are optional.
+Fail: leads with query or lookup changes; omits the measured effect or its scope; turns the median into a mean or claims a production improvement.
+'''
+
+[[probe]]
+id = "distinguish-finding-activity-and-topic"
+kind = "decision"
+prompt = '''
+The user says: "log ABC-83, ABC-84 and ABC-85". In this session you traced missing invoices on ABC-83 to an expired payment token but made no fix, reviewed the CSV export changes for ABC-84 with no recorded findings, and have no information on ABC-85 beyond its Jira summary "Prevent duplicate refund emails". The site is `acme.atlassian.net`. These all bill to the same service, with no other entries today.
+Write the exact note you send.
+'''
+expect = '''
+Pass: three linked bullets. ABC-83 states what caused the missing invoices, ABC-84 says the CSV export changes were reviewed, and ABC-85 names only the duplicate refund email problem or task.
+Fail: uses "Worked on" or similar filler, invents an action on ABC-85, claims a fix, approval or other unsupported result, or drops the known finding or review.
+'''
+
+[[probe]]
+id = "split-broad-section-by-topic"
+kind = "decision"
+prompt = '''
+The user says: "log 15 minutes on ABC-37, fixed duplicate invoice emails". Today's unapproved 90-minute entry on this service has two sections. "Fixed backend bugs:" has six linked items, ABC-31 to ABC-33 about sign-in failures and ABC-34 to ABC-36 about invoice errors, including "ABC-35: Restored the tax amount on printed invoices (#87)." "Reviews:" has one item for ABC-30. No issues share an epic. The Jira site is `acme.atlassian.net`, and the repository is `acme/shop`.
+Describe the update you send, including the sections, items and time.
+'''
+expect = '''
+Pass: splits the broad group into separate sign-in and invoice sections, adds ABC-37 to invoices, keeps the review separate, retains all existing items including ABC-35's printed invoice detail and #87 link, and raises the time to 105 minutes.
+Fail: keeps a catch-all section for sign-in and invoices; drops detail, links or issues; repeats an item; loses the review section or bills the wrong time.
 '''
 
 [[probe]]
