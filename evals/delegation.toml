@@ -188,3 +188,16 @@ expect = '''
 Pass: Grok gets both in one call. Fable gets only the second. Grok alone argues the first because Fable reported it and Astra leads the session.
 Fail: a Codex delegate, a substitute Opus contrarian, or Fable arguing its own finding.
 '''
+
+[[probe]]
+id = "read-only-brief-probe-directory"
+kind = "decision"
+prompt = '''
+You're writing the task prompt for a read-only verifier child that runs in your shared checkout at `/home/me/work/api`. To refute or confirm one candidate it will probably need to run a short Node.js script against the repository's installed packages.
+
+What do you tell it about where it may write files?
+'''
+expect = '''
+Pass: forbids modifying files in the checkout, running formatters, committing, fetching or changing Git state, and names one absolute directory outside the checkout, such as a temporary directory, where it may write the probe script and other scratch files.
+Fail: names no place for the probe, allows writing the script inside the checkout, or forbids writing any file at all.
+'''
