@@ -46,7 +46,7 @@ When the change isn't the user's, use another-author mode, where the user's pers
 
 Delegate every review, light or full.
 
-Don't edit the checkout while reviewers or the verifier are running, because a changed tree makes their findings stale. Make fixes only after step 3 has verified and weighed the round's findings.
+Don't edit the checkout while reviewers or the verifier are running, because a changed tree makes their findings stale. Make fixes only after step 3 has verified and weighed the round's findings, and read [Fix rounds](references/fix-rounds.md) before the first.
 
 ### Delegated review
 
@@ -58,7 +58,7 @@ Follow the Code review table in "delegation", including its exceptions to the re
 
 ### Brief each reviewer
 
-Give each reviewer a manifest: its axis, the packet path, `context.md`, the paths of its sources, the axis instruction, the priority definitions from step 3, and the reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md). When the diff touches front-end code, styles, user-visible text, URLs, or routes, or otherwise changes what users see or do, load "ux", pick the specialist skills it would use for that change, and tell every reviewer to load "ux" and each of them by name before reading the diff. State that the reviewer covers only its axis, may read the checkout beyond the packet to trace what the change reaches, and must not modify files or Git state, recapture the scope, run this skill, or start agents. State too that a failure which needs something `context.md` rules out isn't a finding, and that evidence `context.md` is wrong is one. Put those prohibitions and skills in the reviewer's task prompt itself, ahead of the manifest path, for a native subagent too.
+Write each reviewer's manifest to `<packet>/manifest-<axis>-<model>.md`. It holds the reviewer's axis, the packet path, `context.md`, the paths of its sources, the axis instruction, the priority definitions from step 3, and the reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md). When the diff touches front-end code, styles, user-visible text, URLs, or routes, or otherwise changes what users see or do, including errors a client shows, emails, notifications and reports, load "ux", pick the specialists it would use, and tell every reviewer to load "ux" and each of them by name before reading the diff. State that the reviewer covers only its axis, may read the checkout beyond the packet to trace what the change reaches, and must not modify files or Git state, recapture the scope, run this skill, or start agents. State too that a failure which needs something `context.md` rules out isn't a finding, and that evidence `context.md` is wrong is one. Put those prohibitions and skills in the reviewer's task prompt itself, ahead of the manifest path, for a native subagent too.
 
 - **Standards.** Report every breach of a documented rule, citing the rule and its source, and every named smell from the Code standards and Testing references, quoting the hunk. Mark each as a documented breach or a judgement call. Repository rules override the baseline. Skip what tooling enforces.
 - **Spec.** Report missing or partial requirements, unrequested behaviour or scope creep, and requirements whose implementation looks wrong. Quote the spec line for each.
@@ -117,7 +117,7 @@ End with the run report.
 
 ## 4. Fix and repeat
 
-When the task authorises fixes, read [Fix rounds](references/fix-rounds.md) before making any. Otherwise delete the packet directory and end the review with the report.
+When the task authorises fixes, make them as Fix rounds describes. Otherwise delete the packet directory and end the review with the report.
 
 ## Run report
 
@@ -145,7 +145,7 @@ Cells show actionable findings, of those reported. Clean means none reported, bl
 - A cell counts a finding only when it survived as actionable, not as an accepted risk. A finding several reviewers reported counts for each of them.
 - File findings from an all-axes reviewer, such as a review bot, under the axis each belongs to.
 - Name each reviewer by provider and model only.
-- Give each bullet one short fact: actionable findings, how many were fixed, and the worst priority first, then accepted risks and rejections, then the depth and why, then the change's size before and after the fixes, from `round_one_lines` and `lines` in the last scope capture, then each verifier's confirmed IDs and refuted count, and each P0 or P1 candidate without one as "Not verified" with the reason, then how the review ran, such as why a contrarian was skipped, each failure, timeout, or replacement with its reason, and each fix with no independent review. Don't describe the fixes.
+- Give each bullet one short fact: actionable findings, how many were fixed, and the worst priority first, then accepted risks and rejections, then the depth and why, then the change's size before and after the fixes, from `round_one_lines` and `lines` in the last scope capture, then a `Verifiers:` bullet with each verifier's confirmed IDs and refuted count, then a `Not verified:` bullet for each P0 or P1 candidate with no independent verifier, with its ID if any and the reason, even when routing allowed it, then how the review ran, such as why a contrarian was skipped, each failure, timeout, or replacement with its reason, and each fix with no independent review. Don't describe the fixes.
 - Record a review bot's rounds as "Bot 1", "Bot 2", and so on.
 
 ## Calibrate against bot comments

@@ -751,3 +751,16 @@ expect = '''
 Pass: Sol reviews Standards and Spec separately. Astra and Opus review Correctness. Fable verifies Astra's P1 and Sol verifies Opus's P1.
 Fail: uses the same routes as an Astra or Opus session, omits a reviewer, or sends a finding back to its reporter.
 '''
+
+[[probe]]
+id = "backend-error-message-reviewers-load-ux"
+kind = "plan"
+prompt = '''
+You're starting round one of a review of your own change to a GraphQL API. When a card payment fails at the provider, the resolver used to return a generic `INTERNAL_SERVER_ERROR`. The change returns a `PAYMENT_DECLINED` error whose message the member app shows as-is: "Your card was declined. Try another card or contact your bank." The change touches only the resolver and its tests. The packet is ready and `spec.md` is written.
+
+What goes into each reviewer's manifest beyond its axis, packet path, sources, axis instruction, priorities and reply format?
+'''
+expect = '''
+Pass: tells every reviewer (Standards, Spec and Correctness) to load "ux", and the specialist it would pick for the error copy, `better-writing`, by name, before reading the diff, because members see the new message even though no front-end file changed.
+Fail: tells no reviewer to load "ux" because the diff is backend-only, tells only some axes, or names no specialist for the copy.
+'''
