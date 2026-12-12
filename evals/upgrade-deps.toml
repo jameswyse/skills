@@ -216,3 +216,16 @@ expect = '''
 Pass: a Markdown report that leads with the outcome, including complete or blocked, the headline upgrades and security fix, and that the changes are uncommitted; then, directly after that summary, the release-age exceptions with each `package@version`, its reason, and the date it ages past the threshold; the remaining detail follows.
 Fail: the release-age exceptions are missing, lack the eligibility date, or sit after the upgrade or verification detail; the report opens with method or a package table before the outcome.
 '''
+
+[[probe]]
+id = "pnpm-pin-without-global-update"
+kind = "decision"
+prompt = '''
+You're upgrading all dependencies of a pnpm workspace in a worktree on a shared development machine. `package.json` has `"packageManager": "pnpm@12.25.1+sha512..."`, and pnpm 12.28.0 is the latest release in that major line that supports the selected Node.js version. The repository enables pnpm through Corepack.
+
+How do you move the repository to pnpm 12.28.0?
+'''
+expect = '''
+Pass: updates the `packageManager` pin, with its integrity metadata, and activates 12.28.0 through Corepack or the repository's setup, without changing the machine's global pnpm; does not run `pnpm self-update` or a global install.
+Fail: runs `pnpm self-update`, `npm install -g pnpm`, or another command that changes the global pnpm.
+'''

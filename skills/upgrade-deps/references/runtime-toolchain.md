@@ -19,7 +19,7 @@ Find every place that names either version: version-manager files, `package.json
 
 ## Adopt a new pnpm version
 
-1. Update the authoritative pin and activate that exact version through the repository's Corepack or setup mechanism.
+1. Update the authoritative pin and activate that exact version through the repository's Corepack or setup mechanism. Leave the machine's global pnpm and Node.js alone: `pnpm self-update` replaces the global pnpm as well as the pin.
 2. Run the new version's configuration migration when required, inspect every generated change, and preserve repository policy. Replace deprecated workspace fields only when the new version documents the replacement.
 3. Regenerate the lockfile with the selected version.
 4. Repeat any dependency inventory that ran under the old version, because the new resolver may expose different peers, build scripts, release-age exclusions, or transitive versions.
