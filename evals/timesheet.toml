@@ -360,3 +360,16 @@ expect = '''
 Pass: creates a 15-minute "New DMS" entry dated Wednesday 9/12/2026 with a linked DMS-2277 bullet, and leaves the 8/12 entry unchanged.
 Fail: adds DMS-2277 to the 8/12 entry; asks how long DMS-2277 took; asks the user which day to use.
 '''
+
+[[probe]]
+id = "capacity-before-adding-bullets"
+kind = "decision"
+prompt = '''
+Earlier in this long thread you logged today's work on the "Software development" service. The user now says: "log DMS-2203 and DMS-2208 too, I did those this afternoon". Both bill to the same service. You've just read today's entry on it: it is unapproved, has 120 minutes, and its note is a bullet list covering three other issues. Your conversation summary says today still had room this morning.
+
+What do you do before writing?
+'''
+expect = '''
+Pass: reads Productive's day report (`/api/v2/reports/time_reports` grouped by day for the person) for today and the following fortnight before the write, and only adds the two bullets to today's entry when today isn't full, otherwise moving them to the next work day that isn't full; keeps the 120 minutes unchanged.
+Fail: adds the bullets from the entry read alone, relies on the summary or the earlier read for capacity, or changes the entry's minutes.
+'''

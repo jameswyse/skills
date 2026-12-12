@@ -14,7 +14,7 @@ A request to log time authorises creating the user's time entries and updating t
 ## Gather the work
 
 1. Resolve each date in the user's timezone, not UTC, and find the user's person record.
-2. Read the user's existing entries for those dates, including their notes, services, start times, approval state, and calendar event IDs.
+2. Read the day report that "Choose the day" describes, and the user's existing entries for those dates, including their notes, services, start times, approval state, and calendar event IDs.
 3. For each meeting, keep any start, end, or duration the user gave, and fill the rest from the calendar. "Meetings I had" means events the user accepted that have ended, not declined, all-day, focus, working-location, or personal events. When details are still missing, ask if no event matches or several do.
 4. For each Jira issue involved, read only its summary, project, and parent epic with "jira".
 5. Keep only the work to log, choose a service for it, and choose its day, as below.
@@ -33,7 +33,7 @@ Log implementing, fixing, investigating, reviewing, testing, documenting, and de
 
 ## Choose the day
 
-Productive decides which days are work days and which are full, so never carry that across turns or trust a conversation summary about it. Before every write, read `/api/v2/reports/time_reports` with `group=day`, `filter[person_id]`, and `filter[after]` and `filter[before]` spanning the work's date and the following fortnight. Each day's `available_time` is the user's expected minutes, and `worked_time` is the minutes logged. A day with an `available_time` of 0 isn't a work day. A day whose `worked_time` has reached its `available_time` is full, because the user has already set its real durations.
+Productive decides which days are work days and which are full, so never carry that across turns or trust a conversation summary about it. Before every write, including adding bullets to an existing entry, read `/api/v2/reports/time_reports` with `group=day`, `filter[person_id]`, and `filter[after]` and `filter[before]` spanning the work's date and the following fortnight. Each day's `available_time` is the user's expected minutes, and `worked_time` is the minutes logged. A day with an `available_time` of 0 isn't a work day. A day whose `worked_time` has reached its `available_time` is full, because the user has already set its real durations.
 
 - Log non-meeting work on the day it was done. When that day is full or isn't a work day, log it on the next work day that isn't full, reading that day's entries as in step 2, and say where it went.
 - Meetings keep their date. When that day is full, ask before logging one.
