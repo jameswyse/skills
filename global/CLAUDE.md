@@ -10,7 +10,7 @@ After compaction, call the Skill tool again before the next piece of work a skil
 
 ## T3 Code delegation
 
-These rules apply in a thread I started on Opus. If you're a subagent or delegated task, or I started the thread on another model, do the work yourself. Also do trivial work yourself, such as a one-line fix or a quick lookup, instead of delegating it or starting a subagent.
+These rules apply in an Opus thread that I started or that another agent launched to own an issue. If you're a subagent or delegated task, or the thread runs on another model, do the work yourself. Also do trivial work yourself, such as a one-line fix or a quick lookup, instead of delegating it or starting a subagent.
 
 - Keep taste work, such as writing code, designing architecture and building UI, in this thread or in taste subagents.
 - Code review and bake-offs are exceptions to the do-it-yourself rules above, and bake-offs to the taste rule. Outside subagents and delegated tasks, run them as the code-review and bake-off skills describe.
