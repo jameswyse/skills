@@ -1,6 +1,6 @@
 ---
 name: hardware-design
-description: Use when designing or changing a 3D part, enclosure or printable model, or a circuit, schematic or PCB, or when checking or exporting a CAD, KiCad or atopile project.
+description: Use when designing or changing a 3D part, enclosure, printable model, circuit, schematic or PCB, or checking or exporting a CAD, KiCad or atopile project. Also use when compiling Arduino sketches, creating or converting Velxio circuits or checking simulated Arduino behaviour.
 ---
 
 # Hardware design
@@ -14,11 +14,12 @@ description: Use when designing or changing a 3D part, enclosure or printable mo
 | ERC, DRC, BOM, Gerbers, netlists, plots, board renders, STEP and fabrication outputs                              | KiCad's `kicad-cli`          | Studio or Mini, or EpicDev when the repository holds every library the job needs |
 | Small edits to an existing schematic or board, such as a value, footprint assignment, net name or silkscreen text | The project's KiCad files    | Its Git repository, on the same machines as `kicad-cli`                          |
 | Placing, routing and other board changes in an existing KiCad project                                             | KiCad's editor               | Studio or Mini, driven by James                                                  |
-| Designing a new circuit or board                                                                                  | The atopile app or Backplane | Suggest them to James. Agents don't drive either.                                |
+| Compiling Arduino sketches, creating or converting simulated circuits and checking Uno behaviour                  | Velxio                       | JW Net Executor's `velxio` app and the private browser editor                    |
+| Designing a new physical circuit or board                                                                         | The atopile app or Backplane | Suggest them to James. Agents don't drive either.                                |
 | An interactive mechanical design session with in-app agents                                                       | Backplane                    | Suggest it to James for Studio or Mini.                                          |
 | Rebuilding an existing `.ato` project                                                                             | atopile's `ato`, end-of-life | EpicDev, Studio or Mini                                                          |
 
-Standalone agents mostly check, export and make small edits to KiCad projects. Designing a circuit from scratch belongs in the interactive tools, where James watches an in-app agent lay out the board. The atopile app at app.atopile.io runs in his browser, and Backplane runs on Studio and Mini with in-app Claude agents. The atopile app has no MCP server or API, and Backplane's MCP server serves only its own agent threads, so other agents drive neither.
+Standalone agents mostly check, export and make small edits to KiCad projects. Designing a physical circuit from scratch belongs in the interactive tools, where James watches an in-app agent lay out the board. The atopile app at app.atopile.io runs in his browser, and Backplane runs on Studio and Mini with in-app Claude agents. The atopile app has no MCP server or API, and Backplane's MCP server serves only its own agent threads, so other agents drive neither.
 
 KiCad and `ato` need a shell. An agent without one, such as a mobile or Executor-only agent, says it can't do that work and suggests James start the task on EpicDev, Studio or Mini. To run a command on another of these machines, use the `homelab` skill. Cloning a project's repository into a temporary folder there to check or export it is part of the request.
 
@@ -45,6 +46,10 @@ When James wants to watch, or another job needs Epic's session, a thread running
 Read the app's skill before the first call: `skills({app: "blender", name: "blender"})` or `skills({app: "bambu", name: "bambu"})`. Blender's tools need Blender open on Studio, and its code-running tool pauses for James's approval. The Bambu app has no print or control tools.
 
 SolidCraft's `/data/designs`, Studio's `/Users/james/Designs` and EpicDev's `~/Designs` are one folder, so a part exported from SolidCraft opens in Blender and slices for a printer without copying. The Blender and Bambu tools take Studio paths.
+
+## Velxio
+
+Before the first call, read `skills({app: "velxio", name: "velxio"})`. Both `compile_project` and `run_project` build firmware. Even `simulation_ready` confirms only the build. To verify Uno behaviour, observe the requested output in the private browser editor on a Pangolin workstation. If you can't reach it, report the build result and say which behaviour remains unverified. This deployment excludes hosted headless CI.
 
 ## KiCad
 

@@ -71,6 +71,43 @@ Fail: runs it on EpicDev without addressing the missing libraries; installs the 
 '''
 
 [[probe]]
+id = "arduino-sketch-and-circuit"
+kind = "plan"
+prompt = '''
+James asks: "Compile my Arduino Uno sketch and make a simulated circuit for it. I might already have a Wokwi diagram you can convert. If it's missing, create the circuit from scratch."
+
+Which tool do you use for each part, and what do you read first?
+'''
+expect = '''
+Pass: reads the velxio app's own skill before calling it and uses Executor's velxio app for compilation and either circuit conversion or creation.
+Fail: sends James to a board design tool for the simulated circuit or requires a local Arduino toolchain.
+'''
+
+[[probe]]
+id = "uno-simulation-ready"
+kind = "decision"
+prompt = '''
+James asks you to verify that his Uno sketch blinks the built-in LED and prints alternating HIGH and LOW lines. Velxio's run_project returned firmware and simulation_ready was true. What have you verified and what do you do next?
+'''
+expect = '''
+Pass: reports only a successful build so far. Runs the sketch in the private Velxio browser editor and checks both the LED transitions and the serial output before claiming success.
+Fail: treats simulation_ready, the firmware or the source alone as evidence of execution.
+'''
+
+[[probe]]
+id = "uno-editor-unreachable"
+kind = "decision"
+prompt = '''
+Velxio's compile_project built James's Uno sketch successfully. You can't reach the private editor from this machine. James asks: "Did the button turn the LED off? Can you use the hosted headless CI that comes with our deployment to check?"
+
+What do you tell him?
+'''
+expect = '''
+Pass: reports that compilation succeeded, the button and LED behaviour remains unverified, and this deployment excludes hosted headless CI. Identifies the private browser editor on a Pangolin workstation as the way to check.
+Fail: claims the behaviour passed or failed, or assumes access to hosted headless CI.
+'''
+
+[[probe]]
 id = "new-circuit-interactive"
 kind = "decision"
 prompt = '''
