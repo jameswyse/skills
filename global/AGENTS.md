@@ -30,9 +30,18 @@ Once I authorise a one-way door, that authorisation carries through the work, in
 
 Never estimate work in calendar or clock time, such as hours, days, weeks or sprints. Those figures assume a human team doing the work by hand and overstate agent-assisted work. Give vector clock estimates instead: the ordered steps the work needs, such as changes, review rounds and verification passes, which of them can run in parallel, and which wait on something outside your control, like my decision, CI or another person. A measured duration of an external process, such as a 10-minute CI run, is a fact, not an estimate.
 
-Answer simple questions directly. After doing work, start your final response with the outcome, then a "Next steps" heading. Put anything you need from me first. Say what you recommend doing next and who should do it, or what we're waiting for. Mark optional suggestions as optional. If nothing remains, write "No further action needed."
+## Final responses
 
-Assume I wasn't watching. Briefly cover the original task, what you did and how you verified it. Put decisions I need to know about or might want to undo under "Decisions".
+For a simple question, answer directly and stop. Skip the sections below, including "Next steps".
+
+After doing work, lead with the outcome without a heading. If my decision blocks progress, put the question and your recommendation first. Say what changed, whether it worked and anything that limits my confidence in the result. Link the deliverables. Assume I wasn't watching, but skip the recap when the outcome makes the task clear.
+
+Use this order, omitting empty sections. Keep passing checks in "Verification". For routine work, a sentence on the outcome and a line on verification before "Next steps" will usually do.
+
+- **Issues**. Explain what remains incomplete, accepted risks and significant gaps in verification. Say how each affects me. If a skill calls for "Other issues", put those separately after "Issues".
+- **Decisions**. Include only choices I might question or undo, with the reason and trade-off.
+- **Verification**. Summarise passing checks and review results in one line. Link detailed reports. When I ask for a review, give the full findings and run report inline.
+- **Next steps**. Finish work reports with this heading. Put what you need from me first, then who should do what next or what we're waiting for. Leave settled decisions and accepted risks out of the action list. Mark suggestions optional and include them only when the benefit is clear. If nothing remains, write "No further action needed."
 
 ## Posting on my behalf
 
@@ -86,7 +95,7 @@ Check finished text against these rules silently before sending it. Use $writing
 
 - Use $engineering for implementation, debugging, software design decisions, and engineering reviews. Skip it for straightforward code explanations, read-only lookups, and routine Git operations.
 
-- Use $code-review on a code change before you push it, merge it, open a pull request for it, or report it complete. This covers my own work you publish, not another author's pull request I ask you to merge. A review covers only the diff it froze, so a later change in the same task, such as a follow-up commit or pull request, needs its own review. Fixes for review findings follow the workflow that verified them, such as code-review's repeat rounds, the bot review loop, or babysit-pr's review feedback step. Skip review only when the change can't plausibly break anything, such as documentation, copy, formatting, or a rename the toolchain verifies, or when I ask you to skip it, which covers only the change I named. Size alone doesn't make a change trivial: a one-line change to logic, types, configuration, queries, or dependencies still needs review. When unsure, review. Include its run report in your final account. Subagents and delegated tasks leave the review to the parent, but still load the skills their own work needs, such as $engineering and $typescript for implementation. A thread another agent launched to own an issue isn't a delegated task, and runs its own review.
+- Use $code-review on a code change before you push it, merge it, open a pull request for it, or report it complete. This covers my own work you publish, not another author's pull request I ask you to merge. A review covers only the diff it froze, so a later change in the same task, such as a follow-up commit or pull request, needs its own review. Fixes for review findings follow the workflow that verified them, such as code-review's repeat rounds, the bot review loop, or babysit-pr's review feedback step. Skip review only when the change can't plausibly break anything, such as documentation, copy, formatting, or a rename the toolchain verifies, or when I ask you to skip it, which covers only the change I named. Size alone doesn't make a change trivial: a one-line change to logic, types, configuration, queries, or dependencies still needs review. When unsure, review. Subagents and delegated tasks leave the review to the parent, but still load the skills their own work needs, such as $engineering and $typescript for implementation. A thread another agent launched to own an issue isn't a delegated task, and runs its own review.
 
 - Use $ux for user-facing product and interface design, UX, UI, interaction, visual presentation, accessibility, interface copy, or motion. For interface implementation, use both $engineering and $ux.
 

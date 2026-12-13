@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -8,6 +9,7 @@ import tempfile
 import unittest
 from collections.abc import Sequence
 from pathlib import Path
+from unittest.mock import patch
 
 
 COLLECT_SCRIPT = (
@@ -175,6 +177,50 @@ class CollectReviewFixesTest(unittest.TestCase):
                 self.assertEqual(thread["unparsed_reports"], ["2026-12-02T01:00:00.000Z"])
                 self.assertEqual(report["summary"]["reviews"], 0)
                 self.assertEqual(report["summary"]["unparsed_reports"], 1)
+
+    def test_counts_each_linked_review_once_alongside_inline_reports(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            reports = Path(home) / ".local/share/code-review"
+            reports.mkdir(parents=True)
+            first = reports / "code-review-abc.md"
+            second = reports / "code-review-xyz.md"
+            first.write_text(RUN_REPORT)
+            second.write_text(CLEAN_REPORT)
+            link = f"[Full review report]({first})"
+            with patch.dict(os.environ, HOME=home):
+                report = self.report(
+                    [
+                        message("a", "2026-12-02T01:00:00Z", link),
+                        message("a", "2026-12-02T02:00:00Z", f"{link} [Follow-up]({second}:1)"),
+                        message("b", "2026-12-02T03:00:00Z", OTHER_REPORT),
+                    ]
+                )
+
+        self.assertEqual(report["summary"]["reviews"], 3)
+        self.assertEqual(report["summary"]["reported_findings"], 14)
+        self.assertEqual(self.thread(report, "a")["reviews"][0]["rounds"], 2)
+
+    def test_flags_missing_invalid_and_symlinked_reports_without_reading_other_files(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            reports = Path(home) / ".local/share/code-review"
+            reports.mkdir(parents=True)
+            outside = Path(home) / "code-review-other.md"
+            outside.write_text(RUN_REPORT)
+            (reports / "code-review-link.md").symlink_to(outside)
+            (reports / "code-review-empty.md").write_text("Incomplete")
+            links = " ".join(
+                f"[Report]({reports}/code-review-{name}.md)"
+                for name in ("link", "empty", "missing")
+            )
+            with patch.dict(os.environ, HOME=home):
+                report = self.report(
+                    [
+                        message("a", "2026-12-02T01:00:00Z", f"{links} [Other]({outside})"),
+                    ]
+                )
+
+        self.assertEqual(report["summary"]["reviews"], 0)
+        self.assertEqual(report["summary"]["unparsed_reports"], 3)
 
     def test_keeps_two_threads_reviews_that_have_the_same_table(self) -> None:
         report = self.report(

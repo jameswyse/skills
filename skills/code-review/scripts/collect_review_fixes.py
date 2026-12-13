@@ -15,6 +15,8 @@ from pathlib import Path
 
 
 DEFAULT_DATABASE = Path.home() / ".t3" / "userdata" / "statev2.sqlite"
+REPORT_DIRECTORY = Path.home() / ".local/share/code-review"
+REPORT_PATH = re.compile(rf"{re.escape(str(REPORT_DIRECTORY))}/code-review-[\w-]+\.md\b")
 DELEGATED_THREAD_PREFIX = "thread:delegated-task"
 REPORT_COLUMNS = ["Round", "Reviewer", "Standards", "Spec", "Correctness"]
 SEPARATOR_CELL = re.compile(r":?-+:?")
@@ -160,26 +162,45 @@ def payload_object(raw: str, context: str) -> dict[str, object]:
     return payload
 
 
+def linked_report(path: Path) -> Table | None:
+    try:
+        if path.is_symlink() or not path.is_file():
+            return None
+        tables = report_tables(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError):
+        return None
+    return tables[0] if len(tables) == 1 else None
+
+
 def collect_reports(connection: sqlite3.Connection, since: str) -> dict[str, Thread]:
     projects = dict(connection.execute("select project_id, title from projection_projects"))
     messages = connection.execute(
         """select m.thread_id, m.created_at, m.payload_json, t.title, t.project_id
            from orchestration_v2_projection_messages m
            join orchestration_v2_projection_threads t on t.thread_id = m.thread_id
-           where m.role = 'assistant' and m.created_at >= ? and m.payload_json like '%| Round%'
+           where m.role = 'assistant' and m.created_at >= ?
+             and (m.payload_json like '%| Round%' or instr(m.payload_json, ?) > 0)
            order by m.created_at""",
-        (since,),
+        (since, str(REPORT_DIRECTORY)),
     )
     threads: dict[str, Thread] = {}
+    linked_paths: set[str] = set()
     for thread_id, created_at, raw, title, project_id in messages:
         if thread_id.startswith(DELEGATED_THREAD_PREFIX):
             continue
         text = payload_object(raw, f"Message in thread {thread_id}").get("text")
-        for table in report_tables(text if isinstance(text, str) else ""):
+        if not isinstance(text, str):
+            continue
+        tables: list[Table | None] = list(report_tables(text))
+        for path in REPORT_PATH.findall(text):
+            if path not in linked_paths:
+                linked_paths.add(path)
+                tables.append(linked_report(Path(path)))
+        for table in tables:
             thread = threads.setdefault(
                 thread_id, Thread(thread_id, title, projects.get(project_id, project_id))
             )
-            review = review_from(table, created_at)
+            review = review_from(table, created_at) if table is not None else None
             if review is None:
                 thread.unparsed_reports.append(created_at)
             else:

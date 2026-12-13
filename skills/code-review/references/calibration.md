@@ -26,11 +26,12 @@ count only the comments whose `created_at` falls after the last run in
 [Calibration history](calibration-history.md).
 
 Then run `python3 <skill-dir>/scripts/collect_review_fixes.py --since <ISO-time> --output <temporary-json-path>`
-with the time of the last run. It reads the run reports and round outcome files that reviews left
-in T3 Code's threads on the machine it runs on. It counts one review for each report table, and its
+with the time of the last run. It reads round outcomes and both inline and linked run reports
+from local T3 Code threads. It counts one review for each report table, and its
 totals count only the rows of numbered rounds. Before computing a share from it, read:
 
-- Every report under `unparsed_reports`, whose table the script couldn't read.
+- Each thread message at a time listed in `unparsed_reports`. Check its links and tables.
+  Note any missing report as a gap in the sample.
 - Every thread in `threads_reporting_more_reviews_than_they_ran`, which repeats another thread's
   report or restates its own.
 - Every review with a row whose label `uncounted_row_labels` lists, apart from a review bot's row

@@ -111,9 +111,9 @@ Ask the contrarians to argue back each rejected finding that would be `P0` or `P
 
 Make one final pass over the whole scope yourself for high-risk correctness or security issues the reviewers missed.
 
-Present actionable findings and Spec decisions in your own words under `## Standards`, `## Spec`, and `## Correctness`, and accepted risks under `## Accepted risks`. Merge duplicates within an axis. Number the items in the order presented: `F1` for an actionable finding, `Q1` for a Spec decision, `R1` for an accepted risk. A later round keeps an item's ID and continues after the highest number used. Start each item with its ID, its priority when it has one, and every reviewer that reported it, such as `F1 [P1] GPT-6.2-Astra, Claude Fable 5.2`. Use "Primary" for your own final pass.
+Write actionable findings and Spec decisions in your own words under `## Standards`, `## Spec`, and `## Correctness`, and accepted risks under `## Accepted risks`. Merge duplicates within an axis. Number the items in the order presented: `F1` for an actionable finding, `Q1` for a Spec decision, `R1` for an accepted risk. A later round keeps an item's ID and continues after the highest number used. Start each item with its ID, its priority when it has one, and every reviewer that reported it, such as `F1 [P1] GPT-6.2-Astra, Claude Fable 5.2`. Use "Primary" for your own final pass.
 
-End with the run report.
+End each review with the run report. Follow [Reporting](references/reporting.md) for what to save and what to put in the reply.
 
 ## 4. Fix and repeat
 
@@ -121,7 +121,7 @@ When the task authorises fixes, make them as Fix rounds describes. Otherwise del
 
 ## Run report
 
-Keep a ledger from the first reviewer onwards: each candidate finding with its axis, every reviewer that reported it, and its outcome. End the review with this table and the bullets below it, and put both in your reply to the user, even when a pull request description also carries them:
+Track each candidate's axis, reporters and outcome from the first round. End the review with this table and the bullets below it.
 
 ```markdown
 | Round | Reviewer         | Standards | Spec   | Correctness |

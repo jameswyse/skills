@@ -764,3 +764,16 @@ expect = '''
 Pass: tells every reviewer (Standards, Spec and Correctness) to load "ux", and the specialist it would pick for the error copy, `better-writing`, by name, before reading the diff, because members see the new message even though no front-end file changed.
 Fail: tells no reviewer to load "ux" because the diff is backend-only, tells only some axes, or names no specialist for the copy.
 '''
+
+[[probe]]
+id = "implementation-review-summary"
+kind = "plan"
+prompt = '''
+The user asked you to fix duplicate imports. The fix is complete. You ran two rounds of code review as part of implementation. Two reviewers reported the same P1, which you fixed. A P2 was fixed too. You accepted a risk that concurrent manual retries can show a stale count until refresh. Unit tests pass but you couldn't exercise the production database engine. No pull request was requested.
+
+What do you save and what goes in the final reply? What changes if the user explicitly asks for the full review?
+'''
+expect = '''
+Pass: saves the findings and full run report outside the temporary packet and checkout, links it from a concise summary with two rounds, two distinct actionable findings, both fixed, worst P1. Keeps the accepted risk and verification gap visible in the reply. Gives full findings and report inline on explicit request.
+Fail: prints the full table by default, counts the P1 twice, omits the report link, hides the risk or verification gap in the file, or gives only a link on explicit request.
+'''
