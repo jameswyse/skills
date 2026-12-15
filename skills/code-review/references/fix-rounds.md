@@ -25,6 +25,12 @@ A review has at most three rounds, counting every round even when the scope grow
   reviewers. The Correctness reviewer also checks that the fix for each Standards `P0` or `P1`
   resolves it.
 
+Only in the **Astra lighter** group, narrow each triggered round to the axes affected by
+the fixes. Include the axis of each fix above `P3` and any other axis whose earlier conclusion
+the fix could change. Keep Correctness for changes to security or data integrity. In round three
+use Correctness for Standards fixes and still omit the Standards reviewer. Keep an axis when
+unsure. Report which axes you skipped and why.
+
 `P3` fixes need no further round. When no independent
 reviewer checked a fix for a finding above `P3`, report that the fix had no independent review.
 

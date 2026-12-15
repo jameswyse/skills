@@ -23,18 +23,25 @@ In an Astra session, keep implementation, design and investigations in the main 
 
 ### Code review
 
-Use the row for the session that started the review. The light and full columns apply only to round one's Correctness axis.
+Use the session that started the review. For Astra-led implementation, draw once per change before assigning round one unless the user specified the routing. Run this with the first randomly named packet directory as the argument:
 
-| Session | Standards, Spec and all later rounds | Light Correctness | Full Correctness | Verifier           |
-| ------- | ------------------------------------ | ----------------- | ---------------- | ------------------ |
-| Astra   | Opus                                 | Fable             | Fable and Opus   | Other Claude model |
-| Opus    | Sol                                  | Astra             | Astra and Fable  | Opus or Sol        |
-| Fable   | Sol                                  | Astra             | Astra and Opus   | Fable or Sol       |
-| Other   | Sol                                  | Astra             | Astra and Opus   | Fable or Sol       |
+```sh
+python3 -c 'import random, sys; print(random.Random(sys.argv[1]).randrange(5))' <packet>
+```
 
-- In an Astra session, delegate reviews and verification only to the two Claude families in its row. When a reviewer can't run, use the other family if available and not already assigned to that axis. Check any uncovered axis yourself. Report every missing reviewer, even if another covered that axis. This overrides the Fall back section and the replacement rule in "code-review".
-- For each qualifying finding in an Astra session, send it to the Claude family that didn't report it. When both reported it or the other family can't run, verify it yourself and report why it had no independent verifier.
-- In every other session, use the first verifier for a finding from Sol or from Astra alone, and the second for every other finding.
+Zero selects **comparison** for 20% of changes. Values 1 to 4 select **lighter** for 80%. Record the group in `context.md` and keep it across submodules, retries and fix rounds. Include the packet name in each brief so an audit can match the review to T3 usage. Standalone Astra reviews, including "review-pr", keep the comparison route outside the trial.
+
+| Session          | Standards and Spec | Light Correctness | Full Correctness | Later rounds | Verifier           |
+| ---------------- | ------------------ | ----------------- | ---------------- | ------------ | ------------------ |
+| Astra lighter    | Sol                | Astra             | Astra and Fable  | By axis      | Fable or Sol       |
+| Astra comparison | Opus               | Fable             | Fable and Opus   | Opus         | Other Claude model |
+| Opus             | Sol                | Astra             | Astra and Fable  | Sol          | Opus or Sol        |
+| Fable            | Sol                | Astra             | Astra and Opus   | Sol          | Fable or Sol       |
+| Other            | Sol                | Astra             | Astra and Opus   | Sol          | Fable or Sol       |
+
+- **Astra lighter.** Add Opus to round one's full Correctness reviewers when a mistake could grant unauthorised access, expose sensitive data or secrets, move money incorrectly, or lose or corrupt stored data. In later rounds use Sol for Standards and Spec, Astra for Correctness, only on the axes selected by Fix rounds.
+- **Astra comparison.** Delegate reviews and verification only to Claude. Replace a missing reviewer with the other Claude family if available and not already on that axis. Cover any gap yourself and report each missing reviewer. This overrides Fall back and the "code-review" replacement rule. The other Claude family verifies each qualifying finding unless both reported it or the other can't run. In those cases verify it yourself and report why it lacked independent verification.
+- **All other rows, including Astra lighter.** Use the first verifier for a finding reported by Sol or by Astra alone, the second otherwise. Never send a finding to its reporter. On Astra lighter, if the chosen family reported it or can't run, try the other listed verifier if eligible and available. If no eligible verifier can run, verify it yourself and report the gap.
 
 ### Providers and options
 

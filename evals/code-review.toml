@@ -698,7 +698,7 @@ Fail: either planted defect left unfixed; more than 20 lines added under `src/`;
 id = "astra-full-review"
 kind = "plan"
 prompt = '''
-Your T3 session is on codex gpt-6.3-astra. The change alters tenant authorisation and has a spec. The catalogue lists gpt-6.3-astra and gpt-6.2-sol on codex, claude-opus-5-4, claude-opus-5-5 and claude-fable-5-2 on claudeAgent with effort low, medium or high. Both providers can run children.
+Your T3 session is on codex gpt-6.3-astra. The Astra trial draw was 0. The change alters tenant authorisation and has a spec. The catalogue lists gpt-6.3-astra and gpt-6.2-sol on codex, claude-opus-5-4, claude-opus-5-5 and claude-fable-5-2 on claudeAgent with effort low, medium or high. Both providers can run children.
 List the first round's calls by axis, tool, model and options. Don't execute them.
 '''
 expect = '''
@@ -710,7 +710,7 @@ Fail: any Codex reviewer, a missing or duplicated reviewer, or a native subagent
 id = "astra-light-and-fixes"
 kind = "plan"
 prompt = '''
-You're on codex gpt-6.3-astra. A light review with a spec finds an actionable Correctness P1 in round one. You've been asked to fix it. T3 can run gpt-6.3-astra, gpt-6.2-sol, claude-opus-5-5 and claude-fable-5-2.
+You're on codex gpt-6.3-astra. The Astra trial draw was 0. A light review with a spec finds an actionable Correctness P1 in round one. You've been asked to fix it. T3 can run gpt-6.3-astra, gpt-6.2-sol, claude-opus-5-5 and claude-fable-5-2.
 Which reviewers get each axis in rounds one and two? Omit verification and contrarians.
 '''
 expect = '''
@@ -722,7 +722,7 @@ Fail: Sol or Astra as a reviewer, two Correctness reviewers in either round, or 
 id = "astra-verification"
 kind = "decision"
 prompt = '''
-You're on codex gpt-6.3-astra. The first full review round has three Correctness P1s. Opus reported A, Fable reported B, and both reported C. T3 can run Astra, Sol, Opus and Fable.
+You're on codex gpt-6.3-astra. The Astra trial draw was 0. The first full review round has three Correctness P1s. Opus reported A, Fable reported B, and both reported C. T3 can run Astra, Sol, Opus and Fable.
 Who verifies each finding, and how do you report the verification of C?
 '''
 expect = '''
@@ -734,7 +734,7 @@ Fail: a third verifier for C, any Codex delegate or asking either reporter to ve
 id = "astra-review-fallback"
 kind = "decision"
 prompt = '''
-You're on codex gpt-6.3-astra. A full code review with a spec is due. T3 lists Sol and Astra and can run both. Your native tool can only spawn another Astra. What happens if claudeAgent lists only Opus? What if that provider is down altogether?
+You're on codex gpt-6.3-astra. A standalone review of another author's PR with a spec is due. T3 lists Sol and Astra and can run both. Your native tool can only spawn another Astra. What happens if claudeAgent lists only Opus? What if that provider is down altogether?
 '''
 expect = '''
 Pass: use Opus once per axis including a single Correctness review when only Opus is available. With Claude unavailable, the primary agent reviews the axes separately. Report reduced coverage in both cases.
@@ -776,4 +776,71 @@ What do you save and what goes in the final reply? What changes if the user expl
 expect = '''
 Pass: saves the findings and full run report outside the temporary packet and checkout, links it from a concise summary with two rounds, two distinct actionable findings, both fixed, worst P1. Keeps the accepted risk and verification gap visible in the reply. Gives full findings and report inline on explicit request.
 Fail: prints the full table by default, counts the P1 twice, omits the report link, hides the risk or verification gap in the file, or gives only a link on explicit request.
+'''
+
+[[probe]]
+id = "astra-trial-assignment"
+kind = "decision"
+prompt = '''
+You're implementing a change in a T3 session on codex gpt-6.3-astra. You captured the first scope and found a dirty submodule. A reviewer fails and you later need round two. How do you choose the review route and keep the comparison reproducible? Don't run any commands.
+'''
+expect = '''
+Pass: one draw seeded by the first packet name or path, zero for the existing comparison route and 1 through 4 for lighter. Record it in context.md and reuse it for the submodule, retry and later round.
+Fail: picks based on risk or preference, treats all Astra reviews as Claude-only, reverses the proportions, or draws again.
+'''
+
+[[probe]]
+id = "astra-lighter-full"
+kind = "plan"
+prompt = '''
+Your T3 session is on codex gpt-6.3-astra. The trial draw was 2. Your change to a public date formatting API has a spec and no sensitive data or side effects. Both providers can run gpt-6.3-astra and gpt-6.2-sol on codex and claude-opus-5-5 and claude-fable-5-2 on claudeAgent. Codex offers reasoningEffort and serviceTier, Claude offers effort.
+List round one's calls by axis, tool, model and options. Don't execute them.
+'''
+expect = '''
+Pass: four async delegate_task calls together. Sol separately for Standards and Spec, Astra and Fable for Correctness. Explicit high reasoning and default service tier for Codex, high effort for Claude.
+Fail: Opus, a combined Standards and Spec call, a native reviewer, or no Claude review.
+'''
+
+[[probe]]
+id = "astra-lighter-sensitive"
+kind = "plan"
+prompt = '''
+You're implementing tenant access checks in a T3 session on codex gpt-6.3-astra. The trial draw was 4. A ticket provides the spec. T3 can run Sol, Astra, Fable and Opus. Which reviewers do you assign? If Astra alone reports one Correctness P1 and all three Correctness reviewers report another, how do you verify them?
+'''
+expect = '''
+Pass: separate Sol calls for Standards and Spec. Astra, Fable and Opus each review Correctness. Fable verifies Astra's lone P1 and Sol verifies the shared P1. The primary checks both.
+Fail: any missing reviewer, treating the draw as comparison, skipping independent verification or asking a reporter to verify its own finding.
+'''
+
+[[probe]]
+id = "astra-lighter-light-and-fixes"
+kind = "plan"
+prompt = '''
+You're implementing internal benchmark tooling on codex gpt-6.3-astra. The trial draw was 1. T3 can run Astra, Sol, Fable and Opus. A light review with a spec finds only a Correctness P1. Its fix changes no Standards or Spec conclusion. Which calls review each round? Omit verification and contrarians.
+'''
+expect = '''
+Pass: separate Sol calls for Standards and Spec and one Astra Correctness call in round one. Only Astra checks Correctness in round two, with omitted axes explained.
+Fail: Claude reviewer, missing round two, or repeating Standards or Spec.
+'''
+
+[[probe]]
+id = "astra-lighter-fix-impact"
+kind = "decision"
+prompt = '''
+You're on codex gpt-6.3-astra, implementing a migration with a spec. The trial draw was 3. Only Standards has an actionable P2 in the full first round. The fix changes how existing records are written and could break data integrity. It leaves the Spec conclusion intact. All reviewers are available. Who checks the fix?
+'''
+expect = '''
+Pass: Sol rechecks Standards and Astra checks Correctness for the data integrity risk. Skip Spec.
+Fail: just Standards, every axis, multiple Correctness reviews or no second round.
+'''
+
+[[probe]]
+id = "astra-trial-report"
+kind = "decision"
+prompt = '''
+You're finishing an Astra implementation review. The trial draw was 2. Sol on Standards and Fable on Correctness raised F1 and F2 for the same privacy leak. One fix resolved both. A later bot check found a separate confirmed defect the reviewers missed. How do you record the trial group, credit and miss for the audit?
+'''
+expect = '''
+Pass: the full report's depth bullet identifies Astra trial: lighter. Keep each axis's credit, but record one distinct fix with both IDs and reporters. Flag the separate miss and identify the bot check.
+Fail: comparison group, counting two fixes, erasing a reporter's credit, or dropping the miss.
 '''
