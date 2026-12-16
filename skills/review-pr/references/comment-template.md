@@ -1,7 +1,7 @@
 > [!NOTE]
 > 🤖 {Model} responding on behalf of James
 
-{One or two sentences: the overall assessment and the most important issue, or that the review found nothing worth changing.}
+{In one or two sentences, say what should hold the merge and why, or that nothing blocks it. Distinguish worthwhile improvements.}
 
 ## {Correctness, Spec, or Standards. Include only axes with P0, P1, or P2 findings or questions, in that order.}
 
@@ -9,9 +9,9 @@
 
 [`{path}:{line}`]({pull request repository URL}/blob/{headRefOid}/{path}#L{start}-L{end})
 
-{What goes wrong: the input or state that triggers it and the wrong result, or the repository rule it breaks with its source.}
+{Who encounters the problem, what triggers it and what goes wrong. Cite the decisive evidence and say what you inferred. For a test gap, name the regression it could miss.}
 
-{The smallest fix that resolves it, in a sentence or a short `diff` block.}
+{The smallest fix and why it earns its cost, in a sentence or a short `diff` block.}
 
 ### Q1 {A Spec question in plain words, such as "Should archived orders be exported?"}
 

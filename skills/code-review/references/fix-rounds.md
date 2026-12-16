@@ -25,8 +25,8 @@ A review has at most three rounds, counting every round even when the scope grow
   reviewers. The Correctness reviewer also checks that the fix for each Standards `P0` or `P1`
   resolves it.
 
-Only in the **Astra lighter** group, narrow each triggered round to the axes affected by
-the fixes. Include the axis of each fix above `P3` and any other axis whose earlier conclusion
+Narrow each triggered round to the axes affected by the fixes.
+Include the axis of each fix above `P3` and any other axis whose earlier conclusion
 the fix could change. Keep Correctness for changes to security or data integrity. In round three
 use Correctness for Standards fixes and still omit the Standards reviewer. Keep an axis when
 unsure. Report which axes you skipped and why.
@@ -41,9 +41,8 @@ under its axis.
 ## Run a later round
 
 Run `review_scope.py --packet <packet>`. It refreshes `scope.diff` and writes `fixes.diff` with only
-the changes since the previous round. Send each applicable
-axis to its own reviewer, never one reviewer for several axes, on the later-round model from the
-routing table or its replacement under the replacement rule. Give each reviewer `fixes.diff`, the
+the changes since the previous round. Send each applicable axis to its own default reviewer
+or its replacement under Delegated review. Give each reviewer `fixes.diff`, the
 full `scope.diff` and `context.md` for context, and the earlier findings with their outcomes: fixed,
 accepted as a risk, or rejected with a reason.
 

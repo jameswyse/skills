@@ -50,34 +50,34 @@ Don't edit the checkout while reviewers or the verifier are running, because a c
 
 ### Delegated review
 
-Follow the Code review table in "delegation", including its exceptions to the replacement rule below. Assign one reviewer per applicable axis, except for Correctness in a full review's first round, which gets one per listed family.
+Start with one reviewer per applicable axis. Use Code review in "delegation" for the models and any focused first-round checks. Record those questions and the risk behind each in `context.md`. Include the packet name in every brief.
 
 - **Call rules.** Send one `delegate_task` per axis and model with `role: "review"`, all in the same step, even on the session's own provider. Follow the Delegate section of "delegation".
-- **Replacement rule.** If T3, the provider or the model is unavailable or a call fails, use a native subagent without parent history. For a missing Claude reviewer, prefer the other Claude model when selectable and it didn't just fail. Otherwise use the session's model. Never duplicate a model on an axis. Report any lost coverage.
+- **Replacement rule.** If T3, the provider or the model is unavailable or a call fails, use a native subagent without parent history. For a missing Claude reviewer, prefer the other Claude model when selectable and it didn't just fail. Otherwise use the session's model. Never duplicate a model on an axis. If no distinct replacement can run, cover the gap yourself. Report any lost coverage.
 - **No delegation at all.** Review the axes yourself, one at a time, with separate notes, and report that it ran without delegation and why.
 
 ### Brief each reviewer
 
 Write each reviewer's manifest to `<packet>/manifest-<axis>-<model>.md`. It holds the reviewer's axis, the packet path, `context.md`, the paths of its sources, the axis instruction, the priority definitions from step 3, and the reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md). When the diff touches front-end code, styles, user-visible text, URLs, or routes, or otherwise changes what users see or do, including errors a client shows, emails, notifications and reports, load "ux", pick the specialists it would use, and tell every reviewer to load "ux" and each of them by name before reading the diff. State that the reviewer covers only its axis, may read the checkout beyond the packet to trace what the change reaches, and must not modify files or Git state, recapture the scope, run this skill, or start agents. State too that a failure which needs something `context.md` rules out isn't a finding, and that evidence `context.md` is wrong is one. Put those prohibitions and skills in the reviewer's task prompt itself, ahead of the manifest path, for a native subagent too.
 
-- **Standards.** Report every breach of a documented rule, citing the rule and its source, and every named smell from the Code standards and Testing references, quoting the hunk. Mark each as a documented breach or a judgement call. Repository rules override the baseline. Skip what tooling enforces.
+- **Standards.** Report each rule breach and named smell with its source, the quoted hunk and its concrete cost. Distinguish a documented breach from a judgement call. For a test gap, name the regression that could escape and check adjacent coverage. Repository rules override the baseline. Skip what tooling enforces.
 - **Spec.** Report missing or partial requirements, unrequested behaviour or scope creep, and requirements whose implementation looks wrong. Quote the spec line for each.
-- **Correctness.** Trace each changed path from its inputs to its outputs and side effects, through empty, whitespace-padded, boundary, malformed, and duplicate inputs, failure and retry paths, the concurrency this system has, and differences between supported runtime or dependency versions. Search beyond the diff for every caller, configuration, build, deployment, and CI file the change reaches, and report places that now disagree with it. Check the Missed findings patterns the diff touches. For each defect give the wrong result and its trigger: who or what does which sequence, whether an existing caller, input, or configuration produces it or it needs something the system doesn't have yet, and whether you reproduced it or inferred it. Skip standards and style.
+- **Correctness.** Trace changed paths from inputs to outputs and side effects. Check empty, padded, boundary, malformed and duplicate inputs, failure, retry, actual concurrency and supported versions. Follow callers, configuration, builds, deployment and CI beyond the diff. Check the relevant Missed findings patterns. The default reviewer covers the whole scope. A focused reviewer checks only its assigned scenarios. Skip standards and style.
 
 Reply format, most important first:
 
 ```text
-1. [P1] src/orders/total.ts:42 One-line claim.
-   Evidence: the rule or spec line quoted, or the wrong result.
-   Trigger: Correctness only. Who does what, whether anything existing produces it, and reproduced or inferred.
-VERDICT: FINDINGS 3
+1. [P1] src/orders/total.ts:42 Who encounters what consequence and when.
+   Evidence: cite the caller, rule or requirement. Say what you reproduced or inferred and what remains unknown.
+   Response: the smallest useful change and what it adds.
+VERDICT: FINDINGS 1
 ```
 
 A reviewer with nothing to report replies `VERDICT: CLEAN`. When a reply lists fewer findings than its count, ask for the rest. A reply without a verdict line, a timeout, or a failure is not a clean review.
 
 ### Gather verification evidence
 
-After round one, route every Correctness candidate anyone marked `P0` or `P1` by its full set of reporters. Include even those you confirmed, would reject or would rate lower. Send one `delegate_task` per eligible verifier with `role: "review"` and explicit high effort per "delegation".
+After round one, route every Correctness candidate anyone marked `P0` or `P1` by its full set of reporters. Include even those you confirmed, would reject or would rate lower. Send the original claims and priorities without your verdict, grouped into one `delegate_task` per verifier with `role: "review"` and explicit high effort per "delegation".
 
 Ask each verifier to reproduce or refute its candidates against the checkout with read-only commands, and to report its evidence and verdict, whether real inputs or only constructed ones trigger it, who can trigger it and how often, whether the harm is silent or lasting, and the cheapest fix with what it adds. Gather the same evidence yourself when no eligible verifier can run.
 
@@ -87,8 +87,8 @@ Verify every candidate yourself, including those an independent verifier confirm
 
 1. Re-open the cited hunk and its surrounding context.
 2. Read the cited rule or spec line from its source. A requirement to keep behaviour identical covers only the inputs this system receives.
-3. Confirm the concrete correctness, maintenance, or requirement impact. For a Correctness finding, confirm from the code and `context.md` that its trigger occurs in this system.
-4. Reject findings that are unsupported, duplicated, outside the scope, or already handled. Reject a Correctness finding whose trigger this system doesn't have: a future code edit, a caller, configuration, or data shape that doesn't exist, input a boundary already refuses, or concurrency the deployment lacks. A probe that constructs such a trigger shows it is possible, not that it occurs, and a fix being cheap is no reason to make it.
+3. Check who can trigger the problem, which callers or settings allow it, what existing protections catch, and what still goes wrong. Separate a reproduced effect from evidence that the trigger occurs. A failing test of a constructed input establishes only the former. If missing context would change the decision, check it at the source or report the specific uncertainty.
+4. Reject findings that are unsupported, duplicated, outside the scope, or already handled. Reject a Correctness finding whose trigger this system doesn't have: a future code edit, a caller, configuration, or data shape that doesn't exist, input a boundary already refuses, or concurrency the deployment lacks. A cheap fix alone never justifies a change.
 
 Then weigh each verified finding. For Standards, judge the maintenance cost against the fix's complexity. For Correctness, find the cheapest fix that removes the harm. On either axis, a fix that adds production logic, such as state, a branch, a parameter, a retry, a lock, a fallback, or support for another input form, must pass the fix gate. Complete it from the code and `context.md`:
 
@@ -115,7 +115,7 @@ Make one final pass over the whole scope yourself for high-risk correctness or s
 
 Write actionable findings and Spec decisions in your own words under `## Standards`, `## Spec`, and `## Correctness`, and accepted risks under `## Accepted risks`. Merge duplicates within an axis. Number the items in the order presented: `F1` for an actionable finding, `Q1` for a Spec decision, `R1` for an accepted risk. A later round keeps an item's ID and continues after the highest number used. Start each item with its ID, its priority when it has one, and every reviewer that reported it, such as `F1 [P1] GPT-6.2-Astra, Claude Fable 5.2`. Use "Primary" for your own final pass.
 
-End each review with the run report. Follow [Reporting](references/reporting.md) for what to save and what to put in the reply.
+Follow [Reporting](references/reporting.md) for the merge recommendation, evidence for each decision and what to save or give inline. End with the run report.
 
 ## 4. Fix and repeat
 

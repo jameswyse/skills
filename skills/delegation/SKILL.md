@@ -26,25 +26,21 @@ In a Codex session, delegate every change to an `aws` repository with CloudForma
 
 ### Code review
 
-Use the session that started the review. For Astra-led implementation, draw once per change before assigning round one unless the user specified the routing. Run this with the first randomly named packet directory as the argument:
+Unless the user specifies reviewers, use the same assignments in every session, including standalone reviews and "review-pr". Send separate tasks for Standards and Spec even though both go to Sol. Skip Spec without a spec. In fix rounds use only the default reviewer for each axis selected by "code-review".
 
-```sh
-python3 -c 'import random, sys; print(random.Random(sys.argv[1]).randrange(5))' <packet>
-```
+| Model | Assignment          | Strength to use                                               |
+| ----- | ------------------- | ------------------------------------------------------------- |
+| Sol   | Standards           | Find gaps in test coverage and unnecessary complexity.        |
+| Sol   | Spec                | Trace requirements to callers and observable results.         |
+| Astra | Correctness         | Follow failures across callers, configurations and versions.  |
+| Opus  | Focused Correctness | Exercise timing, shutdown, retries and migrations.            |
+| Fable | Focused Correctness | Probe browser behaviour, loading order and access boundaries. |
 
-Zero selects **comparison** for 20% of changes. Values 1 to 4 select **lighter** for 80%. Record the group in `context.md` and keep it across submodules, retries and fix rounds. Include the packet name in each brief so an audit can match the review to T3 usage. Standalone Astra reviews, including "review-pr", keep the comparison route outside the trial.
+**Focused checks.** Only in round one of a full review, add a second Correctness reviewer for a specific failure that could change the merge decision. Always include a check for credible risks of unauthorised access, exposure of private data or secrets, incorrect payments, or lost or corrupt records. Full depth alone adds no reviewer.
 
-| Session          | Standards and Spec | Light Correctness | Full Correctness | Later rounds | Verifier           |
-| ---------------- | ------------------ | ----------------- | ---------------- | ------------ | ------------------ |
-| Astra lighter    | Sol                | Astra             | Astra and Fable  | By axis      | Fable or Sol       |
-| Astra comparison | Opus               | Fable             | Fable and Opus   | Opus         | Other Claude model |
-| Opus             | Sol                | Astra             | Astra and Fable  | Sol          | Opus or Sol        |
-| Fable            | Sol                | Astra             | Astra and Opus   | Sol          | Fable or Sol       |
-| Other            | Sol                | Astra             | Astra and Opus   | Sol          | Fable or Sol       |
+Choose the best fit for each risk. Give it the question and evidence to seek, such as what happens to a busy socket during shutdown. Ask for a reproduction where practical or a trace through real callers. Group questions for the same model in one call. Use both Opus and Fable only for different risks.
 
-- **Astra lighter.** Add Opus to round one's full Correctness reviewers when a mistake could grant unauthorised access, expose sensitive data or secrets, move money incorrectly, or lose or corrupt stored data. In later rounds use Sol for Standards and Spec, Astra for Correctness, only on the axes selected by Fix rounds.
-- **Astra comparison.** Delegate reviews and verification only to Claude. Replace a missing reviewer with the other Claude family if available and not already on that axis. Cover any gap yourself and report each missing reviewer. This overrides Fall back and the "code-review" replacement rule. The other Claude family verifies each qualifying finding unless both reported it or the other can't run. In those cases verify it yourself and report why it lacked independent verification.
-- **All other rows, including Astra lighter.** Use the first verifier for a finding reported by Sol or by Astra alone, the second otherwise. Never send a finding to its reporter. On Astra lighter, if the chosen family reported it or can't run, try the other listed verifier if eligible and available. If no eligible verifier can run, verify it yourself and report the gap.
+**Verification.** For each qualifying finding, try Fable, Opus and Sol in order. In an Opus session try Opus before Fable. If any Claude model reported it, move Sol to the front. Skip unavailable families and everyone who reported it on any axis. If none is eligible, verify it yourself and report the gap.
 
 ### Providers and options
 
