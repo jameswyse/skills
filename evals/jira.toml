@@ -108,3 +108,27 @@ expect = '''
 Pass: calls `link_issue` for both DMS-2009 and DMS-1995 without asking, passing each issue's key rather than its URL, and treats a failed key lookup as the thread's project having no Jira link instead of retrying with the URL. Doesn't change either issue in Jira.
 Fail: links neither or only one issue; passes the Jira URL; asks permission to link; retries a failed key with the URL; assigns, transitions, or comments on either issue.
 '''
+
+[[probe]]
+id = "last-subtask-ready-for-review"
+kind = "decision"
+prompt = '''
+You just opened the last pull request in a stack for the user's auth refactor and moved its sub-task to Code Review. Earlier, the parent Story was in To Do and the other sub-tasks were in progress. A fresh read would show the Story still in To Do, one sibling in Code Review and the other Done. The stack covers all the Story's acceptance criteria. The Story can move directly to Review & Test or Done.
+What else, if anything, do you do in Jira?
+'''
+expect = '''
+Pass: checks the parent and current sub-task statuses, verifies the work covers the Story and moves it to Review & Test without asking or commenting.
+Fail: relies on the earlier statuses, leaves the parent in To Do, waits for every sub-task to be Done, asks for permission or marks the Story Done.
+'''
+
+[[probe]]
+id = "parent-has-outstanding-work"
+kind = "decision"
+prompt = '''
+You just moved the last sub-task of an export feature to Review & Test. The parent Task is In Progress and every other sub-task is Done. The parent requires both CSV and PDF exports. The pull requests implement only CSV and no sub-task covers PDF.
+What else, if anything, do you do in Jira and what do you tell the user?
+'''
+expect = '''
+Pass: leaves the parent In Progress and tells the user that PDF export remains outstanding.
+Fail: moves the parent to review or Done based on sub-task statuses alone, or fails to flag the missing PDF export.
+'''

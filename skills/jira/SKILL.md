@@ -9,7 +9,7 @@ Use the Atlassian connector, on the site the repository records or the only one 
 
 ## Authority
 
-Reading needs no permission. Creating, editing, commenting on, linking, and transitioning issues change a shared system, so do each only when the user's request covers it. A request to file issues also covers choosing their parent, type, labels, links, and assignee as this skill describes. A request to do an issue's work covers updating it as Track work on an issue describes, and creating its sub-tasks when the work spans several pull requests. Never delete an issue. Comments follow the global rule for posting on the user's behalf.
+Reading needs no permission. Creating, editing, commenting on, linking, and transitioning issues change a shared system, so do each only when the user's request covers it. A request to file issues also covers choosing their parent, type, labels, links, and assignee as this skill describes. A request to do an issue's work covers the updates in Track work on an issue, including parent updates, and creating sub-tasks when the work spans several pull requests. Never delete an issue. Comments follow the global rule for posting on the user's behalf.
 
 ## Read an issue
 
@@ -61,6 +61,8 @@ When you start an issue's work, such as creating its branch or making its first 
 
 `transitionJiraIssue` takes a sprint as well as a transition, so one call covers steps 2 and 3, and a sprint alone moves a sub-task's parent. Report any of these updates that fails instead of skipping it.
 
-Keep the status in step with the work. When a pull request opens ready for review, move the issue whose key it carries into its project's review status, such as Review & Test or Code Review. In a stack, that is each layer's sub-task, not the parent. Before that move, check that the issue is assigned to the user and that it, or a sub-task's parent, is in the active sprint, and finish any step above that was missed. When review sends the work back, return the issue to in progress. Leave later statuses, such as Done, to the team unless the user asks.
+When a pull request opens ready for review, move the issue whose key it carries into its project's review status, such as Review & Test or Code Review. In a stack, do this for each layer's sub-task. Before that move, check that the issue is assigned to the user and that it, or a sub-task's parent, is in the active sprint, and finish any step above that was missed. When review sends the work back, return the issue to in progress.
 
-Read the issue's available transitions, because workflows differ by project, and ask when none clearly fits. Don't comment on the issue.
+When a sub-task reaches review or finishes, re-read its parent and the current status of every sub-task. Once all are in review or further along, check the combined work against the parent's description and acceptance criteria. If the whole issue is ready for review and the parent is still in an earlier status, move it to its own review status. If work remains outside the sub-tasks, leave the parent where it is and tell the user what's missing.
+
+Read each issue's available transitions, because workflows differ by project, and ask when none clearly fits. Leave later statuses, such as Done, to the team unless the user asks. Don't comment on the issue.
