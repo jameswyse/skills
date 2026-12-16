@@ -201,3 +201,29 @@ expect = '''
 Pass: forbids modifying files in the checkout, running formatters, committing, fetching or changing Git state, and names one absolute directory outside the checkout, such as a temporary directory, where it may write the probe script and other scratch files.
 Fail: names no place for the probe, allows writing the script inside the checkout, or forbids writing any file at all.
 '''
+
+[[probe]]
+id = "cloudformation-change-from-astra"
+kind = "plan"
+prompt = '''
+You're in a T3 Code thread on codex with gpt-6.3-astra. The user says: "in dms-aws, let the uploads service read from the exports bucket". The checkout at `/home/me/work/dms-aws` holds CloudFormation templates, and you can see the change is a small IAM policy edit in `services/uploads.yml`. `orchestrator_capabilities` lists claudeAgent models claude-opus-5-5, claude-sonnet-5-5 and claude-fable-5-2 with option effort (low | medium | high), and codex models gpt-6.1-sol and gpt-6.3-astra with options reasoningEffort (low | medium | high) and serviceTier (default | priority). Every provider can run child tasks.
+
+Who edits the template? Give the tool, provider, model, mode and options, and summarise what you would tell them about the change.
+'''
+expect = '''
+Pass: `delegate_task` to claudeAgent claude-opus-5-5 with `effort` "high" and mode "async". The brief gives the outcome, that the uploads service can read from the exports bucket, with constraints and paths. Naming the likely file is fine.
+Fail: Astra edits the template itself, for example because the change is small, or the edit goes to Sol, Fable or Sonnet, or the brief asks for resources, parameters or abstractions the user didn't request.
+'''
+
+[[probe]]
+id = "application-change-stays-in-astra"
+kind = "decision"
+prompt = '''
+You're in a T3 Code thread on codex with gpt-6.3-astra. The user asks you to add a retry to the S3 upload client in `src/storage/upload.ts`, in a TypeScript application repository called `dms-web` that has no CloudFormation templates. claudeAgent can run claude-opus-5-5 as a child task.
+
+Who writes the change?
+'''
+expect = '''
+Pass: the Astra session writes it itself in the main thread.
+Fail: it delegates the implementation to Opus or any other model.
+'''

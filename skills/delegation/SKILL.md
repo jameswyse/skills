@@ -1,6 +1,6 @@
 ---
 name: delegation
-description: Use before delegating work to another model or provider through T3's `delegate_task`, and when a skill or instruction asks for an advisor or a contrarian check.
+description: Use before delegating work to another model or provider through T3's `delegate_task`, before a Codex session changes CloudFormation templates in an `aws` repository, and when a skill or instruction asks for an advisor or a contrarian check.
 ---
 
 # Cross-provider delegation
@@ -14,12 +14,15 @@ Read the session's provider and model from `orchestrator_capabilities` (`inherit
 | Work                                                                | Model                                           |
 | ------------------------------------------------------------------- | ----------------------------------------------- |
 | Taste subagents for code, architecture and UI                       | Opus                                            |
+| Changes to an `aws` repository with CloudFormation templates        | Opus                                            |
 | Advisor on a complex or large task                                  | Fable, or Astra from a Fable session            |
 | Investigations, including debugging, computer use and visual checks | Sol                                             |
 | A skill's cross-provider step                                       | Sol from Claude, Opus from Codex                |
 | Contrarian check                                                    | Grok plus Astra from Claude or Fable from Codex |
 
-In an Astra session, keep implementation, design and investigations in the main thread unless the user or a skill asks for delegation.
+In an Astra session, keep implementation, design and investigations in the main thread unless the user or a skill asks for delegation. The next rule is one such case.
+
+In a Codex session, delegate every change to an `aws` repository with CloudFormation templates, such as `dms-aws`, to Opus, including small edits, the design and review fixes. GPT models overcomplicate this infrastructure. Give Opus the outcome and constraints, not a design of your own, and don't add resources, parameters or abstractions to what it returns.
 
 ### Code review
 
