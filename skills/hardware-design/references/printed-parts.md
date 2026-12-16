@@ -85,11 +85,15 @@ Keep show faces continuous, and hold the lighter part to the premium rules above
 
 ## Check and report
 
+Check the final export of each part with Printlint, including fit tests. Match the printer, nozzle mode, filament, nozzle diameter and layer height to the intended slice. Inspect flagged locations. When designing or revising, fix confirmed problems in the editable source, export again and repeat the check.
+
 Slice each part for its printer through the `bambu` app, in its print orientation and without `orient`, which would turn it.
 
 - Slice with `enable_support: true`. In `slicer_result.sliced_plates[]`, a `Support` entry in `feature_type_times` means the slicer added supports. A slice with supports off succeeds without a warning on the same part, so it shows only that the part fits the plate.
 - Fix whatever a `warning_message` names, such as a floating region.
 - The support check doesn't judge surface finish, so check the model against the edge rules above as well.
 - Read filament from `filaments[].total_used_g` and print time, in seconds, from `total_predication`.
+
+Run Printlint on each sliced plate while the Bambu output is still available. Recheck after changes. Report unresolved findings, any checks you could not run and why. A pass still needs the slice checks above and a physical test for critical fits.
 
 At handoff, give James for each part: the face that goes on the plate, whether it needs supports and how you checked, and grams and print time with the layer height, walls, infill and material assumed. Name any setting the part's strength depends on. Add the total filament, the fits no print has tested yet, and the purpose of any feature he could read as a mistake, such as a gap or an opening.

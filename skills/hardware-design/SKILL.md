@@ -1,6 +1,6 @@
 ---
 name: hardware-design
-description: Use when designing or changing a 3D part, enclosure, printable model, circuit, schematic or PCB, or checking or exporting a CAD, KiCad or atopile project. Also use when compiling Arduino sketches, creating or converting Velxio circuits or checking simulated Arduino behaviour.
+description: Use when designing or changing a 3D part, enclosure, printable model, circuit, schematic or PCB, checking or exporting a CAD, KiCad or atopile project, or checking printability or sliced G-code. Also use when compiling Arduino sketches, creating or converting Velxio circuits or checking simulated Arduino behaviour.
 ---
 
 # Hardware design
@@ -8,6 +8,7 @@ description: Use when designing or changing a 3D part, enclosure, printable mode
 | Job                                                                                                               | Tool                         | Where                                                                            |
 | ----------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
 | Mechanical parts, enclosures, brackets and printable models, with renders and STEP, STL or 3MF                    | SolidCraft                   | Executor's `solidcraft` app, from any agent                                      |
+| Printability of exported parts and checks of sliced Bambu G-code                                                   | Printlint                    | Executor's `printlint` app on Epic, from any agent                                |
 | Mesh modelling, sculpting, renders, print checks and mesh repair, watched by James in Blender on Studio           | Blender                      | Executor's `blender` app, from any agent                                         |
 | Batch conversion or checks of STL, STEP and 3MF files with no need to watch                                       | Blender's command line       | `blender -b --python <script>` on EpicDev or Studio                              |
 | Printer status, AMS filaments and camera, and slicing for the H2C, P1S and A1                                     | bambu-printer-mcp            | Executor's `bambu` app, from any agent. James starts prints himself.             |
@@ -32,6 +33,8 @@ Create a new project's first revision from the shell, for example `~/Designs/she
 Copy the chosen base revision's editable parts, assembly and referenced inputs into the new folder before editing. Keep part filenames stable and check that assembly references resolve to the new copies. Generate exports and previews from that revision's sources and keep its fit tests inside it. Preserve earlier revisions. For an unnumbered design, start its first numbered folder from the selected legacy files and leave those originals in place. Give James the revision-relative filenames with the project and revision in the path.
 
 ## Printed parts
+
+For every printable export, run Executor's Printlint check in print orientation before slicing or handoff. Read `skills({app: "printlint", name: "printlint"})` for profiles, paths and interpreting results. Check the sliced file too when available. For a check alone, report findings and leave the model unchanged.
 
 Before proposing concepts for a part James will 3D print, or modelling, revising or slicing one, read [Designing printed parts](references/printed-parts.md). It holds the rules for print orientation, edges, strength, fits and filament, and the slice checks and figures a handoff reports.
 
