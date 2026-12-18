@@ -20,6 +20,7 @@ This repository's `code-review` replaces Claude Code's bundled `/code-review`. U
 | `typescript`      | Adds rules for TypeScript types and validation.                                                                  |
 | `bake-off`        | Compares several designs for an interface, architecture or data model before choosing one.                       |
 | `delegation`      | Picks the provider, model and effort for work handed to another model through T3 Code.                           |
+| `jev`             | Classifies and scores records against explicit criteria using TypeSafe's Jev through Executor.                   |
 | `debugging`       | Finds the cause of hard bugs and performance regressions from evidence.                                          |
 | `triage-sentry`   | Investigates a Sentry issue or triages a project's issues.                                                       |
 | `upgrade-deps`    | Upgrades a pnpm project's dependencies, Node.js, pnpm and GitHub Actions.                                        |
@@ -41,6 +42,7 @@ This repository's `code-review` replaces Claude Code's bundled `/code-review`. U
 
 - `babysit-pr` and `open-pr` need an authenticated GitHub CLI. Attaching screenshots needs a version whose `gh pr edit` has `--attach`.
 - `triage-sentry` works best with the [Sentry CLI](https://cli.sentry.dev/).
+- `jev` needs Executor's Jev app with a connected TypeSafe account.
 - `ux` and `writing` hand some work to the optional skills in [`external-skills.json`](external-skills.json).
 - `bake-off`, `code-review` and `debugging` hand work to other models as `delegation` describes, through T3 Code when it's available, and follow the fallback rules for the session and task otherwise.
 - Several skills rely on rules in [`global/AGENTS.md`](global/AGENTS.md), which describes me and my machines. Copy the rules you want into your agent's global instructions.

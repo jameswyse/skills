@@ -1,0 +1,5 @@
+interface:
+  display_name: "Jev"
+  short_description: "Classify and score records with Jev through Executor"
+policy:
+  allow_implicit_invocation: true

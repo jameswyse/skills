@@ -59,6 +59,8 @@ My main workstations and coding environments are the Linux VM EpicDev and three 
 
 My agents connect to Executor, an MCP server that exposes many of my services and accounts as tools. Search it before concluding that you lack a tool or access for a task. Its Boat app creates short-lived cloud sandboxes on boat.dev. Use one for throwaway tests, such as anything that needs a clean machine or is risky to run on this one. Ask before copying work code, secrets or private data into one.
 
+Use $jev for TypeSafe's Jev through Executor, including batch classification and scoring against fixed criteria when it saves reading a large collection yourself.
+
 ## T3 Code
 
 I usually use T3 Code from another machine on my LAN, so links you send me must open from there. Use the host's LAN hostname or IP instead of `localhost`, and bind dev servers to an interface other machines can reach.
