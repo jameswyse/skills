@@ -28,5 +28,8 @@
   ],
   "pingdotgg/t3code": [
     "t3-workflows"
+  ],
+  "vercel-labs/ui": [
+    "ui-sdk"
   ]
 }
