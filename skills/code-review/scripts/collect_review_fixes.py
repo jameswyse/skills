@@ -133,6 +133,10 @@ def review_from(table: Table, reported_at: str) -> Review | None:
     )
 
 
+def round_results(review: Review) -> list[list[str]]:
+    return [[row[0], *row[2:]] for row in review.rows if is_numbered_round(row)]
+
+
 def created_file_body(diff: str) -> str | None:
     header, hunk_marker, hunk = diff.partition("\n@@")
     if not header.startswith("--- /dev/null") or not hunk_marker:
@@ -162,14 +166,14 @@ def payload_object(raw: str, context: str) -> dict[str, object]:
     return payload
 
 
-def linked_report(path: Path) -> Table | None:
+def linked_report(path: Path, reported_at: str) -> Review | None:
     try:
         if path.is_symlink() or not path.is_file():
             return None
         tables = report_tables(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError):
         return None
-    return tables[0] if len(tables) == 1 else None
+    return review_from(tables[0], reported_at) if len(tables) == 1 else None
 
 
 def collect_reports(connection: sqlite3.Connection, since: str) -> dict[str, Thread]:
@@ -184,23 +188,32 @@ def collect_reports(connection: sqlite3.Connection, since: str) -> dict[str, Thr
         (since, str(REPORT_DIRECTORY)),
     )
     threads: dict[str, Thread] = {}
-    linked_paths: set[str] = set()
+    saved_reports: dict[str, Review | None] = {}
     for thread_id, created_at, raw, title, project_id in messages:
         if thread_id.startswith(DELEGATED_THREAD_PREFIX):
             continue
         text = payload_object(raw, f"Message in thread {thread_id}").get("text")
         if not isinstance(text, str):
             continue
-        tables: list[Table | None] = list(report_tables(text))
+        newly_linked: list[Review | None] = []
+        linked_results: list[list[list[str]]] = []
         for path in REPORT_PATH.findall(text):
-            if path not in linked_paths:
-                linked_paths.add(path)
-                tables.append(linked_report(Path(path)))
-        for table in tables:
+            if path not in saved_reports:
+                saved_reports[path] = linked_report(Path(path), created_at)
+                newly_linked.append(saved_reports[path])
+            saved = saved_reports[path]
+            if saved is not None:
+                linked_results.append(round_results(saved))
+        shown = [review_from(table, created_at) for table in report_tables(text)]
+        only_shown = [
+            review
+            for review in shown
+            if review is None or round_results(review) not in linked_results
+        ]
+        for review in [*only_shown, *newly_linked]:
             thread = threads.setdefault(
                 thread_id, Thread(thread_id, title, projects.get(project_id, project_id))
             )
-            review = review_from(table, created_at) if table is not None else None
             if review is None:
                 thread.unparsed_reports.append(created_at)
             else:

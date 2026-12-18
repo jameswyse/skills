@@ -200,6 +200,88 @@ class CollectReviewFixesTest(unittest.TestCase):
         self.assertEqual(report["summary"]["reported_findings"], 14)
         self.assertEqual(self.thread(report, "a")["reviews"][0]["rounds"], 2)
 
+    def test_counts_a_review_once_when_its_message_shows_the_table_and_links_the_report(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            reports = Path(home) / ".local/share/code-review"
+            reports.mkdir(parents=True)
+            saved = reports / "code-review-abc.md"
+            saved.write_text(RUN_REPORT.replace("| GPT-", "| OpenAI GPT-"))
+            with patch.dict(os.environ, HOME=home):
+                report = self.report(
+                    [
+                        message(
+                            "a",
+                            "2026-12-02T01:00:00Z",
+                            f"{RUN_REPORT}\n\n[Full review report]({saved})",
+                        ),
+                    ]
+                )
+
+        self.assertEqual(report["summary"]["reviews"], 1)
+        self.assertEqual(report["summary"]["reported_findings"], 12)
+
+    def test_counts_a_review_once_when_its_saved_report_gained_a_bot_round_later(self) -> None:
+        shown_before_the_bot_round = "\n".join(
+            line for line in RUN_REPORT.splitlines() if not line.startswith("| Bot 1")
+        )
+        with tempfile.TemporaryDirectory() as home:
+            reports = Path(home) / ".local/share/code-review"
+            reports.mkdir(parents=True)
+            saved = reports / "code-review-abc.md"
+            saved.write_text(RUN_REPORT)
+            with patch.dict(os.environ, HOME=home):
+                report = self.report(
+                    [
+                        message(
+                            "a",
+                            "2026-12-02T01:00:00Z",
+                            f"{shown_before_the_bot_round}\n\n[Full review report]({saved})",
+                        ),
+                    ]
+                )
+
+        self.assertEqual(report["summary"]["reviews"], 1)
+        self.assertEqual(report["summary"]["reported_findings"], 12)
+        self.assertEqual(report["summary"]["uncounted_row_labels"], {"Bot 1": 1})
+
+    def test_counts_a_review_once_when_a_later_message_repeats_its_table_and_link(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            reports = Path(home) / ".local/share/code-review"
+            reports.mkdir(parents=True)
+            saved = reports / "code-review-abc.md"
+            saved.write_text(RUN_REPORT)
+            link = f"[Full review report]({saved})"
+            with patch.dict(os.environ, HOME=home):
+                report = self.report(
+                    [
+                        message("a", "2026-12-02T01:00:00Z", link),
+                        message("b", "2026-12-02T02:00:00Z", f"{RUN_REPORT}\n\n{link}"),
+                    ]
+                )
+
+        self.assertEqual(len(self.thread(report, "a")["reviews"]), 1)
+        self.assertEqual(report["summary"]["reviews"], 1)
+
+    def test_counts_both_reviews_when_a_message_shows_one_and_links_another(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            reports = Path(home) / ".local/share/code-review"
+            reports.mkdir(parents=True)
+            saved = reports / "code-review-abc.md"
+            saved.write_text(CLEAN_REPORT)
+            with patch.dict(os.environ, HOME=home):
+                report = self.report(
+                    [
+                        message(
+                            "a",
+                            "2026-12-02T01:00:00Z",
+                            f"{OTHER_REPORT}\n\n[Earlier review]({saved})",
+                        ),
+                    ]
+                )
+
+        self.assertEqual(report["summary"]["reviews"], 2)
+        self.assertEqual(report["summary"]["reported_findings"], 2)
+
     def test_flags_missing_invalid_and_symlinked_reports_without_reading_other_files(self) -> None:
         with tempfile.TemporaryDirectory() as home:
             reports = Path(home) / ".local/share/code-review"
