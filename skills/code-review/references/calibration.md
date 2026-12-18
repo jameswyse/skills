@@ -34,6 +34,8 @@ totals count only the rows of numbered rounds. Before computing a share from it,
   Note any missing report as a gap in the sample.
 - Every thread in `threads_reporting_more_reviews_than_they_ran`, which repeats another thread's
   report or restates its own.
+- Every pair of reviews in one thread with the same `reported_at`. A message that shows its table
+  and links its saved report yields the same review twice.
 - Every review with a row whose label `uncounted_row_labels` lists, apart from a review bot's row
   and the `Draft` row for a pull request description check. Any other label marks a second review in
   the same table.

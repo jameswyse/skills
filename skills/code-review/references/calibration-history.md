@@ -17,6 +17,7 @@ earlier runs counted it as a miss.
 | 2026-11 | 06/12/2026 | Script: merged PRs, bot-commented repositories, new comments | 100           | 59       | 3      | 0.03      |
 | 2026-12 | 06/12/2026 | Script: merged PRs, bot-commented repositories, new comments | 156           | 5        | 3      | 0.02      |
 | 2026-12 | 11/12/2026 | Script: merged PRs, bot-commented repositories, new comments | 37            | 4        | 1      | 0.03      |
+| 2026-12 | 18/12/2026 | Script: merged PRs, bot-commented repositories, new comments | 26            | 3        | 1      | 0.04      |
 
 ## Over-fixes
 
@@ -30,3 +31,5 @@ One row per kind of fix per calibration run. Compare shares only between rows wi
 | 05/12/2026 to 06/12/2026 | 06/12/2026 | Sample: fixes from run reports and round commits | Wording, tests, or organisation | 107     | 106    | 0          | 1       |
 | 06/12/2026 to 11/12/2026 | 11/12/2026 | Sample: fixes from run reports and round commits | Adds production logic           | 55      | 42     | 6          | 7       |
 | 06/12/2026 to 11/12/2026 | 11/12/2026 | Sample: fixes from run reports and round commits | Wording, tests, or organisation | 232     | 231    | 0          | 1       |
+| 11/12/2026 to 18/12/2026 | 18/12/2026 | Sample: fixes from run reports and round commits | Adds production logic           | 54      | 41     | 8          | 5       |
+| 11/12/2026 to 18/12/2026 | 18/12/2026 | Sample: fixes from run reports and round commits | Wording, tests, or organisation | 191     | 191    | 0          | 0       |

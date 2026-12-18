@@ -50,7 +50,9 @@ reviews fixed and shouldn't have.
   a transformation erases them, and skip resolving data the migration discards. Exercise a migration
   from the previous schema through read, save, and reload.
 - **Cache validity.** Check out-of-order completion, old response shapes, real cache bypasses, and
-  validators for changed metadata. Identical bytes don't mean an unchanged filename.
+  validators for changed metadata. Identical bytes don't mean an unchanged filename. Rollback steps
+  that restore files behind a CDN must also clear the copies it still serves from the failed
+  release.
 - **The assembled application.** Check behaviour through the real middleware and environment,
   including preflight requests, conditional responses, and inherited settings that isolated handlers
   and fixtures omit. Skipping or quarantining a test must not remove the only coverage of a user
