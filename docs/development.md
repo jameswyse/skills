@@ -74,6 +74,22 @@ An edit holds when `after` passes every probe `before` passes, on every model. A
 
 Add a probe when a skill gains a rule a model wouldn't follow unprompted.
 
+### Compare Jev with Opus
+
+Use `--jev-shadow` only when the Executor host and TypeSafe can receive the selected scenarios, rubrics and generated answers. Keep secrets out of probes. Confirm the Executor CLI is on your path and check the signed-in host with `executor whoami`. The CLI needs access to one linked Jev account.
+
+```sh
+scripts/eval-skills ux --probe typeface-and-button-defaults --jev-shadow
+```
+
+Opus decides every official verdict. After saving the official results, the script sends newly judged binary text answers with `Pass:` and `Fail:` criteria to Jev. It skips cached judgements, live fixtures, audits and scored answers. A comparison failure leaves the exit status unchanged. The comparison stops after 60 seconds or if Executor cannot complete a batch.
+
+The script writes a separate `jev-shadow-*.json` under `--out` only when at least one new judgement qualifies. Jev 1.16.0 passes an answer when `meets` is at least 0.99, fails it at 0.01 or below and defers the rest. Only decisions count towards disagreements. A missing or invalid `violation` score appears as `null` and leaves the decision unchanged.
+
+If Executor pauses for approval or input, check the pending request there. The script stops and cannot collect a later result. A timed-out batch may already have reached Jev. The report marks remaining batches as `not submitted`.
+
+The report records each Opus verdict and elapsed time, Jev's probabilities, elapsed time and token counts, and any errors. The overall elapsed time includes Executor startup and batching. The report omits prompts and answers. Match rows to `results.json` by skill, probe, arm, model and run before another evaluation replaces it.
+
 ## Change model preferences
 
 [Delegation](../skills/delegation/SKILL.md#route-the-work) selects the newest version of each family in T3. To change who reviews a session, edit its row in the Code review table and update the matching [review scenarios](../evals/code-review.toml). Keep older model IDs in catalogue examples that test version selection.
