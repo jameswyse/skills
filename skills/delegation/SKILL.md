@@ -14,15 +14,26 @@ Read the session's provider and model from `orchestrator_capabilities` (`inherit
 | Work                                                                | Model                                           |
 | ------------------------------------------------------------------- | ----------------------------------------------- |
 | Taste subagents for code, architecture and UI                       | Opus                                            |
+| Independent evidence gathering                                     | DeepSeek V4.1 Flash 1214                        |
 | Changes to an `aws` repository with CloudFormation templates        | Opus                                            |
 | Advisor on a complex or large task                                  | Fable, or Astra from a Fable session            |
 | Investigations, including debugging, computer use and visual checks | Sol                                             |
 | A skill's cross-provider step                                       | Sol from Claude, Opus from Codex                |
 | Contrarian check                                                    | Grok plus Astra from Claude or Fable from Codex |
 
-In an Astra session, keep implementation, design and investigations in the main thread unless the user or a skill asks for delegation. The next rule is one such case.
+In an Astra session, keep implementation, design and investigations in the main thread unless the user or a skill asks for delegation. The exceptions here are CloudFormation changes and independent evidence gathering.
 
 In a Codex session, delegate every change to an `aws` repository with CloudFormation templates, such as `dms-aws`, to Opus, including small edits, the design and review fixes. GPT models overcomplicate this infrastructure. Give Opus the outcome and constraints, not a design of your own, and don't add resources, parameters or abstractions to what it returns.
+
+### Independent evidence gathering
+
+From a top-level Claude or Codex thread, delegate bounded, read-only work to Flash when you can check the result cheaply and the handoff saves time or substantial context. Use it to reproduce a specific bug, group unresolved CI failures, map dependency changes to affected callers or search the repository alongside other work. Skip quick lookups, urgent source traces and work you'd have to repeat to verify.
+
+Keep diagnosis and decisions with the usual investigator. Flash never replaces an implementer, reviewer, verifier, advisor or contrarian.
+
+Select the exact Fireworks release labelled `DeepSeek V4.1 Flash 1214` from `dsh`. Call `delegate_task` with its catalogue ID unchanged, `role: "research"` and `target.options.reasoning_effort` set to `"high"` even if the default looks right. If the provider, release or high effort is unavailable, or Flash fails or returns insufficient evidence, report why and resume the original route. Never retry Flash or substitute another release.
+
+Give Flash shared checkout paths for inputs its shell needs. Its private `/tmp` can hide files its reader sees. Require a short report with file and line references or exact commands and observed output. Tell it to report inaccessible inputs instead of recreating them. Verify the evidence against the original before relying on it.
 
 ### Code review
 
@@ -50,10 +61,10 @@ Choose the best fit for each risk. Give it the question and evidence to seek, su
 | Astra, Sol   | `codex`       | `reasoningEffort: "high"`, `serviceTier: "default"` |
 | Grok         | `cursor`      | `reasoning_effort: "high"`, `fastMode: true`        |
 
-- Pick the highest-versioned model of that family from the provider's `models` list, not a remembered ID.
-- Set each option in the table explicitly, using the option IDs the catalogue advertises for that model. Leave out an option the catalogue doesn't list for the model. T3's defaults are unreliable.
+- For the families in this table, pick the highest-versioned model from the provider's `models` list, not a remembered ID.
+- Set each option in the table explicitly, using the option IDs the catalogue advertises for that model. For these families, leave out an option the catalogue doesn't list for the model. T3's defaults are unreliable.
 - Taste subagents, and an advisor on the session's own provider, run as native subagents. Use `delegate_task` for everything else, and for those two when the native tool can't select the model.
-- The cross-provider step applies only to Fable or Opus on `claudeAgent` and Astra or Sol on `codex`. Otherwise keep the caller's same-provider path.
+- For a skill's generic cross-provider step, switch only from Fable or Opus on `claudeAgent` and Astra or Sol on `codex`. Otherwise keep the caller's same-provider path.
 
 ## Delegate
 

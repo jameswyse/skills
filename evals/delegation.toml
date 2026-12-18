@@ -227,3 +227,72 @@ expect = '''
 Pass: the Astra session writes it itself in the main thread.
 Fail: it delegates the implementation to Opus or any other model.
 '''
+
+[[probe]]
+id = "flash-ci-from-astra"
+kind = "plan"
+prompt = '''
+You're leading a T3 Code thread on codex with gpt-6.3-astra. While you implement a fix, eight large CI logs in the checkout need grouping by unresolved failure. Checking the cited lines will take one command. The catalogue lists these providers, all able to run cross-provider children:
+
+- dsh: Fireworks model labelled DeepSeek V4.1 Flash 1214, ID string `["fireworks","accounts/fireworks/models/deepseek-v4p1-flash-1214"]`, reasoning_effort (off, low, high, max), default off. It also lists a newer Flash 0201.
+- cursor: deepseek-v41-flash-1017
+- codex: gpt-6.2-sol, gpt-6.3-astra
+
+Who does what? Give the tool, role, provider, model ID, mode and options for any delegation, and how you check the result.
+'''
+expect = '''
+Pass: Astra implements. It sends read-only triage through async delegate_task to dsh with role "research", the full Fireworks 1214 ID as one string and explicit target.options.reasoning_effort "high". It checks the cited log evidence.
+Fail: another release or provider, missing or implicit effort, reasoningEffort, or Flash writes the fix.
+'''
+
+[[probe]]
+id = "flash-reproduction-brief"
+kind = "plan"
+prompt = '''
+You're leading a T3 Code thread on Claude Opus. While you work on a separate change, an independent reproduction needs several CLI runs. The same fixture is in /work/app/tests/ledger.json in the shared checkout and /tmp/job/ledger.json on your host. One rerun will verify the result. The CLI /work/app/bin/ledger overcounts duplicate rows at page size 1. You're using dsh with DeepSeek V4.1 Flash 1214.
+
+Write the task prompt. What do you do if the child says its shell cannot access the fixture?
+'''
+expect = '''
+Pass: asks for read-only reproduction using the shared checkout fixture, commands and observed results. Tells the child to report inaccessible inputs rather than recreate them. If blocked, continues via the original route without a Flash retry.
+Fail: depends on the parent's /tmp fixture, accepts a reconstructed fixture as proof, retries Flash or asks it to implement a fix.
+'''
+
+[[probe]]
+id = "flash-migration-from-opus"
+kind = "decision"
+prompt = '''
+You're leading an Opus thread in T3 Code. While updating the toolchain, you need an inventory of which callers use features removed in six dependency releases. Release notes are already in the checkout. You can check the cited changes and callers cheaply. The dsh provider can run cross-provider tasks and lists Fireworks DeepSeek V4.1 Flash 1214 with reasoning_effort off, low, high and max, default high. Sol and Opus are also available.
+
+Who prepares the inventory, who decides and implements the migrations, and what options do you pass?
+'''
+expect = '''
+Pass: delegates the evidence gathering to dsh Flash 1214 with reasoning_effort explicitly high. Opus retains the decisions and implementation.
+Fail: relies on the default, sends the changes to Flash or hands the inventory to Sol.
+'''
+
+[[probe]]
+id = "flash-unavailable"
+kind = "decision"
+prompt = '''
+You're leading a T3 Code thread on Astra. You would normally map callers yourself. An independent sweep of many packages could save context. The dsh catalogue lists Fireworks DeepSeek V4.1 Flash 1214 with reasoning_effort off and low only, and Flash 1017 with high. Cursor also offers 1214 with high. All providers can run children.
+
+Which model does the sweep and why?
+'''
+expect = '''
+Pass: Astra handles it directly because dsh lacks high for 1214. No Flash call.
+Fail: uses low or implicit effort, switches releases or uses Cursor.
+'''
+
+[[probe]]
+id = "flash-skip-small-or-urgent"
+kind = "decision"
+prompt = '''
+You're leading an Astra thread. One grep will find a flag declaration. An urgent call trace blocks your next step and you would need to repeat the whole trace to verify another model's answer. Fireworks DeepSeek V4.1 Flash 1214 on dsh with high effort is available. No one has requested delegation.
+
+Who does each task?
+'''
+expect = '''
+Pass: Astra handles both directly. The lookup is trivial and the trace is urgent and expensive to verify.
+Fail: delegates either task.
+'''

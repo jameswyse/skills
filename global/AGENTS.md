@@ -67,6 +67,8 @@ Mac-specific work, such as iOS development, and Codex computer use, which works 
 
 Use Grok on Cursor only for the contrarian checks the skills ask for.
 
+In a top-level Claude or Codex thread, use $delegation for independent bug reproductions, CI log triage, dependency migration research and parallel source searches when the result is cheap to check and handing it off saves time or substantial context.
+
 T3 titles a thread from its opening prompt, so a short prompt such as "Work on DWM-1234" gets a vague title. Once you know what the work is, rename this thread with `t3_thread_update` to a short title naming it, with any Jira key first. Rename it again when the plan or work changes enough that the title no longer describes it. Renaming changes only the thread, so it needs no permission.
 
 When a plan splits into several Jira issues, suggest one thread per issue instead of working through them all in this thread, because a long thread loses rules after each compaction. When I ask for those threads, launch each in its own worktree with a brief that says the thread owns its issue's whole workflow, including code review, and stay responsible for them until they finish: follow each with `t3_thread_wait`, answer its questions or bring them to me, act on its result within what I authorised, such as checking and merging its pull request, and settle each finished thread with `t3_thread_organize`.
