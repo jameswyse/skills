@@ -14,6 +14,7 @@ from pathlib import Path
 
 
 SCOPE_FILE = "scope.json"
+CONTEXT_QUESTION = "Who sees a difference: users, staff, operators or nobody?"
 PLAIN_DIFF = ("diff", "--no-color", "--no-ext-diff", "--no-textconv")
 
 
@@ -167,6 +168,8 @@ def freeze(base: str | None, packet: Path | None) -> dict[str, object]:
             git_bytes(*PLAIN_DIFF, previous["tree"], tree, environment=snapshot_store)
         )
         scope["fixes_diff"] = str(packet / "fixes.diff")
+    else:
+        scope["context_question"] = CONTEXT_QUESTION
     (packet / SCOPE_FILE).write_text(json.dumps(scope, indent=2) + "\n")
     return scope
 

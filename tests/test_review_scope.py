@@ -85,6 +85,7 @@ class ReviewScopeTest(unittest.TestCase):
         self.assertIn("+untracked", diff)
         self.assertEqual(scope["base"], "HEAD")
         self.assertEqual(scope["changed_files"], 2)
+        self.assertTrue(scope["context_question"])
         self.assertEqual(self.git("diff", "--cached", "--name-only"), "")
         self.assertIn("?? new.txt", self.git("status", "--porcelain"))
 

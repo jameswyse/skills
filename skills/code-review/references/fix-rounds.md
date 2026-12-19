@@ -24,6 +24,10 @@ A review has at most three rounds, counting every round even when the scope grow
 - Round three runs when round two had an actionable `P0` or `P1`. Run only the Spec and Correctness
   reviewers. The Correctness reviewer also checks that the fix for each Standards `P0` or `P1`
   resolves it.
+- When a fix from round three changes production logic, send that fix alone to the Correctness
+  reviewer once, as Run a later round describes. This check isn't a fourth round, and nothing
+  follows it. Weigh and fix what it finds, and report that fix as having no independent review. Put
+  "Check" in its row's Round column.
 
 Narrow each triggered round to the axes affected by the fixes.
 Include the axis of each fix above `P3` and any other axis whose earlier conclusion

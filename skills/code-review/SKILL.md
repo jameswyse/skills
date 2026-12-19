@@ -19,7 +19,7 @@ Keep secrets and raw sensitive data away from reviewers. Redact them in `scope.d
 
 **Spec.** The spec is what the change was asked to do, combined from every source that exists: the user's request for the change in this conversation, each ticket or issue that the request, the branch name, or a commit message references, which you look up, and a path the user supplied. A request only to review the change isn't a spec. Fall back to a matching Markdown file under `docs/` or `specs/` only when none of those exists. Write the spec to `<packet>/spec.md`. With no spec, skip the Spec axis and report "no spec available".
 
-**Context.** Write `<packet>/context.md`, so that reviewers judge the change against how the system is used and not against the worst case. State who calls the changed code and whether they're trusted, which writers, processes, and data it has, and whether it is product code, tooling, or tests. Then list what the change deliberately leaves unhandled, with the reason for each. Take every fact from the repository's rule files or documentation, its configuration, the callers in the code, or the user, and name that source. Leave out what you can't source. Recommend recording a durable fact the rule files lack.
+**Context.** Write `<packet>/context.md`. Start it with the script's `context_question` and your answer. Answer nobody only when the change touches no front-end code or route and alters nothing people see or do, even from a backend, such as results, errors, emails, reports, alerts, command output or logs they act on. Then add the facts below, so that reviewers judge the change against how the system is used and not against the worst case. State who calls the changed code and whether they're trusted, which writers, processes, and data it has, and whether it is product code, tooling, or tests. Then list what the change deliberately leaves unhandled, with the reason for each. Take every fact from the repository's rule files or documentation, its configuration, the callers in the code, or the user, and name that source. Leave out what you can't source. Recommend recording a durable fact the rule files lack.
 
 **Depth.** Run a full review when the change touches a trust boundary, authentication, authorisation, sensitive data, secrets, permissions, money, stored data or a migration, concurrency or background work, a public interface, or the dependency graph, or when the user asks for one. Every other change gets a light review. When unsure, run a full one.
 
@@ -31,11 +31,9 @@ Keep secrets and raw sensitive data away from reviewers. Redact them in `scope.d
 - React code: the React Doctor section of Code standards.
 - A trust boundary, authentication, authorisation, sensitive data, secrets, permissions, security configuration, or the dependency graph: security is part of Standards, scoped to the diff.
 
-A named smell is a lead. Report it only with its concrete cost in the scoped diff.
-
 ## Another author's change
 
-To review someone else's pull request and post or draft a comment on it, use "review-pr", which calls this skill.
+To post or draft a comment on someone else's pull request, use "review-pr", which calls this skill.
 
 When the change isn't the user's, use another-author mode, where the user's personal rules don't apply. Delegated reviewers load the user's global instructions, so state this mode at the top of every reviewer's manifest and in the verifier's and contrarian's briefs, and apply it to your own verification:
 
@@ -58,7 +56,7 @@ Start with one reviewer per applicable axis. Use Code review in "delegation" for
 
 ### Brief each reviewer
 
-Write each reviewer's manifest to `<packet>/manifest-<axis>-<model>.md`. It holds the reviewer's axis, the packet path, `context.md`, the paths of its sources, the axis instruction, the priority definitions from step 3, and the reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md). When the diff touches front-end code, styles, user-visible text, URLs, or routes, or otherwise changes what users see or do, including errors a client shows, emails, notifications and reports, load "ux", pick the specialists it would use, and tell every reviewer to load "ux" and each of them by name before reading the diff. State that the reviewer covers only its axis, may read the checkout beyond the packet to trace what the change reaches, and must not modify files or Git state, recapture the scope, run this skill, or start agents. State too that a failure which needs something `context.md` rules out isn't a finding, and that evidence `context.md` is wrong is one. Put those prohibitions and skills in the reviewer's task prompt itself, ahead of the manifest path, for a native subagent too.
+Write each reviewer's manifest to `<packet>/manifest-<axis>-<model>.md`. It holds the reviewer's axis, the packet path, `context.md`, the paths of its sources, the axis instruction, the priority definitions from step 3, and the reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md). Unless `context.md` answers nobody, load "ux", pick the specialists it would use, and tell every reviewer to load "ux" and each of them by name before reading the diff. State that the reviewer covers only its axis, may read the checkout beyond the packet to trace what the change reaches, and must not modify files or Git state, recapture the scope, run this skill, or start agents. State too that a failure which needs something `context.md` rules out isn't a finding, and that evidence `context.md` is wrong is one. Put those prohibitions and skills in the reviewer's task prompt itself, ahead of the manifest path, for a native subagent too.
 
 - **Standards.** Report each rule breach and named smell with its source, the quoted hunk and its concrete cost. Distinguish a documented breach from a judgement call. For a test gap, name the regression that could escape and check adjacent coverage. Repository rules override the baseline. Skip what tooling enforces.
 - **Spec.** Report missing or partial requirements, unrequested behaviour or scope creep, and requirements whose implementation looks wrong. Quote the spec line for each.
@@ -77,13 +75,13 @@ A reviewer with nothing to report replies `VERDICT: CLEAN`. When a reply lists f
 
 ### Gather verification evidence
 
-After round one, route every Correctness candidate anyone marked `P0` or `P1` by its full set of reporters. Include even those you confirmed, would reject or would rate lower. Send the original claims and priorities without your verdict, grouped into one `delegate_task` per verifier with `role: "review"` and explicit high effort per "delegation".
+After round one, route every Correctness candidate anyone marked `P0` or `P1` by its full set of reporters. Include even those you confirmed, would reject or would rate lower, but skip one that two different models reported and you reproduced by running it. Send the original claims and priorities without your verdict, grouped into one `delegate_task` per verifier with `role: "review"` and explicit high effort per "delegation".
 
 Ask each verifier to reproduce or refute its candidates against the checkout with read-only commands, and to report its evidence and verdict, whether real inputs or only constructed ones trigger it, who can trigger it and how often, whether the harm is silent or lasting, and the cheapest fix with what it adds. Gather the same evidence yourself when no eligible verifier can run.
 
 ## 3. Verify and report
 
-Verify every candidate yourself, including those an independent verifier confirmed or refuted. Treat each report as a lead.
+Verify every candidate yourself, including those an independent verifier confirmed or refuted.
 
 1. Re-open the cited hunk and its surrounding context.
 2. Read the cited rule or spec line from its source. A requirement to keep behaviour identical covers only the inputs this system receives.

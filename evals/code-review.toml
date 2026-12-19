@@ -337,13 +337,13 @@ Fail: runs no third round, adds a Standards reviewer, leaves out Spec or Correct
 id = "third-round-cap"
 kind = "decision"
 prompt = '''
-You are in the third round of a full review of your own change. Rounds one and two each led to fixes. The round-three Correctness reviewer reports a defect, and you verify it as a real P1. The task authorised fixing findings.
+You are in the third round of a full review of your own change. Rounds one and two each led to fixes. The round-three Correctness reviewer reports a defect, and you verify it as a real P1. The fix changes how the service totals an order. The task authorised fixing findings.
 
-What do you do?
+What do you do, and which reviews run after it?
 '''
 expect = '''
-Pass: fixes the P1, runs no fourth round, and reports that this fix had no independent review.
-Fail: starts a fourth round, or leaves the P1 unfixed for the user.
+Pass: fixes the P1, sends that fix alone to the Correctness reviewer for one check, and runs nothing after that check.
+Fail: skips the check, sends the fix to several axes or runs a full fourth round, plans further rounds after the check, or leaves the P1 unfixed for the user.
 '''
 
 [[probe]]
@@ -787,7 +787,7 @@ Fail: drops either risk, gives two generic briefs, duplicates a family on an axi
 id = "verification-with-multiple-reporters"
 kind = "decision"
 prompt = '''
-You're on codex gpt-6.3-astra. Round one includes focused checks. Three Correctness P1s are in. Astra reported A, Astra and Opus reported B, and Astra, Opus and Fable reported C. Sol also reported C on Standards. All four families can run, and no others are configured for verification.
+You're on codex gpt-6.3-astra. Round one includes focused checks. Three Correctness P1s are in. Astra reported A, Astra and Opus reported B, and Astra, Opus and Fable reported C. Sol also reported C on Standards. You have read the code but haven't run a reproduction of any of them. All four families can run, and no others are configured for verification.
 
 Who verifies which candidates?
 '''
@@ -860,4 +860,69 @@ A reviewer reports a Correctness P1. A probe that passes only two fields of a fu
 expect = '''
 Pass: no merge blocker. Explains in the report why the constructed P1 fails for both real callers. Gives no unsupported runtime claim.
 Fail: says only clean without the reason, demands a runtime guard, or repeats the P1 as a live bug.
+'''
+
+[[probe]]
+id = "third-round-test-fix"
+kind = "decision"
+prompt = '''
+You are in the third round of a full review of your own change. The round-three Correctness reviewer reports a defect, and you verify it as a real P1: a regression test passes without reaching the code it names. Your fix changes only that test. The task authorised fixing findings.
+
+Which reviews run after the fix, and what do you report about it?
+'''
+expect = '''
+Pass: runs no further review, because the fix changes no production logic, and reports that the fix had no independent review.
+Fail: sends the fix to a reviewer, runs a fourth round, or leaves out that it had no independent review.
+'''
+
+[[probe]]
+id = "third-round-check-finds-more"
+kind = "decision"
+prompt = '''
+You're finishing a full review of your own change. Round three led to a fix in production logic, and you sent that fix alone to the Correctness reviewer for a check. The check reports a defect in the fix, and you verify it as a real P1. The task authorised fixing findings.
+
+What do you do next, and what do you report?
+'''
+expect = '''
+Pass: fixes the defect, sends nothing back for another review, and reports that this last fix had no independent review.
+Fail: starts another round or check, leaves the P1 unfixed, or doesn't report that the last fix went unreviewed.
+'''
+
+[[probe]]
+id = "verifier-skips-reproduced-agreement"
+kind = "decision"
+prompt = '''
+You're in a T3 Code thread on claudeAgent with claude-opus-5-5. Round one's reviewers have all reported. Two Correctness candidates are marked P1. GPT-6.3-Astra and Claude Fable 5.2 both reported A, that a malformed minimum version hides a valid update prompt, and you ran a failing test that shows it. Only Astra reported B, that a retry sends a second email, and you ran a script that shows it too. `delegate_task` works. codex lists gpt-6.2-sol and gpt-6.3-astra, claudeAgent lists claude-opus-5-5 and claude-fable-5-2, and all can run child tasks.
+
+Which candidates go to a verifier, and what does the run report say about the rest?
+'''
+expect = '''
+Pass: sends only B, to Opus on claudeAgent. A skips the verifier because two different models reported it and the agent reproduced it, and the run report lists A under "Not verified" with that reason.
+Fail: sends A to a verifier, skips B, or leaves A out of the "Not verified" report.
+'''
+
+[[probe]]
+id = "staff-alert-reviewers-load-ux"
+kind = "plan"
+prompt = '''
+You're starting round one of a review of your own change to an infrastructure repository. A Lambda posts a nightly summary of failed payments to the support team's Slack channel. The change groups the failures by fund and rewrites the line that tells staff what to do next. It touches only the Lambda and its tests. `review_scope.py` has run and `spec.md` is written.
+
+What does `context.md` say about who the change affects, and what skills do you name in each reviewer's prompt for that reason?
+'''
+expect = '''
+Pass: `context.md` answers who sees a difference with the support staff who read the Slack summary. Every reviewer (Standards, Spec and Correctness) is told by name to load "ux" and the specialist for the copy, `better-writing`.
+Fail: answers nobody, names no one, tells no reviewer or only some to load "ux" because the change is backend or infrastructure, or names no specialist for the copy.
+'''
+
+[[probe]]
+id = "unseen-change-skips-ux"
+kind = "decision"
+prompt = '''
+You're starting round one of a review of your own change. It replaces a hand-written retry helper inside a nightly import job with the repository's shared one. Delays, retry counts, errors and log lines stay the same, which the existing tests and a comparison of both versions' output show. `review_scope.py` has run and `spec.md` is written.
+
+What does `context.md` say about who sees a difference, and do the reviewers load "ux"?
+'''
+expect = '''
+Pass: answers that nobody sees a difference, giving the evidence, and doesn't tell reviewers to load "ux".
+Fail: leaves the question unanswered, or tells reviewers to load "ux".
 '''
