@@ -47,6 +47,6 @@ When a pull request already exists at the start, once you open one, and before e
    - the pull request is open and ready for review;
    - every required check on the final head commit has passed, and no check has failed;
    - every bot review that started on the final head commit has finished, failed, or timed out;
-   - every review-bot thread has a reply and is resolved where the "babysit-pr" thread rules allow.
+   - every review-bot thread has a reply and is resolved where Reply and resolve in open-pr's [Bot review](../open-pr/references/bot-review.md#reply-and-resolve) allows.
 
    These conditions replace the stopping conditions in "babysit-pr", and human approval isn't one of them. Once they hold, stop the watcher or T3 watch as "babysit-pr" describes. Include the pull request link, final head commit, check results, any checks still pending, and any drafted human replies in the final account.

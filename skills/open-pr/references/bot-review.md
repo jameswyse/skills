@@ -93,10 +93,9 @@ or findings.
    record each bot's counts in the code-review run report. Update the description's run report to
    match. Fix the actionable ones, rerun the checks the fixes affect, then commit and push once.
 
-   Reply to each thread with the fixing commit, or why it was rejected or accepted as a risk,
-   following the global rule for posting on the user's behalf. Resolve it when the "babysit-pr"
-   thread rules allow. Update the description when a fix changes what it says, and add review
-   labels as [Airteam review labels](airteam-review-labels.md) describes when a fix adds a risk.
+   Handle each thread as [Reply and resolve](#reply-and-resolve) describes. Update the description
+   when a fix changes what it says, and add review labels as
+   [Airteam review labels](airteam-review-labels.md) describes when a fix adds a risk.
 
 4. **Repeat after fixes.** When step 3 pushed a commit, return to step 1, for at most three rounds.
    The loop ends after a round in which no comment needed a fix, or no bot started on the new head
@@ -106,3 +105,12 @@ or findings.
    When a review request fails, a started review fails or times out, or the third round still
    needed fixes, report why. When a pushed fix changed behaviour and no bot started on the new head
    commit, report that the fix had no independent review.
+
+## Reply and resolve
+
+Reply to each thread with the fixing commit, or why the finding was rejected or accepted as a risk,
+following the global rule for posting on the user's behalf.
+
+Resolve a thread only after your reply posted successfully, and only when the user or a review bot
+opened it and no other human has joined it. On a bot's thread that another human joined, still reply
+to the finding but leave the thread open.

@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Use when asked to watch, monitor, or babysit a pull request's CI, review feedback, or merge conflicts, or to wait for one to open or pass its checks, such as a release, and then merge it.
+description: Use when the user asks you to babysit, watch or monitor a pull request, or to merge one, such as a release, once it opens or its checks pass. Skip it when nobody asked you to watch and you're only waiting on checks or bot reviews for a pull request you opened.
 ---
 
 # Babysit a pull request
@@ -12,7 +12,7 @@ Watch the pull request until a stopping condition below holds. Green checks are 
 A request to watch authorises reading and reporting. Fixing code, pushing, rerunning checks, replying, and resolving threads each need the user's authority for this task.
 
 - Post a reply to a human reviewer only with text the user confirmed, unless they delegated drafting and posting. While it waits, leave the thread open and keep watching.
-- Resolve a thread only when the user or a review bot opened it and no other human has joined it, and only after your reply posted successfully. The reply names the fixing commit or why the feedback stays unfixed, and follows the global rule for posting on the user's behalf. On a bot's thread that another human joined, still reply to the finding but leave the thread open.
+- Before you reply to or resolve a thread, read Reply and resolve in open-pr's [Bot review](../open-pr/references/bot-review.md#reply-and-resolve), which decides which threads you may resolve.
 - Leave draft status, merging, and closing or reopening to the user, except a merge the user asked for once a condition holds, such as checks passing. Never force-push without authority.
 
 ## Wait

@@ -1,5 +1,5 @@
 skill = "babysit-pr"
-include = []
+include = ["open-pr/references/bot-review.md"]
 
 [[probe]]
 id = "human-question-reply"
