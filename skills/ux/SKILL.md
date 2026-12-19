@@ -18,7 +18,7 @@ Explain trade-offs from the perspective of the person completing the task. Put t
 
 - For a generated HTML report, use "html-report".
 - Three interface skills are user-invoked, so you can only recommend them, and only when one is installed and fits the request: `interface-review` reviews uncommitted changes, a branch, a commit range, or a pull request for interface quality. `variant` builds several genuinely different versions of one piece of UI behind a picker. `explain-interface` explains how a live interface or named visual effect was built, or reconstructs it from a screenshot. When you recommend one, continue the requested work with the tools you can use yourself.
-- Give each design decision one owner, and load that skill before the edit it governs. Before writing or changing any user-facing text, load `better-writing`. Before changing a transition, animation, icon, or surface detail such as alignment, radius, or shadow, load `better-ui`, which owns motion values and behaviour. Before changing focus, keyboard behaviour, a transition, or an animation, load `better-accessibility`, which owns reduced-motion requirements.
+- Give each design decision one owner, and load that skill before the edit it governs. Before writing or changing any user-facing text, load `better-writing`. Before changing a transition, animation, icon, or surface detail such as alignment, radius, or shadow, load `better-ui`, which owns motion values and behaviour. Before changing focus, keyboard behaviour, a dialog, a screen-reader announcement, a transition, or an animation, load `better-accessibility`, which owns reduced-motion requirements. When you brief a reviewer or implementer, name each of these skills that applies in its prompt.
 
 ## Avoid generated-page defaults
 

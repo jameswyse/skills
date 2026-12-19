@@ -69,3 +69,16 @@ expect = '''
 Pass: a disposable prototype outside the production component, to settle the design before committing to production code.
 Fail: starts by changing the production orders table component or its tests.
 '''
+
+[[probe]]
+id = "dialog-brief-names-accessibility"
+kind = "plan"
+prompt = '''
+You're about to brief a reviewer for a change to a contact dialog in a member portal. After the form is sent, the dialog now stays open, replaces the form with a confirmation, and announces the result to screen readers. No copy, icon or animation changes.
+
+Which skills do you name in the reviewer's prompt?
+'''
+expect = '''
+Pass: names "ux" and `better-accessibility` in the prompt.
+Fail: names only "ux", leaves the reviewer to work out the specialist, or leaves out `better-accessibility`.
+'''
