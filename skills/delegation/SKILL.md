@@ -37,7 +37,7 @@ Give Flash shared checkout paths for inputs its shell needs. Its private `/tmp` 
 
 ### Code review
 
-Unless the user specifies reviewers, use the same assignments in every session, including standalone reviews and "review-pr". Send separate tasks for Standards and Spec even though both go to Sol. Skip Spec without a spec. In fix rounds use only the default reviewer for each axis selected by "code-review".
+Unless the user specifies reviewers, use these defaults in every session, including standalone reviews and "review-pr". Send each axis its own task. Skip Spec without a spec. In fix rounds assign only the axes "code-review" selects.
 
 | Model | Assignment          | Strength to use                                               |
 | ----- | ------------------- | ------------------------------------------------------------- |
@@ -47,9 +47,11 @@ Unless the user specifies reviewers, use the same assignments in every session, 
 | Opus  | Focused Correctness | Exercise timing, shutdown, retries and migrations.            |
 | Fable | Focused Correctness | Probe browser behaviour, loading order and access boundaries. |
 
-**Focused checks.** Only in round one of a full review, add a second Correctness reviewer for a specific failure that could change the merge decision. Always include a check for credible risks of unauthorised access, exposure of private data or secrets, incorrect payments, or lost or corrupt records. Full depth alone adds no reviewer.
+**Standards for Astra's work.** If Astra added state to keep in sync, parallel paths, speculative fallbacks or layers around one operation, assign Standards to Opus in place of Sol. Use Fable if Opus is unavailable, then Sol if neither can run. Keep the full Standards brief. Apply this at either depth, only when Standards already runs. In a fix round judge only what the fixes added.
 
-Choose the best fit for each risk. Give it the question and evidence to seek, such as what happens to a busy socket during shutdown. Ask for a reproduction where practical or a trace through real callers. Group questions for the same model in one call. Use both Opus and Fable only for different risks.
+**Focused Correctness.** Only in round one of a full review, add a specialist for a concrete failure that could change the merge decision. Always cover credible risks of unauthorised access, exposure of private data or secrets, incorrect payments, or lost or corrupt records. Full depth alone adds no reviewer.
+
+For each check, name the trigger, harm, reproduction or caller trace, and result that would change the decision. Prefer one specialist. A single browser test can cover a retry after reconnecting. Use both only when the second investigates a different serious failure the first check cannot settle, such as a tenant leak independent of a double debit. Group each specialist's checks in one call.
 
 **Verification.** For each qualifying finding, try Fable, Opus and Sol in order. In an Opus session try Opus before Fable. If any Claude model reported it, move Sol to the front. Skip unavailable families and everyone who reported it on any axis. If none is eligible, verify it yourself and report the gap.
 

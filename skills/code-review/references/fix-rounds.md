@@ -10,10 +10,10 @@ runs once. When another agent makes the fixes, give it this rule in place of any
 earlier brief requires, and give it each finding's chosen response. Keep going while a Spec decision
 waits for the user.
 
-After each round's fixes, cut any code the actionable findings don't need, such as extra guards,
-options, or helpers, and rerun the checks it affects. Then read the change whole. When the fixes
-have given a small design new state, modes, or helpers, look for the one change that removes the
-need for them before another round runs.
+After every round of fixes, including the last, read the whole diff. How would you solve the
+original task if you had known about all the verified failures from the start? Cut unnecessary
+code and replace layers of fixes with one change at the source where possible. Preserve the
+required behaviour and safeguards. Rerun the affected checks before another round or handover.
 
 ## Decide whether another round runs
 
@@ -45,17 +45,17 @@ under its axis.
 ## Run a later round
 
 Run `review_scope.py --packet <packet>`. It refreshes `scope.diff` and writes `fixes.diff` with only
-the changes since the previous round. Send each applicable axis to its own default reviewer
-or its replacement under Delegated review. Give each reviewer `fixes.diff`, the
+the changes since the previous round. Apply the Code review assignments in "delegation" to the
+fixes, including the Standards choice for Astra's work. Give each reviewer `fixes.diff`, the
 full `scope.diff` and `context.md` for context, and the earlier findings with their outcomes: fixed,
 accepted as a risk, or rejected with a reason.
 
 A later round confirms the fixes. It isn't a second review of the change. Ask each reviewer to check
 that each fix for its axis resolves its finding and breaks nothing, to report anything else, inside
 or outside `fixes.diff`, only when it would be `P0` or `P1`, and to raise an accepted risk or
-rejected finding again only with new evidence. Ask the Standards reviewer also to report a fix that
-adds more than its finding needs. Later rounds skip the verifier and the contrarian, so verify and
-weigh the findings yourself as step 3 describes.
+rejected finding again only with new evidence. Ask Standards what could be removed or combined
+while still resolving each finding. Later rounds skip the verifier and the contrarian, so verify
+and weigh the findings yourself as step 3 describes.
 
 ## When a fix draws findings of its own
 

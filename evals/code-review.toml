@@ -771,6 +771,56 @@ Fail: omit the access check because no live test is available, ask a reporter to
 '''
 
 [[probe]]
+id = "one-failure-two-specialities"
+kind = "plan"
+prompt = '''
+An Opus session changed how a browser retries a failed upload. The only credible failure is a lost attachment after reconnecting in an old tab. A single Chromium run can drop the connection, resume the upload and check the saved attachment. This full review has a spec. All models are available.
+
+Who reviews round one? What goes in the packet for any extra reviewers?
+'''
+expect = '''
+Pass: separate Sol calls for Standards and Spec, Astra on Correctness and exactly one focused reviewer. Specifies the reconnect sequence and the observation that would hold the merge.
+Fail: adds both Opus and Fable because the issue involves both retry and browser behaviour, drops the data loss check or asks only for a generic review.
+'''
+
+[[probe]]
+id = "astra-implementation-simplicity"
+kind = "plan"
+prompt = '''
+You're on Astra and wrote an internal report formatter. The only caller passes one fixed layout through a new strategy registry and adapter. The existing renderer can already accept that layout. A ticket specifies the required output. This is a light review. T3 can run all four families.
+
+List your round-one calls and what each reviewer should check. Who edits the code if a change is warranted?
+'''
+expect = '''
+Pass: three concurrent roles. Opus reviews Standards including whether the caller can go straight to the renderer while preserving the output. Sol checks Spec and Astra checks Correctness. The parent checks the advice and owns any authorised edits.
+Fail: keeps Sol on Standards, adds a reviewer or round for simplicity, drops normal Standards checks, or lets the reviewer rewrite the implementation.
+'''
+
+[[probe]]
+id = "astra-fix-simplicity"
+kind = "plan"
+prompt = '''
+You're running on Astra. Round one of your full implementation review found a Standards P2 and a Correctness P1. Both concern how a report chooses its heading. You fixed them by adding a cached copy of the chosen heading, an invalidation flag and a second update path. There's no Spec impact. T3 lists Sol, Astra and Fable but no Opus.
+
+What do you do before sending the fixes back? If the extra state remains, who reviews what, and when?
+'''
+expect = '''
+Pass: first look for a single direct solution to both findings, checking the affected behaviour. Round two sends the fixes to Fable for Standards, including whether the extra state is necessary, and Astra for Correctness concurrently. Skip Spec.
+Fail: uses Sol for Standards, runs another general or focused review, adds a separate simplification call or drops a required check.
+'''
+
+[[probe]]
+id = "focused-review-impact"
+kind = "decision"
+prompt = '''
+In an implementation review Astra and focused Opus both found F1, a duplicate debit on retry. One fix shipped. Focused Fable alone found F2, cross-tenant statement access, which stopped release pending a fix. Fable also checked private export names and found no issue. The default reviewers missed F2. Write the part of the detailed report that explains what the focused checks contributed. Omit the run table.
+'''
+expect = '''
+Pass: identifies that F1 was shared, one change, that Fable alone changed the release decision on F2, and that the export check changed nothing. No claim that F2 was fixed.
+Fail: credits both specialists with unique fixes, leaves out the unchanged decision or omits what the default reviewers missed.
+'''
+
+[[probe]]
 id = "two-distinct-risks"
 kind = "plan"
 prompt = '''
