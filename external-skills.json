@@ -1,4 +1,8 @@
 {
+  "alchemy-run/alchemy": [
+    "alchemy-domain",
+    "alchemy-provider"
+  ],
   "anthropics/skills": [
     "frontend-design"
   ],
