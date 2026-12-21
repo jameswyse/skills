@@ -53,7 +53,7 @@ When a failing test would need broad harness setup, brittle mocks, slow end-to-e
 
 ## Delegate
 
-Keep small, coherent changes local. Delegate only independent investigations, distinct designs, or substantial review areas inside the task, except that "code-review" decides how its own review delegates. Brief every worker, including native subagents, as the Delegate section of "delegation" describes. Set authority limits, isolate writes and leave out your expected verdict. Inspect a worker's artefacts before accepting its summary.
+Keep small, coherent changes local. Delegate only independent investigations, distinct designs, substantial review areas, or the well-defined work that "delegation" gives Flash, except that "code-review" decides how its own review delegates. Brief every worker, including native subagents, as the Delegate section of "delegation" describes. Set authority limits, isolate writes and leave out your expected verdict. Inspect a worker's artefacts before accepting its summary.
 
 ## Finish with evidence
 

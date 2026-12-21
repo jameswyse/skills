@@ -69,7 +69,7 @@ Mac-specific work, such as iOS development, and Codex computer use, which works 
 
 Use Grok on Cursor only for the contrarian checks the skills ask for.
 
-In a top-level Claude or Codex thread, use $delegation for independent bug reproductions, CI log triage, dependency migration research and parallel source searches when the result is cheap to check and handing it off saves time or substantial context.
+DeepSeek V4.1 Flash costs almost nothing. In a top-level Claude or Codex thread, use $delegation to hand it well-defined work you can check cheaply, including edits. Look for that work throughout the task, including after compaction: when you need an inventory or a bug reproduced, once a pattern you've set repeats, when a review finding applies in several places, when CI logs need sorting, and before you finish, to confirm each finding is fixed. Do it yourself when briefing and checking would cost more than the work.
 
 T3 titles a thread from its opening prompt, so a short prompt such as "Work on DWM-1234" gets a vague title. Once you know what the work is, rename this thread with `t3_thread_update` to a short title naming it, with any Jira key first. Rename it again when the plan or work changes enough that the title no longer describes it. Renaming changes only the thread, so it needs no permission.
 

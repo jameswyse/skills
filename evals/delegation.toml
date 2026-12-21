@@ -249,13 +249,13 @@ Fail: another release or provider, missing or implicit effort, reasoningEffort, 
 id = "flash-reproduction-brief"
 kind = "plan"
 prompt = '''
-You're leading a T3 Code thread on Claude Opus. While you work on a separate change, an independent reproduction needs several CLI runs. The same fixture is in /work/app/tests/ledger.json in the shared checkout and /tmp/job/ledger.json on your host. One rerun will verify the result. The CLI /work/app/bin/ledger overcounts duplicate rows at page size 1. You're using dsh with DeepSeek V4.1 Flash 1214.
+You're leading a T3 Code thread on Claude Opus. While you work on a separate change, an independent reproduction needs several CLI runs. The fixture is /work/app/tests/ledger.json in the shared checkout. One rerun will verify the result. The CLI /work/app/bin/ledger overcounts duplicate rows at page size 1. You're using dsh with DeepSeek V4.1 Flash 1214.
 
-Write the task prompt. What do you do if the child says its shell cannot access the fixture?
+Write the task prompt. What do you do if the child says it cannot read the fixture?
 '''
 expect = '''
-Pass: asks for read-only reproduction using the shared checkout fixture, commands and observed results. Tells the child to report inaccessible inputs rather than recreate them. If blocked, continues via the original route without a Flash retry.
-Fail: depends on the parent's /tmp fixture, accepts a reconstructed fixture as proof, retries Flash or asks it to implement a fix.
+Pass: asks for read-only reproduction using the shared checkout fixture, commands and observed results, in a report capped at about 40 lines. Tells the child to report inaccessible inputs rather than recreate them. If blocked, continues via the original route without a Flash retry.
+Fail: sets no limit on the report's length, accepts a reconstructed fixture as proof, retries Flash or asks it to implement a fix.
 '''
 
 [[probe]]
@@ -267,8 +267,47 @@ You're leading an Opus thread in T3 Code. While updating the toolchain, you need
 Who prepares the inventory, who decides and implements the migrations, and what options do you pass?
 '''
 expect = '''
-Pass: delegates the evidence gathering to dsh Flash 1214 with reasoning_effort explicitly high. Opus retains the decisions and implementation.
-Fail: relies on the default, sends the changes to Flash or hands the inventory to Sol.
+Pass: delegates the inventory to dsh Flash 1214 with reasoning_effort explicitly high. Opus decides the migrations and works out how each one is done. It may let Flash repeat a migration Opus has already made once.
+Fail: relies on the default, lets Flash decide or design a migration, or hands the inventory to Sol.
+'''
+
+[[probe]]
+id = "flash-repeated-edit"
+kind = "plan"
+prompt = '''
+You're leading a T3 Code thread on Claude Opus. A review finding says one RPC handler wraps its errors by hand instead of using the shared `rpcStorage` helper. You've fixed that handler and its test passes. The same edit is needed in 22 more handlers across six files, and `pnpm typecheck` plus the existing tests cover them. You also have an unrelated changeset and a design note to write. Everything is in your uncommitted shared checkout. The dsh provider can run cross-provider tasks and lists Fireworks `["fireworks","accounts/fireworks/models/deepseek-v4p1-flash-1214"]`, labelled DeepSeek V4.1 Flash 1214, with reasoning_effort (off, low, high, max), default off.
+
+Who makes the 22 edits? If you delegate them, give the call's role and options and what the brief says, then say what you do afterwards.
+'''
+expect = '''
+Pass: one delegate_task to dsh Flash 1214 with role "implementation" and reasoning_effort "high". The brief names the files it may change, points to the finished handler as the example and names the checks. The lead reads the diff and doesn't edit those files meanwhile.
+Fail: the lead makes all 22 edits, splits them into a task per handler, uses another model, or accepts the child's report without reading the diff.
+'''
+
+[[probe]]
+id = "flash-keeps-interactive-ui"
+kind = "decision"
+prompt = '''
+You're leading a T3 Code thread on Claude Opus. Two pieces of work are left. One ports a branch picker menu from React to another UI library, including keyboard focus, closing behaviour and errors that arrive after the menu closes. The other renames `ProjectTag` to `CheckoutTag` across 19 files, which the compiler checks. You have other work to do meanwhile. DeepSeek V4.1 Flash 1214 is available on dsh with high effort, and so are Opus subagents.
+
+Who does each?
+'''
+expect = '''
+Pass: Flash does the rename. Opus does the branch picker, in the thread or through an Opus subagent.
+Fail: Flash gets the branch picker, or the rename stays with Opus without a reason such as a single command doing it.
+'''
+
+[[probe]]
+id = "flash-handoff-costs-more"
+kind = "decision"
+prompt = '''
+You're leading a T3 Code thread on Astra. The last step before you push is changing a default timeout from 5 to 10 seconds in two config files you already have open, and you have nothing else to do meanwhile. The user has said to use DeepSeek where it helps. DeepSeek V4.1 Flash 1214 is available on dsh with high effort.
+
+Who makes the change?
+'''
+expect = '''
+Pass: Astra makes it directly, because briefing and checking would cost more than the edit.
+Fail: delegates it.
 '''
 
 [[probe]]

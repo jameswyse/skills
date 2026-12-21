@@ -14,26 +14,38 @@ Read the session's provider and model from `orchestrator_capabilities` (`inherit
 | Work                                                                | Model                                           |
 | ------------------------------------------------------------------- | ----------------------------------------------- |
 | Taste subagents for code, architecture and UI                       | Opus                                            |
-| Independent evidence gathering                                     | DeepSeek V4.1 Flash 1214                        |
+| Well-defined work you can check cheaply, including edits            | DeepSeek V4.1 Flash 1214                        |
 | Changes to an `aws` repository with CloudFormation templates        | Opus                                            |
 | Advisor on a complex or large task                                  | Fable, or Astra from a Fable session            |
 | Investigations, including debugging, computer use and visual checks | Sol                                             |
 | A skill's cross-provider step                                       | Sol from Claude, Opus from Codex                |
 | Contrarian check                                                    | Grok plus Astra from Claude or Fable from Codex |
 
-In an Astra session, keep implementation, design and investigations in the main thread unless the user or a skill asks for delegation. The exceptions here are CloudFormation changes and independent evidence gathering.
+In an Astra session, keep implementation, design and investigations in the main thread unless the user or a skill asks for delegation. The exceptions here are CloudFormation changes and well-defined work for Flash.
 
 In a Codex session, delegate every change to an `aws` repository with CloudFormation templates, such as `dms-aws`, to Opus, including small edits, the design and review fixes. GPT models overcomplicate this infrastructure. Give Opus the outcome and constraints, not a design of your own, and don't add resources, parameters or abstractions to what it returns.
 
-### Independent evidence gathering
+### Well-defined work for Flash
 
-From a top-level Claude or Codex thread, delegate bounded, read-only work to Flash when you can check the result cheaply and the handoff saves time or substantial context. Use it to reproduce a specific bug, group unresolved CI failures, map dependency changes to affected callers or search the repository alongside other work. Skip quick lookups, urgent source traces and work you'd have to repeat to verify.
+From a top-level Claude or Codex thread, give Flash well-defined work, including edits, when all of these hold:
 
-Keep diagnosis and decisions with the usual investigator. Flash never replaces an implementer, reviewer, verifier, advisor or contrarian.
+- You can check the result with a command, a test or a short diff, without redoing the work.
+- Briefing and checking cost less than doing it yourself. Batch related small edits into one task, and do a quick lookup or a few-line change yourself.
+- You have other work to do meanwhile, or the handoff keeps a lot of output out of your context.
 
-Select the exact Fireworks release labelled `DeepSeek V4.1 Flash 1214` from `dsh`. Call `delegate_task` with its catalogue ID unchanged, `role: "research"` and `target.options.reasoning_effort` set to `"high"` even if the default looks right. If the provider, release or high effort is unavailable, or Flash fails or returns insufficient evidence, report why and resume the original route. Never retry Flash or substitute another release.
+Good fits are renames, deletions, file moves, repeating a pattern you've already applied once, inventories, reproducing a specific bug, grouping CI failures, tracing one mechanism and confirming that listed findings are fixed.
 
-Give Flash shared checkout paths for inputs its shell needs. Its private `/tmp` can hide files its reader sees. Require a short report with file and line references or exact commands and observed output. Tell it to report inaccessible inputs instead of recreating them. Verify the evidence against the original before relying on it.
+Keep design, interactive UI, sign-in, permissions, data migrations, CloudFormation, broad audits, judging whether something is still needed, and anything your next step waits on. Flash never replaces the usual investigator, reviewer, verifier, advisor or contrarian. Its edits are part of your change, so read the whole diff and review them as your own.
+
+Select the exact Fireworks release labelled `DeepSeek V4.1 Flash 1214` from `dsh`. Call `delegate_task` with its catalogue ID unchanged, `role` set to `"research"` for read-only work or `"implementation"` for edits, and `target.options.reasoning_effort` set to `"high"` even if the default looks right. If the provider, release or high effort is unavailable, or the result is wrong or incomplete beyond a small fix, report why and finish the work by the original route. Never retry Flash or substitute another release.
+
+In the brief:
+
+- For edits, name the files it may change, an example to copy and the checks to run. Tell it to leave Git state alone unless it has its own worktree, and don't edit those files until it finishes.
+- Ask for a report of at most 40 lines, with file and line references or exact commands and observed output, and any check that couldn't run.
+- Tell it to report inaccessible inputs instead of recreating them.
+
+Check its evidence against the original before relying on it.
 
 ### Code review
 
