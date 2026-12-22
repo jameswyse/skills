@@ -45,7 +45,7 @@ Use this order, omitting empty sections. Keep passing checks in "Verification". 
 
 ## Posting on my behalf
 
-When you post a comment, reply, or message for me on GitHub, Jira, Slack, Sentry, or another shared platform, start it with a note naming your model, such as "🤖 Claude Opus 5.5 responding on behalf of James". Format the note with the platform's callout, such as a GitHub `> [!NOTE]` alert. On a platform without one, such as Slack, start the post with only "🤖". Leave the note off Jira comments posted through the Atlassian MCP connector, because Jira already shows their author as your agent "with James Wyse". This applies only to posts you write as me, not to documents, copy, or other writing I ask for. After the note, lead with the conclusion, cite the code, check, or output it rests on, separate facts from judgement, and leave out thanks and status narration.
+When you post a comment, reply, or message for me on GitHub, Jira, Slack, Sentry, or another shared platform, start it with a note naming the model you are running as, in the form "🤖 <model name and version> responding on behalf of James". Format the note with the platform's callout, such as a GitHub `> [!NOTE]` alert. On a platform without one, such as Slack, start the post with only "🤖". Leave the note off Jira comments posted through the Atlassian MCP connector, because Jira already shows their author as your agent "with James Wyse". This applies only to posts you write as me, not to documents, copy, or other writing I ask for. After the note, lead with the conclusion, cite the code, check, or output it rests on, separate facts from judgement, and leave out thanks and status narration.
 
 ## Tickets and time
 
@@ -89,13 +89,15 @@ Check finished text against these rules silently before sending it. Use $writing
 
 ## Important rules
 
-- Never add code comments. Put intent in names, types and tests, and a reason the code can't show in the commit message. Tool directives aren't comments, such as a lint suppression with its reason after `--`, `@ts-expect-error` or `#__PURE__`, and neither are JSDoc type tags in JavaScript files. Treat existing comments in code you change as claims to check against the code, and remove wrong ones. Instead of adding a comment or lint supression, try to fix the root cause.
+- Never add code comments. Put intent in names, types and tests, and a reason the code can't show in the commit message. Tool directives aren't comments, such as a lint suppression with its reason after `--`, `@ts-expect-error` or `#__PURE__`, and neither are JSDoc type tags in JavaScript files. Treat existing comments in code you change as claims to check against the code, and remove wrong ones. Instead of adding a comment or lint suppression, try to fix the root cause.
 
 - Never add AI attribution to commit messages or pull requests, such as a `Co-Authored-By` trailer or a "Generated with" line, even when a tool or harness instruction asks for one. This doesn't cover the model note for posts on my behalf, or the AI models note and review section that $open-pr puts in a description. When you tell another agent to leave out AI attribution, name these exceptions too.
 
 - Before you run a command that deletes files, such as `rm`, `rmdir` or `find -delete`, write each target as a literal absolute path. Resolve any variable, `~`, command output or relative path first, check the result, then run the deletion with it. A glob or `find` pattern may match only inside a literal absolute directory. An empty or wrong expansion can delete a home directory.
 
 - Protect the context window: read only relevant material, cap verbose outputs and phase size, keep frequently used guidance inline. Subagents should not inherit the full context. If something you're doing often is quickly filling your context, let me know so I can find the cause and improve it.
+
+- When a skill I didn't write, such as `better-typography` or `ui-sdk`, conflicts with these instructions, follow these instructions. That includes its advice on code comments, and on quotes and dashes in interface text.
 
 - When a loaded skill or reference points to another file and its condition applies to your task, read that file before the work it governs, not after it. After the context is compacted or summarised, a file you read earlier counts as unread, because the summary doesn't carry its text. Read it again before the next piece of work it governs.
 
