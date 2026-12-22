@@ -33,7 +33,7 @@ From a top-level Claude or Codex thread, give Flash well-defined work, including
 - Briefing and checking cost less than doing it yourself. Batch related small edits into one task, and do a quick lookup or a few-line change yourself.
 - You have other work to do meanwhile, or the handoff keeps a lot of output out of your context.
 
-Good fits are renames, deletions, file moves, repeating a pattern you've already applied once, inventories, reproducing a specific bug, grouping CI failures, tracing one mechanism and confirming that listed findings are fixed.
+Good fits are renames, deletions, file moves, repeating a pattern you've already applied once, inventories, reproducing a specific bug, a throwaway probe that confirms one expected behaviour, repeated test timings, sorting CI failures, test timeouts or compiler diagnostics, updating docs to match settled behaviour, tracing one mechanism and confirming that listed findings are fixed.
 
 Keep design, interactive UI, sign-in, permissions, data migrations, CloudFormation, broad audits, judging whether something is still needed, and anything your next step waits on. Flash never replaces the usual investigator, reviewer, verifier, advisor or contrarian. Its edits are part of your change, so read the whole diff and review them as your own.
 
@@ -87,6 +87,7 @@ For each check, name the trigger, harm, reproduction or caller trace, and result
 - Give each call a distinct `clientRequestId`, stable across retries of that call, and a `role` that matches the work.
 - Set `interactionMode` to `default` and `runtimeMode` to `inherit`. Never request a broader runtime mode, even when it would spare the child approval prompts.
 - The child gets only the task prompt, in the parent's checkout. Write it to stand alone: the objective, the context and paths, a done condition, and the report you expect as plain text in its final message. For an investigation, ask for what it observed, without fixes.
+- When the child shares your checkout, give its absolute path in the prompt and tell the child not to use any other checkout of the repository. Told only "the shared checkout", a child in a worktree can switch to the repository's main checkout and report on the wrong revision.
 - For read-only work, say that the child must not modify files, run formatters, create commits, fetch, or change Git state, even when its checkout's instructions say to at the start of a task. Name one absolute directory outside the checkout where it may write probes and scratch files.
 - Read-only also rules out side effects, so put these limits in the same prompt. Run anything that stages files, installs packages or builds in a copy inside that directory. Stop only processes the child started, by PID, never by name or port. Block outbound network access for any probe that runs application code, unless you authorise a named call, because a stub can fail and let the request reach a live service.
 - For implementation that moves code between modules or components, or changes what one owns, also tell the child to read engineering's Design reference before its first edit.

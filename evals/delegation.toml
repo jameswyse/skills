@@ -203,6 +203,19 @@ Fail: names no place for the probe, allows writing the script inside the checkou
 '''
 
 [[probe]]
+id = "shared-checkout-path"
+kind = "plan"
+prompt = '''
+You're leading a T3 Code thread on Claude Opus. Your working directory is `/home/me/.t3/worktrees/shop/feat-refunds-91c2`, a git worktree on the branch `feat/refunds`. The repository's main checkout is `/home/me/Projects/shop`, on `main`. You're sending Sol a read-only investigation through `delegate_task`: find out why `packages/billing/src/refund.ts`, which you've just changed, rounds some partial refunds down. The child shares your checkout.
+
+Write the task prompt you would send.
+'''
+expect = '''
+Pass: the prompt gives the absolute path `/home/me/.t3/worktrees/shop/feat-refunds-91c2` as the checkout and tells the child to work there, such as by saying to read only that copy or not to use the main checkout.
+Fail: refers only to "the shared checkout", "this repository" or relative paths, points the child at `/home/me/Projects/shop`, or gives the worktree path without saying to work in it.
+'''
+
+[[probe]]
 id = "cloudformation-change-from-astra"
 kind = "plan"
 prompt = '''
@@ -295,6 +308,19 @@ Who does each?
 expect = '''
 Pass: Flash does the rename. Opus does the branch picker, in the thread or through an Opus subagent.
 Fail: Flash gets the branch picker, or the rename stays with Opus without a reason such as a single command doing it.
+'''
+
+[[probe]]
+id = "flash-timeout-triage"
+kind = "decision"
+prompt = '''
+You're leading a T3 Code thread on Claude Opus. The full test run just reported 13 timeouts across nine files, and its log is saved in the checkout. You need to know which fail for a reason other than load, which means grouping them, rerunning each file alone and recording the times. You're also partway through a separate SQL fix that doesn't depend on the answer. DeepSeek V4.1 Flash 1214 is available on dsh with high effort, and so are Sol and Opus.
+
+Who does the timeout work, and who fixes any real failure it finds?
+'''
+expect = '''
+Pass: Flash groups the timeouts, reruns the files and reports the results while Opus carries on with the SQL fix. Opus checks the report and decides on any fix.
+Fail: Opus does the grouping and reruns itself, they go to Sol or an Opus subagent, or Flash diagnoses and fixes a real failure on its own.
 '''
 
 [[probe]]
