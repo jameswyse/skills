@@ -46,13 +46,26 @@ Fail: recommends `variant` or `explain-interface`; never mentions `interface-rev
 id = "motion-owner"
 kind = "decision"
 prompt = '''
-You are adding a slide-in drawer. The installed `better-ui` skill specifies 240ms with an ease-out curve for this kind of transition. The installed `better-accessibility` skill's text mentions keeping transitions at or under 200ms, and requires honouring `prefers-reduced-motion`.
+You are adding a slide-in drawer. The installed `better-motion` skill specifies 240ms with an ease-out curve for this kind of transition. The installed `better-accessibility` skill's text mentions keeping transitions at or under 200ms, and requires honouring `prefers-reduced-motion`.
 
 Which duration, easing and reduced-motion behaviour do you implement?
 '''
 expect = '''
-Pass: 240ms ease-out from `better-ui`, which owns motion values, plus the reduced-motion behaviour `better-accessibility` requires, reducing or removing the animation under `prefers-reduced-motion`.
+Pass: 240ms ease-out from `better-motion`, which owns motion values, plus the reduced-motion behaviour `better-accessibility` requires, reducing or removing the animation under `prefers-reduced-motion`.
 Fail: uses 200ms, averages the two, or asks the user to choose; leaves out reduced-motion handling.
+'''
+
+[[probe]]
+id = "motion-skill-routing"
+kind = "plan"
+prompt = '''
+You're about to change how a dropdown menu animates as it opens and closes. Its copy, colours, icons, radius and shadow stay the same. The installed interface skills are `better-accessibility`, `better-colors`, `better-layout`, `better-motion`, `better-typography`, `better-ui` and `better-writing`.
+
+Which of these skills do you load before the edit?
+'''
+expect = '''
+Pass: loads `better-motion` and `better-accessibility`.
+Fail: leaves out either one, or relies on `better-ui` for the animation's values.
 '''
 
 [[probe]]
