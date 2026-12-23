@@ -61,6 +61,18 @@ My agents connect to Executor, an MCP server that exposes many of my services an
 
 Use $jev for TypeSafe's Jev through Executor, including batch classification and scoring against fixed criteria when it saves reading a large collection yourself.
 
+## FleetFrog
+
+FleetFrog keeps my projects, my agents' earlier sessions and the files they finished, from all my machines. Use its MCP tools or `fleetfrog-cli`, and read its `guide` the first time you do any of these:
+
+- Before you start work on a project, read its decisions, results and open problems.
+- When I mention earlier work, or a choice has no visible reason, search earlier sessions.
+- Record a decision or result that the next agent would otherwise get wrong.
+- Save a finished file I may want again to the Library.
+- Report a problem you had to work around.
+
+Other people may not have FleetFrog, so leave it out of a project's repository unless I ask.
+
 ## T3 Code
 
 I usually use T3 Code from another machine on my LAN, so links you send me must open from there. Use the host's LAN hostname or IP instead of `localhost`, and bind dev servers to an interface other machines can reach.
