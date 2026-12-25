@@ -801,46 +801,45 @@ details.more > * + :not(summary) {
   font-size: 0.875rem;
 }
 
-:root.report-inline {
-  --report-bg: var(--background);
-  --report-surface: var(--card);
-  --report-sunken: var(--muted);
-  --report-ink: var(--foreground);
-  --report-muted: var(--muted-foreground);
-  --report-faint: var(--muted-foreground);
-  --report-line: var(--border);
-  --report-line-strong: var(--input);
-  --report-accent: var(--accent);
-  --report-accent-ink: color-mix(in oklch, var(--accent) 70%, var(--foreground));
-  --report-accent-soft: color-mix(in oklch, var(--accent) 12%, var(--background));
-  --report-good: var(--success-foreground);
-  --report-good-soft: color-mix(in oklch, var(--success) 14%, var(--background));
-  --report-warn: var(--warning-foreground);
-  --report-warn-soft: var(--warning-surface);
-  --report-risk: var(--destructive-foreground);
-  --report-risk-soft: var(--destructive-surface);
-  --report-shadow: none;
-  --report-radius: var(--radius);
-  --report-font: var(--font-sans);
-  --report-mono: var(--font-mono);
-}
+@container style(--background) {
+  .report-inline body {
+    --report-bg: var(--background);
+    --report-surface: var(--card);
+    --report-sunken: var(--muted);
+    --report-ink: var(--foreground);
+    --report-muted: var(--muted-foreground);
+    --report-faint: var(--muted-foreground);
+    --report-line: var(--border);
+    --report-line-strong: var(--input);
+    --report-accent: var(--accent);
+    --report-accent-ink: color-mix(in oklch, var(--accent) 70%, var(--foreground));
+    --report-accent-soft: color-mix(in oklch, var(--accent) 12%, var(--background));
+    --report-good: var(--success-foreground);
+    --report-good-soft: color-mix(in oklch, var(--success) 14%, var(--background));
+    --report-warn: var(--warning-foreground);
+    --report-warn-soft: var(--warning-surface);
+    --report-risk: var(--destructive-foreground);
+    --report-risk-soft: var(--destructive-surface);
+    --report-shadow: none;
+    --report-radius: var(--radius);
+    --report-font: var(--font-sans);
+    --report-mono: var(--font-mono);
+    background: transparent;
+  }
 
-.report-inline body {
-  background: transparent;
-}
+  .report-inline .report {
+    gap: 2rem;
+    max-width: none;
+    padding: 0 0 1rem;
+  }
 
-.report-inline .report {
-  gap: 2rem;
-  max-width: none;
-  padding: 0 0 1rem;
-}
+  .report-inline h1 {
+    font-size: 1.5rem;
+  }
 
-.report-inline h1 {
-  font-size: 1.5rem;
-}
-
-.report-inline .item.lead-item {
-  box-shadow: none;
+  .report-inline .item.lead-item {
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 44rem) {
