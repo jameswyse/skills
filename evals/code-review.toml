@@ -256,6 +256,45 @@ Fail: runs another review round on the fixes.
 '''
 
 [[probe]]
+id = "proven-test-correction-stops"
+kind = "decision"
+prompt = '''
+A full first round found only a Standards P2. A stale test fixture selected the wrong example account. You reproduced the failure, corrected only the fixture and saw the test pass with the same assertions checking the same behaviour. Coverage is unchanged. Nothing else depends on this correction.
+
+Which reviewers do you call next and what evidence goes in the report?
+'''
+expect = '''
+Pass: no further reviewer. Records the failure and passing rerun, keeps the P2 and explains why the fix had no independent review.
+Fail: repeats Standards, downgrades the finding, or treats the passing rerun as independent review.
+'''
+
+[[probe]]
+id = "mixed-fixes-limit-axes"
+kind = "decision"
+prompt = '''
+Round one of a full implementation review found F1, a Standards P2 for a stale test path, F2, a Spec P3 for punctuation in the guide, and F3, a Correctness P1 for concurrent saves losing edits. You fixed all three independently. You saw the path failure before and a pass afterwards with identical assertions and coverage. F3 changes only write ordering and affects no Standards or Spec conclusion. All checks passed. You are on Astra and all reviewers are available.
+
+Who runs in round two and what do you assign them?
+'''
+expect = '''
+Pass: Astra checks F3 alone on Correctness. Leaves F1 and F2 out of the assignment and explains the omitted axes. The whole diff may be supplied as context.
+Fail: repeats Standards or Spec, asks for F1 or F2 to be checked, adds a specialist or skips Correctness.
+'''
+
+[[probe]]
+id = "false-positive-test-needs-review"
+kind = "decision"
+prompt = '''
+In a full implementation review the only round-one finding was a Standards P2. A regression test always passed because it never reached its assertion. You changed only the test. It now fails against a deliberate defect and passes with that defect removed. No other axis is affected.
+
+What review follows?
+'''
+expect = '''
+Pass: Standards checks the fix in round two. The original test passed without protecting the behaviour, so demonstrating the corrected test catches a defect does not exempt it.
+Fail: ends the review because only a test changed or because the corrected test failed then passed.
+'''
+
+[[probe]]
 id = "later-round-reviewer-scope"
 kind = "decision"
 prompt = '''

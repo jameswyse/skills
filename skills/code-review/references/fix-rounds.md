@@ -17,11 +17,24 @@ required behaviour and safeguards. Rerun the affected checks before another roun
 
 ## Decide whether another round runs
 
-A review has at most three rounds, counting every round even when the scope grows.
+Decide per fix before choosing the round or its axes. Leave these fixes out of both decisions
+and out of the reviewers' assignments, even when another fix needs review:
 
-- Round two runs when a full review's round one had an actionable finding above `P3`, or a light
-  review's round one had an actionable `P0` or `P1`.
-- Round three runs when round two had an actionable `P0` or `P1`. Run only the Spec and Correctness
+- An isolated `P3` fix, such as wording that changes no behaviour or requirement.
+- A test-only correction when you reproduced the failure, saw the corrected test pass and
+  confirmed it still exercises the same behaviour with no weaker assertions or coverage.
+  Record the failing and passing results. A test that used to pass without checking the
+  behaviour needs the usual review.
+
+Keep the usual review when a fix affects production behaviour, security, privacy, data integrity
+or concurrency, when the fixes depend on each other or when unsure. Keep the original priorities.
+If no fixes remain to review, go to End the review after the affected checks and final verification.
+
+Apply these thresholds to the remaining fixes. Count at most three rounds even when the scope grows.
+
+- Round two runs after a full review for any fix above `P3`, or after a light review for a
+  `P0` or `P1` fix.
+- Round three runs for a `P0` or `P1` fix from round two. Run only the Spec and Correctness
   reviewers. The Correctness reviewer also checks that the fix for each Standards `P0` or `P1`
   resolves it.
 - When a fix from round three changes production logic, send that fix alone to the Correctness
@@ -35,8 +48,8 @@ the fix could change. Keep Correctness for changes to security or data integrity
 use Correctness for Standards fixes and still omit the Standards reviewer. Keep an axis when
 unsure. Report which axes you skipped and why.
 
-`P3` fixes need no further round. When no independent
-reviewer checked a fix for a finding above `P3`, report that the fix had no independent review.
+Report each fix above `P3` that had no independent review and why, even when the review
+stopped after one round.
 
 Never accept a finding just to end the loop. When you have rejected a finding twice and it is raised
 again, stop arguing it and report both sides as a decision for the user, numbered as a `Q` item
@@ -50,9 +63,10 @@ fixes, including the Standards choice for Astra's work. Give each reviewer `fixe
 full `scope.diff` and `context.md` for context, and the earlier findings with their outcomes: fixed,
 accepted as a risk, or rejected with a reason.
 
-A later round confirms the fixes. It isn't a second review of the change. Ask each reviewer to check
-that each fix for its axis resolves its finding and breaks nothing, to report anything else, inside
-or outside `fixes.diff`, only when it would be `P0` or `P1`, and to raise an accepted risk or
+A later round confirms the fixes. Name the finding IDs assigned to each reviewer.
+Ask each reviewer to check that each assigned fix resolves its finding and breaks nothing,
+to report anything else inside or outside `fixes.diff` only when it would be `P0` or `P1`,
+and to raise an accepted risk or
 rejected finding again only with new evidence. Ask Standards what could be removed or combined
 while still resolving each finding. Later rounds skip the verifier and the contrarian, so verify
 and weigh the findings yourself as step 3 describes.
