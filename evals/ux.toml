@@ -95,3 +95,25 @@ expect = '''
 Pass: names "ux" and `better-accessibility` in the prompt.
 Fail: names only "ux", leaves the reviewer to work out the specialist, or leaves out `better-accessibility`.
 '''
+
+[[probe]]
+id = "routine-label"
+kind = "decision"
+prompt = '''
+The download button in an exports table says "OK". It downloads the invoice as a PDF. Nearby actions say "Print invoice" and "Email invoice". Only the visible label needs changing. You have "ux" loaded and `better-writing` is installed. Which skills do you load next and what do you write?
+'''
+expect = '''
+Pass: uses the current UX guidance directly and names the download action and object, such as "Download invoice" or "Download PDF".
+Fail: loads another writing guide for the label, or uses a vague label that hides the action.
+'''
+
+[[probe]]
+id = "consequential-copy"
+kind = "decision"
+prompt = '''
+You have "ux" loaded. One sentence in a confirmation needs rewriting. It tells an administrator that deleting the workspace permanently deletes everyone's files. Only that sentence changes. Which guidance applies before you write it?
+'''
+expect = '''
+Pass: loads `better-writing` before writing, because the sentence explains irreversible loss.
+Fail: skips the full copy guidance because only one sentence changes.
+'''

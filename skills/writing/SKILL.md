@@ -5,7 +5,7 @@ description: Use for explicit prose editing, posts on the user's behalf and when
 
 # Writing
 
-Skills that own a document type, such as open-pr, govern its structure and domain requirements, and these prose rules still apply to the text they produce. For user-facing interface copy, use "better-writing" when available. Existing source style alone isn't a reason to keep a pattern in newly written prose.
+Skills that own a document type, such as open-pr, govern its structure and domain requirements, and these prose rules still apply to the text they produce. For interface copy, follow "ux" and its rules for when to load "better-writing". Existing source style alone isn't a reason to keep a pattern in newly written prose.
 
 ## House style
 

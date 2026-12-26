@@ -18,7 +18,13 @@ Explain trade-offs from the perspective of the person completing the task. Put t
 
 - For a generated HTML report, use "html-report".
 - Three interface skills are user-invoked, so you can only recommend them, and only when one is installed and fits the request: `interface-review` reviews uncommitted changes, a branch, a commit range, or a pull request for interface quality. `variant` builds several genuinely different versions of one piece of UI behind a picker. `explain-interface` explains how a live interface or named visual effect was built, or reconstructs it from a screenshot. When you recommend one, continue the requested work with the tools you can use yourself.
-- Give each design decision one owner, and load that skill before the edit it governs. Before writing or changing any user-facing text, load `better-writing`. Before changing an icon or a surface detail such as alignment, radius, or shadow, load `better-ui`. Before changing a transition or an animation, load `better-motion`, which owns motion values and behaviour. Before changing focus, keyboard behaviour, a dialog, a screen-reader announcement, a transition, or an animation, load `better-accessibility`, which owns reduced-motion requirements. When you brief a reviewer or implementer, name each of these skills that applies in its prompt.
+- Give each design decision one owner, and load that skill before the edit it governs. Before changing an icon or a surface detail such as alignment, radius, or shadow, load `better-ui`. Before changing a transition or an animation, load `better-motion`, which owns motion values and behaviour. Before changing focus, keyboard behaviour, a dialog, a screen-reader announcement, a transition, or an animation, load `better-accessibility`, which owns reduced-motion requirements. For a UX review or implementation brief, name `ux` and each applicable specialist in the prompt.
+
+## Interface copy
+
+For routine labels, hints, errors and messages, use these rules directly. Match nearby terms, case and voice. Name the action on buttons and the destination on links. Say what went wrong and what the person can do next. Check the wording against what the product does.
+
+Load `better-writing` before drafting or reviewing a whole flow, longer copy, a terminology change across screens, or wording that affects money, consent, access or data loss. Include it in briefs only for those checks.
 
 ## Avoid generated-page defaults
 
