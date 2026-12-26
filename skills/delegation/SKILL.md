@@ -25,27 +25,7 @@ In an Astra session, keep implementation, design and investigations in the main 
 
 In a Codex session, delegate every change to an `aws` repository with CloudFormation templates, such as `dms-aws`, to Opus, including small edits, the design and review fixes. GPT models overcomplicate this infrastructure. Give Opus the outcome and constraints, not a design of your own, and don't add resources, parameters or abstractions to what it returns.
 
-### Well-defined work for Flash
-
-From a top-level Claude or Codex thread, give Flash well-defined work, including edits, when all of these hold:
-
-- You can check the result with a command, a test or a short diff, without redoing the work.
-- Briefing and checking cost less than doing it yourself. Batch related small edits into one task, and do a quick lookup or a few-line change yourself.
-- You have other work to do meanwhile, or the handoff keeps a lot of output out of your context.
-
-Good fits are renames, deletions, file moves, repeating a pattern you've already applied once, inventories, reproducing a specific bug, a throwaway probe that confirms one expected behaviour, repeated test timings, sorting CI failures, test timeouts or compiler diagnostics, updating docs to match settled behaviour, tracing one mechanism and confirming that listed findings are fixed.
-
-Keep design, interactive UI, sign-in, permissions, data migrations, CloudFormation, broad audits, judging whether something is still needed, and anything your next step waits on. Flash never replaces the usual investigator, reviewer, verifier, advisor or contrarian. Its edits are part of your change, so read the whole diff and review them as your own.
-
-Select the exact Fireworks release labelled `DeepSeek V4.1 Flash 1214` from `dsh`. Call `delegate_task` with its catalogue ID unchanged, `role` set to `"research"` for read-only work or `"implementation"` for edits, and `target.options.reasoning_effort` set to `"high"` even if the default looks right. If the provider, release or high effort is unavailable, or the result is wrong or incomplete beyond a small fix, report why and finish the work by the original route. Never retry Flash or substitute another release.
-
-In the brief:
-
-- For edits, name the files it may change, an example to copy and the checks to run. Tell it to leave Git state alone unless it has its own worktree, and don't edit those files until it finishes.
-- Ask for a report of at most 40 lines, with file and line references or exact commands and observed output, and any check that couldn't run.
-- Tell it to report inaccessible inputs instead of recreating them.
-
-Check its evidence against the original before relying on it.
+Read [Flash](references/flash.md) before deciding what to give Flash. It covers eligibility, provider settings, checks and fallback.
 
 ### Code review
 
@@ -101,21 +81,12 @@ Use the caller's same-provider path, which is a native subagent on the session's
 
 ## Advisor
 
-Use when the global instructions ask for an advisor. They decide when to ask.
-
-- Send the advisor your brief, routed as above with `role: "review"`, read-only. Give it the goal and constraints, your draft plan or the decision with your leaning, the alternatives you rejected and why, and the relevant paths. Ask for the biggest risks, a simpler approach if one exists, and its recommendation with reasons, and to say your approach holds instead of inventing changes. On a repeat consult, add its earlier advice and what has changed.
-- Its advice is a lead. Adopt a suggestion that adds scope, a safeguard, or a mechanism only when it names a failure this system has, shown by a code path, a reproduction, or a stated requirement that you check yourself.
-- Skip the consult, and report why, when you're a delegated task or subagent, the catalogue lacks the advisor's model, or its call fails. Never substitute another model.
+When the global instructions call for an advisor, read [Advisor](references/advisor.md) for when to skip the consult and how to brief and assess it.
 
 ## Contrarian
 
-Use when a calling skill asks a contrarian to argue against a judgement you've made. The calling skill decides which judgements qualify, keeping to those where a wrong call would be costly. Two contrarians answer, Grok and the second model the routing table names. Grok is slow and Cursor usage is limited, so send every qualifying item in one call to each contrarian, both in the same step, never retry a failed call, and skip the check when nothing qualifies.
+The calling skill selects judgements where a wrong call would be costly. Group them into one `delegate_task` per model with `role: "review"`, sent together. Skip when nothing qualifies. Skip and say why for subagents, delegated tasks, restricted delegation or a session on Cursor.
 
-- Delegate as above with `role: "review"`.
-- Keep the brief short. Give it each judgement, your reasoning, and the evidence quoted inline, such as the few lines of code, spec, or output it rests on, with secrets left out. List the most relevant files by absolute path. Ask it to argue from the brief first and open or search files only to test a specific objection.
-- Ask for the strongest evidence-based case against each part in at most three sentences, without restating the brief, and for "no real objection" where it finds none.
-- An objection changes your judgement only when it shows something you can check, such as a code path, a reproduction, a stated requirement, or an error in your reasoning, and it holds when you check it. One that restates the possibility, or argues from how bad the outcome would be, changes nothing. Two contrarians agreeing isn't evidence.
-- Skip one contrarian, and report why, when a Fall back condition applies to it or its call fails. The other's reply still counts.
-- Skip the whole check, and report why, when you're a delegated task or subagent, delegation is restricted, or the session already runs on Cursor.
-- Never ask a contrarian to argue its own finding. Grok gets every qualifying item it didn't report, in one call. For each item, also ask the second model in the table unless it reported the item. In that case, use the other of Astra and Fable only if it neither reported the item nor leads the session. Otherwise Grok argues it alone.
-- Never substitute another model for a contrarian that can't run.
+Never assign a finding to its reporter. Send every qualifying item to Grok and the second model in the routing table, excluding each model's own findings. If the second model reported an item, use the other of Astra and Fable for that item unless it also reported it or leads the session. In that case Grok argues it alone. If a model can't run or fails, report the gap and use the other reply. Never retry or substitute another model.
+
+In a short brief, quote the evidence without secrets and give your reasoning and relevant absolute paths. Ask them to argue from the brief without restating it, reading files only to test a specific objection. Request the strongest objection in up to three sentences per item or "no real objection". Act only on evidence you verify. Agreement, speculation and severity alone prove nothing.

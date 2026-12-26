@@ -1,5 +1,5 @@
 skill = "open-pr"
-include = ["code-review/SKILL.md"]
+include = ["code-review/SKILL.md", "code-review/references/reporting.md"]
 
 [[probe]]
 id = "draft-check-after-code-review"

@@ -13,6 +13,8 @@ Review three axes and keep their findings apart: a change can pass one and fail 
 
 ## 1. Fix the scope
 
+For someone else's change, read [Another author's change](references/another-author.md) before choosing the spec and standards. Use "review-pr" to draft or post a review comment.
+
 Run `python3 <skill-dir>/scripts/review_scope.py`, with `--base <ref>` when the user gave a fixed point. It writes `scope.diff` and its file and commit lists to a private packet directory and prints their paths as JSON. The diff runs from the merge base to a snapshot of the working tree, so commits, uncommitted changes, and untracked files form one scope. With no fixed point it reviews a dirty tree against `HEAD`, and a clean one against the pull request's base or the remote's only default branch. When it reports a bad ref or no unambiguous base, ask for a fixed point. The diff doesn't reach inside submodules, so run the script again inside each path listed under `dirty_submodules` and review that scope too. When `changed_files` is 0 and no submodule is dirty, report that there is nothing to review and stop.
 
 Keep secrets and raw sensitive data away from reviewers. Redact them in `scope.diff` and review those hunks yourself.
@@ -31,18 +33,9 @@ Keep secrets and raw sensitive data away from reviewers. Redact them in `scope.d
 - React code: the React Doctor section of Code standards.
 - A trust boundary, authentication, authorisation, sensitive data, secrets, permissions, security configuration, or the dependency graph: security is part of Standards, scoped to the diff.
 
-## Another author's change
-
-To post or draft a comment on someone else's pull request, use "review-pr", which calls this skill.
-
-When the change isn't the user's, use another-author mode, where the user's personal rules don't apply. Delegated reviewers load the user's global instructions, so state this mode at the top of every reviewer's manifest and in the verifier's and contrarian's briefs, and apply it to your own verification:
-
-- Standards sources are the repository's rule files and the conventions in the touched files and their neighbours. The engineering baseline, named smells, and "ux" rules are reportable only when the repository's own code or rules support them.
-- The spec comes from the pull request instead of this conversation. The linked ticket or issue holds the requirements, and the pull request's title and body are the author's claims to check against the change. Without a ticket or issue, the title and body are the spec.
-
 ## 2. Run the reviewers
 
-Delegate every review, light or full.
+Delegate every review, light or full. Track each candidate's axis, reporters and outcome from round one for the run report.
 
 Don't edit the checkout while reviewers or the verifier are running, because a changed tree makes their findings stale. Make fixes only after step 3 has verified and weighed the round's findings, and read [Fix rounds](references/fix-rounds.md) before the first.
 
@@ -117,40 +110,11 @@ Make one final pass over the whole scope yourself for high-risk correctness or s
 
 Write actionable findings and Spec decisions in your own words under `## Standards`, `## Spec`, and `## Correctness`, and accepted risks under `## Accepted risks`. Merge duplicates within an axis. Number the items in the order presented: `F1` for an actionable finding, `Q1` for a Spec decision, `R1` for an accepted risk. A later round keeps an item's ID and continues after the highest number used. Start each item with its ID, its priority when it has one, and every reviewer that reported it, such as `F1 [P1] GPT-6.2-Astra, Claude Fable 5.2`. Use "Primary" for your own final pass.
 
-Follow [Reporting](references/reporting.md) for the merge recommendation, evidence for each decision and what to save or give inline. End with the run report.
+Read [Reporting](references/reporting.md) before writing the merge recommendation, findings and run report. Follow its rules for what to save or give inline.
 
 ## 4. Fix and repeat
 
 When the task authorises fixes, make them as Fix rounds describes. Otherwise delete the packet directory and end the review with the report.
-
-## Run report
-
-Track each candidate's axis, reporters and outcome from the first round. End the review with this table and the bullets below it.
-
-```markdown
-| Round | Reviewer         | Standards | Spec   | Correctness |
-| ----- | ---------------- | --------- | ------ | ----------- |
-| 1     | GPT-6.2-Sol      | 1 of 3    | Clean  |             |
-| 1     | GPT-6.2-Astra    |           |        | 1 of 5      |
-| 1     | Claude Fable 5.2 |           |        | 2 of 4      |
-
-Cells show actionable findings, of those reported. Clean means none reported, blank means not reviewed.
-
-- Actionable findings, all fixed: Standards 1, Spec 0, Correctness 2. The worst was P1, an unlocked price saved.
-- Accepted risks: 1. Rejected: 9.
-- Full review, because the change touches payments.
-- The change went from +120 and -30 lines to +134 and -30 during review.
-- Verifiers: Claude Opus 5.5 confirmed F1 and refuted 2; GPT-6.2-Sol confirmed F2 and refuted 2.
-- Contrarian Grok 4.7 reversed 1 rejection.
-```
-
-- One row per reviewer per round, in these columns only. "Primary" gets no row.
-- Put a blank line before the legend, or GitHub renders it as a table row.
-- A cell counts a finding only when it survived as actionable, not as an accepted risk. A finding several reviewers reported counts for each of them.
-- File findings from an all-axes reviewer, such as a review bot, under the axis each belongs to.
-- Name each reviewer by provider and model only.
-- Give each bullet one short fact: actionable findings, how many were fixed, and the worst priority first, then accepted risks and rejections, then the depth and why, then the change's size before and after the fixes, from `round_one_lines` and `lines` in the last scope capture, then a `Verifiers:` bullet with each verifier's confirmed IDs and refuted count, then a `Not verified:` bullet for each P0 or P1 candidate with no independent verifier, with its ID if any and the reason, even when routing allowed it, then how the review ran, such as why a contrarian was skipped, each failure, timeout, or replacement with its reason, and each fix with no independent review. Don't describe the fixes.
-- Record a review bot's rounds as "Bot 1", "Bot 2", and so on.
 
 ## Calibrate against bot comments
 
