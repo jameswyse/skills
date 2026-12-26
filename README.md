@@ -31,8 +31,8 @@ This repository's `code-review` replaces Claude Code's bundled `/code-review`. U
 | `jira`            | Reads, files and splits Jira issues, and ties branches, commits and pull requests to them.                       |
 | `timesheet`       | Logs time and meetings to Productive.                                                                            |
 | `review-pr`       | Reviews someone else's pull request and drafts or posts one comment.                                             |
-| `explain-code`    | Explains code and code changes, with a diagram when one helps.                                                   |
-| `writing`         | Drafts, edits and reviews prose, docs, commit messages, skills and agent instructions.                           |
+| `explain-code`    | Explains code in walkthroughs and pull request outlines, with a diagram when one helps.                          |
+| `writing`         | Applies the full house style to editorial work, posts and pull requests.                                         |
 | `ux`              | Designs, builds and reviews user-facing interfaces.                                                              |
 | `html-report`     | Builds compact HTML reports and shows them in T3 Code.                                                           |
 | `homelab`         | Reaches my machines and self-hosted services. Personal, so skip it.                                              |

@@ -1,6 +1,6 @@
 ---
 name: explain-code
-description: Use when explaining code or a code change, answering a question about how code works, or when asked for a diagram or visual of code.
+description: Use for pull request change outlines, requested diagrams and explicit walkthroughs of code or code changes.
 license: MIT
 ---
 

@@ -1,11 +1,19 @@
 ---
 name: writing
-description: Use when drafting, editing, or reviewing prose other people will read, such as documents, reports, READMEs, ADRs, runbooks, emails, messages, commit messages, release notes, and comments on pull requests, issues or tickets, or when writing or reviewing a skill or agent instructions such as AGENTS.md. For a pull request's title or description, use open-pr.
+description: Use for explicit prose editing, posts on the user's behalf and when another skill calls for writing. For pull requests, use open-pr.
 ---
 
 # Writing
 
 Skills that own a document type, such as open-pr, govern its structure and domain requirements, and these prose rules still apply to the text they produce. For user-facing interface copy, use "better-writing" when available. Existing source style alone isn't a reason to keep a pattern in newly written prose.
+
+## House style
+
+Write concise, direct prose in every response and written artefact. Use Australian spelling and punctuation unless I or the source need another locale, US spelling for new code identifiers, and DD/MM/YYYY for dates in prose. Lead with the answer or action, then what I need to understand it. Prefer plain words, active voice and connected paragraphs, and use lists when items are easier to scan. Use sentence case headings and straight quotes, and avoid decorative emojis, excessive bold, and inline labels that repeat the text after them. Keep quotations, identifiers, commands, names, operational requirements and wording I ask to keep exactly as they are, and quote a banned word when discussing it.
+
+- Never use em dashes in prose you write. Separate thoughts with full stops or commas, not parentheses, en dashes or hyphens. Use colons before lists or examples, not as mid-sentence connectors.
+- Leave out puffery, flattery, chatbot greetings, generic conclusions and cutoff disclaimers.
+- Don't use "furthermore", "moreover", "in conclusion", "in today's digital landscape", "it is important to note", "delve", "tapestry of", "symphony of", "testament to", "beacon", "journey", "leverage", "utilise", "harness", "game-changer", "load-bearing" or "revolutionise". Don't use "material" as a filler noun or "materially" for degree. Use "contract" only for a legal agreement, in prose and in new code names, never in a term such as "API contract" or "interface contract". Name the concrete action or effect instead of a near-synonym.
 
 ## Write naturally
 
