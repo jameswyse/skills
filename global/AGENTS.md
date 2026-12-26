@@ -83,7 +83,7 @@ Run Mac-specific work and Codex computer use on a Mac. On Linux, ask me to start
 
 Use Grok on Cursor only for the contrarian checks the skills ask for.
 
-In top-level Claude and Codex threads, use $delegation for well-defined work DeepSeek V4.1 Flash can do and you can check cheaply, including edits. Look throughout the task and after compaction for inventories, reproductions, repeated edits, sorting diagnostics and checking fixes. Do it yourself when briefing and checking cost more.
+In top-level Claude and Codex threads, use $delegation for well-defined work DeepSeek V4.1 Flash can do and you can check cheaply, including edits. Look throughout the task for inventories, reproductions, repeated edits, sorting diagnostics and checking fixes. Do it yourself when briefing and checking cost more.
 
 Use `t3_thread_update` to give this thread a short, specific title once you know the task and when its scope changes. Put any Jira key first.
 
@@ -107,7 +107,7 @@ Use $writing for editorial work and posts on my behalf. Use $explain-code for wa
 
 - Cap output and read only what's relevant. Keep subagent contexts separate. Tell me if a recurring task fills context quickly.
 - My instructions override third-party skills, including for code comments and interface text.
-- Read applicable references before the work they govern. After compaction, reread them and the skills you need.
+- Read applicable references before the work they govern. Reuse skills and references already in context. Reload only when instructions you need are missing or have changed.
 - For routine implementation, use the guidance above. Reserve $engineering and $typescript for Standards review or explicit requests. Use $effect for Effect v4, including Alchemy stacks.
 
 - Run $code-review on my code and yours before pushing, merging, opening a PR or reporting completion. Each later diff needs review. For fixes follow the workflow that found them. Skip another author's PR I'm asking you to merge, a change I explicitly exempt, or changes that can't plausibly break anything, such as copy, formatting, verified renames and test-only corrections you saw fail then pass while checking the same behaviour. Review even one-line changes to logic, types, configuration, queries and dependencies. When unsure, review. Subagents and delegated tasks leave review to the parent. Threads that own issues run their own.
