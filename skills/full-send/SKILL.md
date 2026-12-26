@@ -19,7 +19,7 @@ It doesn't authorise merging, force-pushing, production changes, or replying to 
 
 ## Decide or ask
 
-Decide everything yourself except the cases below, which replace the engineering skill's pause rule for this task. Ask only in these cases:
+Decide for yourself unless one of these cases requires you to ask.
 
 - the request can't be delivered as written, such as conflicting requirements, evidence that the requested approach fails, or a Spec finding that "code-review" leaves to the user;
 - neither the request nor the codebase settles a choice about product behaviour, a public interface, stored data, dependencies, or infrastructure, and a wrong guess would mean rework after review;
@@ -31,7 +31,7 @@ Use the question tool when available because an ordinary message leaves the thre
 
 ## Other issues
 
-Keep the branch to the request. When you find an issue outside it, such as a pre-existing bug, a "code-review" finding beyond the request, review feedback asking for more scope, or a bot finding left after the round limit, note it with its evidence and continue. Fix it on the branch only when the request needs the fix. This replaces the engineering skill's rule to fix minor instances of the same pattern.
+Keep the branch to the request. When you find an issue outside it, such as a pre-existing bug, a "code-review" finding beyond the request, review feedback asking for more scope, or a bot finding left after the round limit, note it with its evidence and continue. Fix it on the branch only when the request needs the fix.
 
 List these under "Other issues" in the final account with the fix you recommend, and offer to fix them on this branch or in a separate T3 thread launched with `t3_thread_launch` in a new worktree from the default branch. Without T3, offer a separate branch.
 
@@ -39,7 +39,7 @@ List these under "Other issues" in the final account with the fix you recommend,
 
 When a pull request already exists at the start, once you open one, and before each push, check its auto-merge and merge queue state with `gh api graphql -F owner=<owner> -F repo=<repo> -F number=<number> -f query='query($owner: String!, $repo: String!, $number: Int!) { repository(owner: $owner, name: $repo) { pullRequest(number: $number) { isInMergeQueue autoMergeRequest { enabledAt } } } }'`. Turn auto-merge off with `gh pr merge --disable-auto <url>` and report it. A pull request in a merge queue is a case to ask about.
 
-1. **Implement** with "engineering" and the skills it routes to, and verify the change as it requires.
+1. **Implement** the request, run the repository checks and verify the changed behaviour directly.
 2. **Review** with "code-review" through its repeat rounds.
 3. **Open the pull request** with "open-pr", which commits, pushes, and runs its bot review. When a pull request was a draft before publishing and still is, mark it ready with `gh pr ready <url>`.
 4. **Watch** with "babysit-pr", loaded before the first wait on checks or bot reviews. After each push, run the bot review loop from its step 1 for that push. When step 3 above made a draft ready, or when resuming a pull request whose bot review step 1 didn't finish after it became ready, run its step 1 as for a newly ready pull request. A round is one push of fixes for bot findings. After three rounds in this step, stop fixing bot findings, reply to each remaining thread that it is listed as an other issue, and list them there.

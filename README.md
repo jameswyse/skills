@@ -16,8 +16,8 @@ This repository's `code-review` replaces Claude Code's bundled `/code-review`. U
 
 | Skill             | What it does                                                                                                     |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `engineering`     | Sets the baseline for implementing, debugging, designing and verifying software, including test-first bug fixes. |
-| `typescript`      | Adds rules for TypeScript types and validation.                                                                  |
+| `engineering`     | Gives Standards reviewers the engineering rules. Invoke it for the full implementation and testing workflow.     |
+| `typescript`      | Sets type and validation conventions for TypeScript standards reviews.                                           |
 | `bake-off`        | Compares several designs for an interface, architecture or data model before choosing one.                       |
 | `delegation`      | Picks the provider, model and effort for work handed to another model through T3 Code.                           |
 | `jev`             | Classifies and scores records against explicit criteria using TypeSafe's Jev through Executor.                   |

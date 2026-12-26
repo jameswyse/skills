@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use when implementing, debugging, designing, or reviewing software or tooling, including TDD and test-first bug fixes. Skip simple code explanations, lookups, and routine Git operations.
+description: Use for the Standards axis of code review, or when the user or another skill explicitly asks for the full engineering workflow.
 ---
 
 # Engineering

@@ -1,6 +1,6 @@
 ---
 name: typescript
-description: Use when writing, changing, or reviewing TypeScript code. Skip read-only lookups.
+description: Use for TypeScript standards reviews or when explicitly asked for TypeScript conventions.
 ---
 
 # TypeScript

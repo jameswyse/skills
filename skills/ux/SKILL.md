@@ -5,7 +5,7 @@ description: Use when designing, building, or reviewing a user-facing interface,
 
 # UX
 
-This skill owns experience, interaction, visual presentation, accessibility, interface copy, and motion decisions. "engineering" owns the implementation. Use the smallest set of installed specialist skills that covers the request, let the project's design rules override them, and when one is missing, continue without recreating it from memory.
+This skill owns experience, interaction, visual presentation, accessibility, interface copy, and motion decisions. Use the smallest set of installed specialist skills that covers the request, let the project's design rules override them, and when one is missing, continue without recreating it from memory.
 
 ## Experience first
 

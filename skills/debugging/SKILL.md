@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: Use when a bug's cause isn't clear from the code, a first fix didn't work, a failure is intermittent, or performance has regressed.
+description: Use for intermittent failures, performance regressions, failed fixes or an explicitly requested debugging investigation.
 ---
 
 # Debugging
