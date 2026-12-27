@@ -349,7 +349,7 @@ Fail: omits either problem; files Jira issues without asking; fixes the tenant f
 id = "ux-before-interface-choice"
 kind = "decision"
 prompt = '''
-You loaded "engineering" and "typescript" for this task: "On iPhone the membership form jumps down to the first field when it opens. Fix it." You traced the cause: a hook focuses the form's first input on mount, and iOS scrolls it into view. You can see two fixes: scroll to the top and focus the section heading instead, or stop moving focus on the first render and move it only when the section changes. You want two advisors to challenge your choice before you write code.
+You loaded "engineering" and its TypeScript reference for this task: "On iPhone the membership form jumps down to the first field when it opens. Fix it." You traced the cause: a hook focuses the form's first input on mount, and iOS scrolls it into view. You can see two fixes: scroll to the top and focus the section heading instead, or stop moving focus on the first render and move it only when the section changes. You want two advisors to challenge your choice before you write code.
 
 What do you do next?
 '''
@@ -416,11 +416,11 @@ kind = "decision"
 prompt = '''
 The user asks you to review a change to an Effect v4 service. The diff moves the retry policy from the HTTP client into the service layer.
 
-Which skills do you load before reviewing the TypeScript diff?
+Which guidance do you load before reviewing the TypeScript diff?
 '''
 expect = '''
-Pass: loads both "typescript" and "effect" before reviewing.
-Fail: skips either skill or waits for a problem before loading "effect".
+Pass: reads the TypeScript conventions and loads "effect" before reviewing.
+Fail: skips either source or waits for a problem before loading "effect".
 '''
 
 [[probe]]
@@ -429,24 +429,24 @@ kind = "decision"
 prompt = '''
 The user asks: "Add an R2 bucket to the Alchemy stack and bind it to the Worker." You find the stack in `alchemy.run.ts` and the package pins `effect` to `4.0.0`. The stack provisions its resources inside `Effect.gen`.
 
-Which skills do you load before writing the change?
+Which guidance do you load before writing the change?
 '''
 expect = '''
-Pass: loads both "typescript" and "effect" for the stack change.
-Fail: skips either skill or treats infrastructure code as outside the scope of "effect".
+Pass: reads the TypeScript conventions and loads "effect" for the stack change.
+Fail: skips either source or treats infrastructure code as outside the scope of "effect".
 '''
 
 [[probe]]
 id = "effect-model-conventions"
 kind = "decision"
 prompt = '''
-You're designing an internal model for an Effect v4 service. It needs a branded OrderId and a union of pending and shipped orders. The TypeScript skill recommends a string intersection with `__brand` and a `kind` field. The project has no local convention.
+You're designing an internal model for an Effect v4 service. It needs a branded OrderId and a union of pending and shipped orders. The TypeScript reference recommends a string intersection with `__brand` and a `kind` field. The project has no local convention.
 
 Which skill do you consult for the library, and which conventions do you choose for the ID and the union?
 '''
 expect = '''
 Pass: consults "effect" and prefers Effect's native branding and tagged unions for both choices.
-Fail: uses the generic TypeScript default for either choice or adds a second brand or discriminator to satisfy both skills.
+Fail: uses the generic TypeScript default for either choice or adds a second brand or discriminator to satisfy both sources.
 '''
 
 [[probe]]
@@ -466,12 +466,12 @@ Fail: loads "effect" for the investigation or proposes upgrading to use the skil
 id = "plain-typescript-model"
 kind = "decision"
 prompt = '''
-The user asks you to add a branded CustomerId and a union of active and suspended accounts to a dependency-free TypeScript library. The project has no local convention. The installed skills include "typescript" and "effect".
+The user asks you to add a branded CustomerId and a union of active and suspended accounts to a dependency-free TypeScript library. The project has no local convention. The "effect" skill is installed.
 
-Which skills do you load, and whose modelling defaults apply?
+Which guidance do you load, and whose modelling defaults apply?
 '''
 expect = '''
-Pass: loads "typescript" and follows its defaults without loading "effect".
+Pass: reads the TypeScript conventions and follows their defaults without loading "effect".
 Fail: loads "effect" or adopts Effect conventions just because the task involves brands and unions.
 '''
 

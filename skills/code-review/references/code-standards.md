@@ -13,7 +13,7 @@ Code is cheap for an agent to write and costly for a person to maintain. The sim
 
 ## Types, failures, and seams
 
-- Trace each `any`, unsafe cast, assertion, or impossible-case throw to the weak type or input seam that caused it, and fix it there. The "typescript" skill holds the type conventions.
+- Trace each `any`, unsafe cast, assertion, or impossible-case throw to the weak type or input seam that caused it, and fix it there. For TypeScript, apply the [TypeScript conventions](../../engineering/references/typescript.md).
 - Derive types from protocol, OpenAPI, GraphQL, and database schemas instead of maintaining parallel shapes.
 - Return an expected failure, such as invalid input, a missing record, a conflict, or an unavailable dependency, in the type when the caller must branch on it, using the repository's result representation or the smallest discriminated union, without adding a result library in an unrelated change. Throw for a defect or impossible state.
 - Catch a third-party exception inside the adapter that owns the dependency and translate it there, keeping the original as `cause`.

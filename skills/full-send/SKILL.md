@@ -13,7 +13,7 @@ Invoking this skill authorises, for the current task:
 
 - implementing the request and fixing actionable "code-review" findings within it;
 - everything a request to create a pull request authorises under "open-pr", including its bot review, and marking a draft pull request ready;
-- under "babysit-pr", fixing valid review feedback within the request and CI failures the branch caused, pushing those fixes, rerunning failed checks within its retry budget, requesting bot reviews, updating the description to match, and replying to and resolving review-bot threads.
+- fixing valid review feedback within the request and CI failures the branch caused, pushing those fixes, rerunning failed checks within the [watch](../open-pr/references/watch.md) retry budget, requesting bot reviews, updating the description to match, and replying to and resolving review-bot threads.
 
 It doesn't authorise merging, force-pushing, production changes, or replying to a human reviewer. Because it never merges, it authorises turning off auto-merge.
 
@@ -24,7 +24,7 @@ Decide for yourself unless one of these cases requires you to ask.
 - the request can't be delivered as written, such as conflicting requirements, evidence that the requested approach fails, or a Spec finding that "code-review" leaves to the user;
 - neither the request nor the codebase settles a choice about product behaviour, a public interface, stored data, dependencies, or infrastructure, and a wrong guess would mean rework after review;
 - the work needs a one-way door the authority above doesn't cover;
-- missing access, or a check failure the branch didn't cause, still blocks progress after the retries "babysit-pr" allows;
+- missing access, or a check failure the branch didn't cause, still blocks progress after the allowed retries;
 - the pull request is in a merge queue.
 
 Use the question tool when available because an ordinary message leaves the thread looking finished. On GPT with `request_user_input_async`, ask as soon as the blocker is clear and continue independent work while the answer is pending. Wait for the answer before taking any step that depends on it. In Claude Code or with a blocking question tool, finish independent work first, then ask with `AskUserQuestion` or the available question tool. Put the blocker, the pull request link when there is one, and the options in the question, with your recommended option first. Without a question tool, or when it returns no answer, leave any pull request open and lead the final account with the question.
@@ -42,11 +42,11 @@ When a pull request already exists at the start, once you open one, and before e
 1. **Implement** the request, run the repository checks and verify the changed behaviour directly.
 2. **Review** with "code-review" through its repeat rounds.
 3. **Open the pull request** with "open-pr", which commits, pushes, and runs its bot review. When a pull request was a draft before publishing and still is, mark it ready with `gh pr ready <url>`.
-4. **Watch** with "babysit-pr", loaded before the first wait on checks or bot reviews. After each push, run the bot review loop from its step 1 for that push. When step 3 above made a draft ready, or when resuming a pull request whose bot review step 1 didn't finish after it became ready, run its step 1 as for a newly ready pull request. A round is one push of fixes for bot findings. After three rounds in this step, stop fixing bot findings, reply to each remaining thread that it is listed as an other issue, and list them there.
+4. **Watch.** Read [Watch a pull request](../open-pr/references/watch.md) before the first wait on checks or bot reviews. After each push, run the bot review loop from its step 1 for that push. When step 3 above made a draft ready, or when resuming a pull request whose bot review step 1 didn't finish after it became ready, run its step 1 as for a newly ready pull request. A round is one push of fixes for bot findings. After three rounds in this step, stop fixing bot findings, reply to each remaining thread that it is listed as an other issue, and list them there.
 5. **Finish** when all of these hold, even on the first snapshot:
    - the pull request is open and ready for review;
    - every required check on the final head commit has passed, and no check has failed;
    - every bot review that started on the final head commit has finished, failed, or timed out;
    - every review-bot thread has a reply and is resolved where Reply and resolve in open-pr's [Bot review](../open-pr/references/bot-review.md#reply-and-resolve) allows.
 
-   These conditions replace the stopping conditions in "babysit-pr", and human approval isn't one of them. Once they hold, stop the watcher or T3 watch as "babysit-pr" describes. Include the pull request link, final head commit, check results, any checks still pending, and any drafted human replies in the final account.
+   These conditions replace the usual watch finish criteria. Stop watching as soon as they hold, without waiting for human approval. Include the pull request link, final head commit, check results, any checks still pending, and any drafted human replies in the final account.

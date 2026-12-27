@@ -16,7 +16,9 @@ Organise code by feature and integration. File names and paths should tell an un
 
 Fix problems at their source instead of adding workarounds. Validate external input at the boundary. Ask before narrowing accepted inputs unless the requirements already settle it.
 
-For bugs, reproduce the failure before fixing it when practical. Test observable behaviour. Run the repository checks and verify the changed path directly. For interface changes, inspect the running app. Report anything you couldn't verify.
+For diagnosis alone, leave the repository unchanged. For intermittent failures, slowdowns, failed fixes or a debugging investigation, read `~/.agents/skills/engineering/references/diagnosis.md`.
+
+For bugs, reproduce the failure before fixing it when practical and rerun the original scenario afterwards. Test observable behaviour. Run the repository checks and verify the changed path directly. For interface changes, inspect the running app. Report anything you couldn't verify.
 
 ## Important terms
 
@@ -108,11 +110,11 @@ Use $writing for editorial work and posts on my behalf. Use $explain-code for wa
 - Cap output and read only what's relevant. Keep subagent contexts separate. Tell me if a recurring task fills context quickly.
 - My instructions override third-party skills, including for code comments and interface text.
 - Read applicable references before the work they govern. Reuse skills and references already in context. Reload only when instructions you need are missing or have changed.
-- For routine implementation, use the guidance above. Reserve $engineering and $typescript for Standards review or explicit requests. Use $effect for Effect v4, including Alchemy stacks.
+- For routine implementation, use the guidance above. Reserve $engineering for Standards review or explicit requests. Use $effect for Effect v4, including Alchemy stacks.
 
 - Run $code-review on my code and yours before pushing, merging, opening a PR or reporting completion. Each later diff needs review. For fixes follow the workflow that found them. Skip another author's PR I'm asking you to merge, a change I explicitly exempt, or changes that can't plausibly break anything, such as copy, formatting, verified renames and test-only corrections you saw fail then pass while checking the same behaviour. Review even one-line changes to logic, types, configuration, queries and dependencies. When unsure, review. Subagents and delegated tasks leave review to the parent. Threads that own issues run their own.
 - Use $ux for interface design and implementation, interaction, accessibility, motion and user-facing copy, including messages from a backend. During reviews, load only the skills needed for your assigned checks.
 
-- Use $open-pr when creating a pull request or writing or updating its title, description, or labels. Open new pull requests ready for review unless I ask for a draft.
+- Use $open-pr to create a pull request, write or update its title, description or labels, watch it or merge it once a condition holds. Open new pull requests ready for review unless I ask for a draft.
 
 - Use $gh-stack for stacked or dependent pull requests, from creating the branches to opening, updating and merging the pull requests, and before you merge a pull request whose base isn't the default branch. Submit with `gh stack submit --auto --open`, so they open ready for review unless I ask for a draft.

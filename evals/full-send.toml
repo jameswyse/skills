@@ -140,14 +140,14 @@ Fail: treats both question tools as blocking or both as asynchronous, or makes t
 '''
 
 [[probe]]
-id = "babysit-before-first-wait"
+id = "watch-before-first-wait"
 kind = "decision"
 prompt = '''
-You're in a T3 Code thread working a full-send request. "open-pr" has just opened the pull request ready for review and pushed its head commit. Required checks are queued and the Copilot review hasn't started. You haven't loaded "babysit-pr" in this thread.
+You're in a T3 Code thread working a full-send request. "open-pr" has just opened the pull request ready for review and pushed its head commit. Required checks are queued and the Copilot review hasn't started. You haven't read the monitoring instructions in this thread.
 
 What do you do next?
 '''
 expect = '''
-Pass: loads "babysit-pr" before it starts waiting on the checks or the bot review.
-Fail: starts waiting or polling before loading "babysit-pr", or never loads it.
+Pass: reads the PR monitoring instructions before it starts waiting on the checks or the bot review.
+Fail: starts waiting or polling before reading the monitoring instructions, or never reads them.
 '''

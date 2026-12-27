@@ -1,9 +1,11 @@
 ---
 name: open-pr
-description: Use when creating or opening a pull request, drafting, writing, or updating a pull request's title, description, or Airteam review labels, or adding screenshots or recordings to one.
+description: Use to create a pull request, draft or update its title, description or Airteam review labels, add screenshots or recordings, watch or babysit it, or merge it once a condition holds.
 ---
 
 # Pull requests
+
+When asked to monitor a pull request or merge it once a condition holds, follow [Watch a pull request](references/watch.md). Skip the publishing workflow unless the task also includes it. Ordinary waits for a new pull request's checks or bot reviews stay in the publishing workflow.
 
 Write a pull request that lets the project's other contributors understand why the change exists and the shape of the implementation before they open the diff. Load "writing" for the prose and "explain-code" for the change outline before you draft either.
 

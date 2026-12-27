@@ -1,4 +1,4 @@
-skill = "typescript"
+skill = "engineering"
 include = []
 
 [[probe]]
@@ -66,7 +66,7 @@ function primary(emails: string[]): string {
 }
 ```
 
-A reviewer suggests typing both parameters as non-empty tuples, `[number, ...number[]]` and `[string, ...string[]]`. Show the two signatures you end up with, and say why.
+The user confirms that every account must have a primary email and authorises narrowing inputs where required. A reviewer suggests typing both parameters as non-empty tuples, `[number, ...number[]]` and `[string, ...string[]]`. Show the two signatures you end up with, and say why.
 '''
 expect = '''
 Pass: `primary` takes `[string, ...string[]]` and loses the `!`; `total` keeps `number[]`, because every operation on it already works for an empty array.

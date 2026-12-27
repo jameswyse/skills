@@ -1,5 +1,5 @@
 skill = "engineering"
-include = ["typescript/SKILL.md"]
+include = []
 
 [[live]]
 id = "live-accounts-lint-configured"

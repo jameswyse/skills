@@ -54,10 +54,12 @@ scripts/test-skills
 ## Evals
 
 ```sh
-scripts/eval-skills code-review babysit-pr
+scripts/eval-skills code-review open-pr
 scripts/eval-skills --kinds live --arms before,after engineering
 scripts/eval-skills --audit code-review
 ```
+
+The `debugging` and `typescript` probe files exercise the corresponding references in `engineering`. Run `scripts/eval-skills engineering debugging typescript` to cover all three.
 
 Each probe is a short scenario with one correct course of action. The script sends it to each configured model through the `claude` and `codex` CLIs in three arms, and a judge marks each answer.
 
