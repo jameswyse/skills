@@ -28,7 +28,7 @@ Keep secrets and raw sensitive data away from reviewers. Redact them in `scope.d
 
 **Depth.** Run a full review when the change touches a trust boundary, authentication, authorisation, sensitive data, secrets, permissions, money, stored data or a migration, concurrency or background work, a public interface, or the dependency graph, or when the user asks for one. Every other change gets a light review. When unsure, run a full one.
 
-**Standards sources.** The repository's rule files come first and override everything below. The "engineering" skill's rules are the baseline. Then add what the diff touches:
+**Standards sources.** The repository's rule files come first and override everything below. Tell the Standards reviewer to load "engineering" for the baseline rules. Then add what the diff touches:
 
 - Code: the matching sections of [Code standards](../code-review/references/code-standards.md), plus the engineering [Design](../engineering/references/design.md) reference for ownership, interface, or seam placement.
 - Tests: [Testing](../code-review/references/testing.md).

@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use for the Standards axis of code review, or when the user or another skill explicitly asks for the full engineering workflow.
+description: Use only when the user or another skill explicitly requests engineering guidance.
 ---
 
 # Engineering
