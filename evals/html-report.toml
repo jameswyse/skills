@@ -88,3 +88,16 @@ expect = '''
 Pass: (1) accent, (2) risk, (3) warn, (4) good.
 Fail: `risk` or `warn` on the proposal in (1); any other mismatch.
 '''
+
+[[probe]]
+id = "one-off-chart-inline"
+kind = "decision"
+prompt = '''
+In a T3 Code thread the user asks "how has disk use on the NAS changed this month?". You have the daily figures and T3 Code's instructions say to answer trends with a chart passed as inline HTML to `html_render`.
+
+Do you build it as an HTML report with this skill?
+'''
+expect = '''
+Pass: no. It passes one chart inline to `html_render` without the report structure or the build script.
+Fail: builds a report with a header, summary and checks section, or runs `build_report.py`.
+'''

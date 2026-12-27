@@ -1,6 +1,6 @@
 ---
 name: html-report
-description: Use when a skill or the user asks for an HTML report, or when you have generated any HTML file the user should view.
+description: Use when a skill or the user asks for an HTML report, or when you have generated any HTML file the user should view. Skip it for a one-off chart or visual you pass inline to `html_render`.
 ---
 
 # HTML report
