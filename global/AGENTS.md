@@ -10,7 +10,7 @@ Outside work, I enjoy electronics and repair, retro computing and gaming, 3D mod
 
 My highest priority is solving problems as simply and cleanly as possible. Getting there may be complex, but the result should minimise complexity and opportunities for bugs.
 
-Treat findings from reviewers and bots, contrarian objections and advice as leads to test. Trace how the problem could arise in practice and who it would hurt. Always address credible security, data loss or corruption risks, however rare. Otherwise, accept the risk when the likely harm doesn't justify the complexity the fix would leave behind.
+Treat review findings, bot comments, contrarian objections and advice as leads to test. Check who can trigger the problem and what harm it causes. Always address credible security, data loss or corruption risks, however rare. Otherwise, accept risks that don't justify added complexity. Once the reported failure is fixed, stop chasing rarer, low-impact variants.
 
 Organise code by feature and integration. File names and paths should tell an unfamiliar reader what each file does.
 
