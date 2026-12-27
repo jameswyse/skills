@@ -21,7 +21,7 @@ It doesn't authorise merging, force-pushing, production changes, or replying to 
 
 Decide for yourself unless one of these cases requires you to ask.
 
-- the request can't be delivered as written, such as conflicting requirements, evidence that the requested approach fails, or a Spec finding that "code-review" leaves to the user;
+- the request can't be delivered as written, such as conflicting requirements, evidence that the requested approach fails, or a requirement that needs the user's decision;
 - neither the request nor the codebase settles a choice about product behaviour, a public interface, stored data, dependencies, or infrastructure, and a wrong guess would mean rework after review;
 - the work needs a one-way door the authority above doesn't cover;
 - missing access, or a check failure the branch didn't cause, still blocks progress after the allowed retries;
@@ -40,7 +40,7 @@ List these under "Other issues" in the final account with the fix you recommend,
 When a pull request already exists at the start, once you open one, and before each push, check its auto-merge and merge queue state with `gh api graphql -F owner=<owner> -F repo=<repo> -F number=<number> -f query='query($owner: String!, $repo: String!, $number: Int!) { repository(owner: $owner, name: $repo) { pullRequest(number: $number) { isInMergeQueue autoMergeRequest { enabledAt } } } }'`. Turn auto-merge off with `gh pr merge --disable-auto <url>` and report it. A pull request in a merge queue is a case to ask about.
 
 1. **Implement** the request, run the repository checks and verify the changed behaviour directly.
-2. **Review** with "code-review" through its repeat rounds.
+2. **Review** with "code-review" including any follow-up on fixes.
 3. **Open the pull request** with "open-pr", which commits, pushes, and runs its bot review. When a pull request was a draft before publishing and still is, mark it ready with `gh pr ready <url>`.
 4. **Watch.** Read [Watch a pull request](../open-pr/references/watch.md) before the first wait on checks or bot reviews. After each push, run the bot review loop from its step 1 for that push. When step 3 above made a draft ready, or when resuming a pull request whose bot review step 1 didn't finish after it became ready, run its step 1 as for a newly ready pull request. A round is one push of fixes for bot findings. After three rounds in this step, stop fixing bot findings, reply to each remaining thread that it is listed as an other issue, and list them there.
 5. **Finish** when all of these hold, even on the first snapshot:

@@ -47,7 +47,7 @@ separately.
 Read each comment with enough of the pull request's diff to judge it. Classify it as:
 
 - **Miss.** A real defect or requirement gap the review should have caught.
-- **Accepted risk.** Real, but the code-review verification step's weighing would leave it unfixed.
+- **Accepted risk.** Real, but the detailed review verification step's weighing would leave it unfixed.
   It isn't a miss.
 - **Noise.** Wrong, already handled, or a preference with no concrete cost.
 

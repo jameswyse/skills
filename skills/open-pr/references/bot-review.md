@@ -79,9 +79,9 @@ or findings.
    Treat a concern raised only in a review body, such as Copilot's "Needs a closer look", as a
    comment too.
 
-   Verify and weigh each comment as a lead under the code-review skill's verification step, and
-   record each bot's counts in the code-review run report. Update the description's run report to
-   match. For authorised fixes follow [Check bot fixes](#check-bot-fixes), then commit and push once.
+   Check each finding against real callers. Fix only confirmed problems worth the change.
+   Record each bot's outcome and remaining risks in the PR review summary. For authorised fixes
+   follow [Check bot fixes](#check-bot-fixes), then commit and push once.
 
    Handle each thread as [Reply and resolve](#reply-and-resolve) describes. Update the description
    when a fix changes what it says, and add review labels as
@@ -98,12 +98,10 @@ or findings.
 
 ## Check bot fixes
 
-Batch actionable fixes. Check the delta yourself against each reported failure, trace affected
-callers and rerun the relevant tests before pushing. If a fix introduces a distinct serious risk
-or leaves a `P0` or `P1` in doubt, send just those fixes to one reviewer under
-[Check a batch of fixes](../../code-review/references/fix-rounds.md#check-a-batch-of-fixes).
-Use the bot findings, diff since the reviewed head and test results. No new round one for bot
-fixes. Review unrelated changes separately under the global rule.
+Batch the fixes, verify each reported failure and rerun affected tests. If a fix introduces
+a distinct serious risk or leaves one in doubt, use Code review in "delegation" to send one read-only reviewer
+the bot findings, diff since the reviewed head and test results. Check only the fixes and
+affected callers. Review unrelated work separately.
 
 ## Reply and resolve
 

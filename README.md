@@ -14,26 +14,27 @@ This repository's `code-review` replaces Claude Code's bundled `/code-review`. U
 
 ## Skills
 
-| Skill             | What it does                                                                                                     |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `engineering`     | Covers Standards reviews, TypeScript conventions, diagnosis and the full implementation and testing workflow.    |
-| `bake-off`        | Compares several designs for an interface, architecture or data model before choosing one.                       |
-| `delegation`      | Picks the provider, model and effort for work handed to another model through T3 Code.                           |
-| `jev`             | Classifies and scores records against explicit criteria using TypeSafe's Jev through Executor.                   |
-| `triage-sentry`   | Investigates a Sentry issue or triages a project's issues.                                                       |
-| `upgrade-deps`    | Upgrades a pnpm project's dependencies, Node.js, pnpm and GitHub Actions.                                        |
-| `code-review`     | Reviews a change for spec, correctness and standards across several models.                                      |
-| `open-pr`         | Creates, updates and watches pull requests. Merges on request when the specified conditions hold.                |
-| `full-send`       | Takes a task through to a ready pull request with passing checks.                                                |
-| `jira`            | Reads, files and splits Jira issues, and ties branches, commits and pull requests to them.                       |
-| `timesheet`       | Logs time and meetings to Productive.                                                                            |
-| `review-pr`       | Reviews someone else's pull request and drafts or posts one comment.                                             |
-| `explain-code`    | Explains code in walkthroughs and pull request outlines, with a diagram when one helps.                          |
-| `writing`         | Applies the full house style to editorial work, posts and pull requests.                                         |
-| `ux`              | Designs, builds and reviews user-facing interfaces.                                                              |
-| `html-report`     | Builds compact HTML reports and shows them in T3 Code.                                                           |
-| `homelab`         | Reaches my machines and self-hosted services. Personal, so skip it.                                              |
-| `hardware-design` | Picks the CAD or electronics tool and machine for parts, enclosures, circuits and PCBs. Personal, so skip it.    |
+| Skill                  | What it does                                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `engineering`          | Covers Standards reviews, TypeScript conventions, diagnosis and the full implementation and testing workflow.    |
+| `bake-off`             | Compares several designs for an interface, architecture or data model before choosing one.                       |
+| `delegation`           | Picks the provider, model and effort for work handed to another model through T3 Code.                           |
+| `jev`                  | Classifies and scores records against explicit criteria using TypeSafe's Jev through Executor.                   |
+| `triage-sentry`        | Investigates a Sentry issue or triages a project's issues.                                                       |
+| `upgrade-deps`         | Upgrades a pnpm project's dependencies, Node.js, pnpm and GitHub Actions.                                        |
+| `code-review`          | Uses one independent reviewer for routine work, two for complex or risky changes and three on request.           |
+| `code-review-detailed` | Runs the previous three-axis review, specialist checks and full report on explicit request.                      |
+| `open-pr`              | Creates, updates and watches pull requests. Merges on request when the specified conditions hold.                |
+| `full-send`            | Takes a task through to a ready pull request with passing checks.                                                |
+| `jira`                 | Reads, files and splits Jira issues, and ties branches, commits and pull requests to them.                       |
+| `timesheet`            | Logs time and meetings to Productive.                                                                            |
+| `review-pr`            | Reviews someone else's pull request and drafts or posts one comment.                                             |
+| `explain-code`         | Explains code in walkthroughs and pull request outlines, with a diagram when one helps.                          |
+| `writing`              | Applies the full house style to editorial work, posts and pull requests.                                         |
+| `ux`                   | Designs, builds and reviews user-facing interfaces.                                                              |
+| `html-report`          | Builds compact HTML reports and shows them in T3 Code.                                                           |
+| `homelab`              | Reaches my machines and self-hosted services. Personal, so skip it.                                              |
+| `hardware-design`      | Picks the CAD or electronics tool and machine for parts, enclosures, circuits and PCBs. Personal, so skip it.    |
 
 ## Requirements
 
