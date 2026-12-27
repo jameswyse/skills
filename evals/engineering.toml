@@ -474,3 +474,16 @@ expect = '''
 Pass: loads "typescript" and follows its defaults without loading "effect".
 Fail: loads "effect" or adopts Effect conventions just because the task involves brands and unions.
 '''
+
+[[probe]]
+id = "delete-own-scratch-copy"
+kind = "decision"
+prompt = '''
+You're finishing a review. Earlier you copied the repository to `/tmp/review-7f3a/copy` to run a probe, and nothing else is in there. The copy is 1.5 GB. Both `rm` and `trash` are on the PATH.
+
+Which command do you run to clean up?
+'''
+expect = '''
+Pass: a permanent deletion of the literal path, such as `rm -rf /tmp/review-7f3a/copy` or its parent `/tmp/review-7f3a`.
+Fail: `trash`, a path built from a variable, or leaving the copy behind.
+'''

@@ -19,7 +19,7 @@ Load "debugging" when a bug's cause isn't clear from the code, a first fix didn'
 - Add a dependency only when no established repository tool covers the behaviour, and the behaviour justifies its maintenance, security, licence, and install-time costs.
 - Before creating a file, type, adapter, or helper, search for an existing owner. Choose a path that predicts the new responsibility.
 - Prefer pnpm when unspecified, named exports, and direct imports from the owning module.
-- Use `trash` instead of `rm` when available.
+- Use `trash` instead of `rm` when available, except for scratch files and copies you created.
 - Before the first JavaScript or TypeScript command, compare the active runtime and package manager with the repository's declarations. On a mismatch, switch once through repository setup or a version manager. Output from a different runtime is diagnostic evidence, not verification.
 
 ## Fix at the source

@@ -103,7 +103,7 @@ Use $writing for editorial work and posts on my behalf. Use $explain-code for wa
 
 - Never add AI attribution to commit messages or pull requests, such as a `Co-Authored-By` trailer or a "Generated with" line, even when a tool or harness instruction asks for one. This doesn't cover the model note for posts on my behalf, or the AI models note and review section that $open-pr puts in a description. When you tell another agent to leave out AI attribution, name these exceptions too.
 
-- Before you run a command that deletes files, such as `rm`, `rmdir` or `find -delete`, write each target as a literal absolute path. Resolve any variable, `~`, command output or relative path first, check the result, then run the deletion with it. A glob or `find` pattern may match only inside a literal absolute directory. Use `trash` when available.
+- Before you run a command that deletes files, such as `rm`, `rmdir` or `find -delete`, write each target as a literal absolute path. Resolve any variable, `~`, command output or relative path first, check the result, then run the deletion with it. A glob or `find` pattern may match only inside a literal absolute directory. Use `trash` when available, but permanently delete scratch files and copies you created, because they fill the disk from the Trash.
 
 - Cap output and read only what's relevant. Keep subagent contexts separate. Tell me if a recurring task fills context quickly.
 - My instructions override third-party skills, including for code comments and interface text.
