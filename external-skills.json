@@ -3,9 +3,6 @@
     "alchemy-domain",
     "alchemy-provider"
   ],
-  "anthropics/skills": [
-    "frontend-design"
-  ],
   "https://cli.sentry.dev": [
     "sentry-cli"
   ],
