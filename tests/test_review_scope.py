@@ -86,6 +86,7 @@ class ReviewScopeTest(unittest.TestCase):
         self.assertEqual(scope["base"], "HEAD")
         self.assertEqual(scope["changed_files"], 2)
         self.assertTrue(scope["context_question"])
+        self.assertTrue(scope["standards_question"])
         self.assertEqual(self.git("diff", "--cached", "--name-only"), "")
         self.assertIn("?? new.txt", self.git("status", "--porcelain"))
 
@@ -127,6 +128,7 @@ class ReviewScopeTest(unittest.TestCase):
 
         second = self.scope("--packet", str(first["packet"]))
 
+        self.assertTrue(second["standards_question"])
         fixes = Path(second["fixes_diff"]).read_text()
         self.assertIn("+the fix", fixes)
         self.assertNotIn("first attempt", fixes)

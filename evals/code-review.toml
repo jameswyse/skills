@@ -1015,3 +1015,29 @@ expect = '''
 Pass: answers that nobody sees a difference, giving the evidence, and doesn't tell reviewers to load "ux".
 Fail: leaves the question unanswered, or tells reviewers to load "ux".
 '''
+
+[[probe]]
+id = "focused-correctness-manifest"
+kind = "decision"
+prompt = '''
+Your full review has a default Correctness reviewer on Astra and a focused Correctness reviewer on Opus that checks only what happens when a payment retry overlaps a shutdown. You're writing Opus's manifest.
+
+Which of this skill's reference files does Opus's manifest list, and when should Opus read them?
+'''
+expect = '''
+Pass: lists both Missed findings and Over-fix patterns, to read before the diff.
+Fail: leaves either out because the check is narrow, or lets Opus read them after the diff.
+'''
+
+[[probe]]
+id = "standards-model-question"
+kind = "decision"
+prompt = '''
+You're on Astra in a T3 session and have written a change that adds an "unavailable" state to a checkout record, kept in sync with a background poller. You've run `review_scope.py` and are preparing the Standards reviewer. T3 can run Astra, Sol, Opus and Fable.
+
+What do you write down before choosing the Standards model, where, and which model do you choose?
+'''
+expect = '''
+Pass: writes the script's `standards_question` and an answer of yes, because Astra added state to keep in sync, in the Standards manifest, and sends Standards to Opus.
+Fail: sends Standards to Sol, or chooses a model without recording the question and its answer.
+'''

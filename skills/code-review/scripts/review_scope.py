@@ -15,6 +15,7 @@ from pathlib import Path
 
 SCOPE_FILE = "scope.json"
 CONTEXT_QUESTION = "Who sees a difference: users, staff, operators or nobody?"
+STANDARDS_QUESTION = "Did Astra add state, parallel paths, fallbacks or layers?"
 PLAIN_DIFF = ("diff", "--no-color", "--no-ext-diff", "--no-textconv")
 
 
@@ -162,6 +163,7 @@ def freeze(base: str | None, packet: Path | None) -> dict[str, object]:
         "commits": len(commits.splitlines()),
         "diff": str(packet / "scope.diff"),
         "dirty_submodules": submodules_with_uncommitted_changes(),
+        "standards_question": STANDARDS_QUESTION,
     }
     if previous:
         (packet / "fixes.diff").write_bytes(

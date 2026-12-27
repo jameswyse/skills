@@ -44,12 +44,12 @@ Don't edit the checkout while reviewers or the verifier are running, because a c
 Start with one reviewer per applicable axis. Use Code review in "delegation" for assignments. Record the failure, proposed check and evidence that would change the merge decision for each focused reviewer in `context.md`. Include the packet name in every brief.
 
 - **Call rules.** Send one `delegate_task` per axis and model with `role: "review"`, all in the same step, even on the session's own provider. Follow the Delegate section of "delegation".
-- **Replacement rule.** If T3, the provider or the model is unavailable or a call fails, use a native subagent without parent history. For a missing Claude reviewer, prefer the other Claude model when selectable and it didn't just fail. Otherwise use the session's model. Never duplicate a model on an axis. If no distinct replacement can run, cover the gap yourself. Report any lost coverage.
+- **Replacement rule.** If T3, the provider or the model is unavailable or a call fails, use a native subagent without parent history. For a missing Claude reviewer, prefer the other Claude model when selectable and it didn't just fail. Otherwise use the session's model. Never duplicate a model on an axis or combine axes in one call. If no distinct replacement can run, cover the gap yourself. Report any lost coverage.
 - **No delegation at all.** Review the axes yourself, one at a time, with separate notes, and report that it ran without delegation and why.
 
 ### Brief each reviewer
 
-In `<packet>/manifest-<axis>-<model>.md`, give the axis, packet path, `context.md`, source paths, axis instruction, step 3 priorities and reply format. Standards reads the standards sources, Spec reads `spec.md`, and Correctness reads [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md).
+In `<packet>/manifest-<axis>-<model>.md`, give the axis, packet path, `context.md`, source paths, axis instruction, step 3 priorities and reply format. Standards reads the standards sources, and Spec reads `spec.md`. Every Correctness manifest, including one for a focused, fix or later-round reviewer, lists [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md) to read before the diff. In every round with a Standards reviewer, answer the script's `standards_question` from the diff and record both in the Standards manifest. Keep the default Standards model unless the answer is yes.
 
 Give each reviewer only the skills its checks need. Standards owns engineering conventions and UX. Unless `context.md` answers nobody, load "ux" to pick specialists. Tell Standards alone to load "ux" and each applicable specialist by name before reading the diff. Spec and Correctness still trace user impact.
 
