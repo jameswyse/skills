@@ -94,7 +94,7 @@ The report records each Opus verdict and elapsed time, Jev's probabilities, elap
 
 ## Change model preferences
 
-[Delegation](../skills/delegation/SKILL.md#route-the-work) selects the newest version of each family in T3. Change the default reviewers under [Code review](../skills/delegation/SKILL.md#code-review). The manual review has [its own assignments](../skills/code-review-detailed/references/reviewers.md).
+[Delegation](../skills/delegation/SKILL.md#route-the-work) selects the newest version of each family in T3. Change the default reviewers under [Code review](../skills/delegation/SKILL.md#code-review). `code-review-detailed` and `review-pr` share [detailed review assignments](../skills/code-review/references/reviewers.md).
 
 For reproducible evals, [the eval runner](../scripts/eval-skills) pins CLI model IDs in `MODELS`. Its keys are the default subjects and the names accepted by `--models`. Update `opus` once to change both the subject and the judge. To bring Sol back, add a `sol` entry with its Codex ID. A new model ID gets a fresh answer cache.
 

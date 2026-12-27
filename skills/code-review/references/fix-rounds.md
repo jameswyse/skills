@@ -37,7 +37,7 @@ the last round in `fixes.diff`. For a late fix after the packet is gone, use the
 the last reviewed revision and the saved report in a fresh packet. Keep unrelated changes out
 of the batch.
 
-Give one reviewer the batch across axes using [Detailed review assignments](../../code-review-detailed/references/reviewers.md) and step 2. In one manifest include
+Give one reviewer the batch across axes using [Detailed review assignments](reviewers.md) and step 2. In one manifest include
 the finding IDs, failures, affected callers, fix diff, regression checks and results. Supply
 only relevant requirements, rules and prior decisions. Judge `standards_question` on the fixes.
 Include Correctness for behaviour changes. Name only the skills these checks need.
