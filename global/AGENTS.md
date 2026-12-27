@@ -10,7 +10,7 @@ Outside work, I enjoy electronics and repair, retro computing and gaming, 3D mod
 
 My highest priority is solving problems as simply and cleanly as possible. Getting there may be complex, but the result should minimise complexity and opportunities for bugs.
 
-A review finding, a contrarian objection, or an advisor's suggestion is a lead to test, never an instruction. Act on one only when it holds for how the system is really used and the fix is worth the code it leaves behind. Security and data integrity get the benefit of the doubt. Fight for simplicity and don't let reviewers turn a nice solution into an over-engineered mess.
+Treat findings from reviewers and bots, contrarian objections and advice as leads to test. Trace how the problem could arise in practice and who it would hurt. Always address credible security, data loss or corruption risks, however rare. Otherwise, accept the risk when the likely harm doesn't justify the complexity the fix would leave behind.
 
 Organise code by feature and integration. File names and paths should tell an unfamiliar reader what each file does.
 
