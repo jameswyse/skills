@@ -11,7 +11,7 @@ Record each actual change to the implementation or merge decision once, with the
 For an explicit review request, give the findings and full run report inline. When review is part of implementation, save the detail separately.
 
 1. Write the findings with their outcomes and the complete run report, including the table, legend and every bullet, to `~/.local/share/code-review/<packet-basename>.md`. Use the temporary packet directory's name, including `code-review-`. Keep the file readable only by its owner with mode `0600`. Leave out secrets and raw sensitive data.
-2. Add any later draft checks and bot rounds to the same report. Flag any confirmed defect the review missed and name the check that caught it. The pull request description keeps the shorter version defined by "open-pr".
+2. Record any corrections from your own draft check in the detail and add bot rounds to the same report. Flag any confirmed defect the review missed and name the check that caught it. The pull request description keeps the shorter version defined by "open-pr".
 3. Read back the file to check it covers every round. In "Verification", link it by absolute path and give the round count, number of distinct actionable findings, highest priority and how many were fixed. For a clean review, the round count and verdict suffice alongside the link. If you can't save the report, say why and include it inline.
 
 Keep unresolved findings, accepted risks and significant gaps in verification visible in the reply, even when the report is linked.
@@ -37,10 +37,10 @@ Cells show actionable findings, of those reported. Clean means none reported, bl
 - Contrarian Grok 4.7 reversed 1 rejection.
 ```
 
-- One row per reviewer per round, in these columns only. "Primary" gets no row.
+- One row per reviewer per round. Fill every axis they checked, even in a combined task. "Primary" gets no row.
 - Put a blank line before the legend, or GitHub renders it as a table row.
 - A cell counts a finding only when it survived as actionable, not as an accepted risk. A finding several reviewers reported counts for each of them.
 - File findings from an all-axes reviewer, such as a review bot, under the axis each belongs to.
 - Name each reviewer by provider and model only.
-- Give each bullet one short fact: actionable findings, how many were fixed, and the worst priority first, then accepted risks and rejections, then the depth and why, then the change's size before and after the fixes, from `round_one_lines` and `lines` in the last scope capture, then a `Verifiers:` bullet with each verifier's confirmed IDs and refuted count, then a `Not verified:` bullet for each P0 or P1 candidate with no independent verifier, with its ID if any and the reason, even when routing allowed it, then how the review ran, such as why a contrarian was skipped, each failure, timeout, or replacement with its reason, and each fix with no independent review. Don't describe the fixes.
+- Give each bullet one short fact: actionable findings, how many were fixed, and the worst priority first, then accepted risks and rejections, then the depth and why, then the change's size before and after the fixes, from `round_one_lines` and `lines` in the last scope capture, then a `Verifiers:` bullet with each verifier's confirmed IDs and refuted count, then group `P0` and `P1` candidates without independent verification by reason, giving IDs where available, then how the review ran, such as why a contrarian was skipped, each failure, timeout, or replacement with its reason, and each fix with no independent review. Don't describe the fixes.
 - Record a review bot's rounds as "Bot 1", "Bot 2", and so on.

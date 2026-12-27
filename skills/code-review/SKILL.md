@@ -41,19 +41,21 @@ Don't edit the checkout while reviewers or the verifier are running, because a c
 
 ### Delegated review
 
-Start with one reviewer per applicable axis. Use Code review in "delegation" for assignments. Record the failure, proposed check and evidence that would change the merge decision for each focused reviewer in `context.md`. Include the packet name in every brief.
+Use Code review in "delegation" for assignments at each depth and in fix rounds. Record the failure, proposed check and evidence that would change the merge decision for each focused reviewer in `context.md`. Include the packet name in every brief.
 
-- **Call rules.** Send one `delegate_task` per axis and model with `role: "review"`, all in the same step, even on the session's own provider. Follow the Delegate section of "delegation".
-- **Replacement rule.** If T3, the provider or the model is unavailable or a call fails, use a native subagent without parent history. For a missing Claude reviewer, prefer the other Claude model when selectable and it didn't just fail. Otherwise use the session's model. Never duplicate a model on an axis or combine axes in one call. If no distinct replacement can run, cover the gap yourself. Report any lost coverage.
+- **Call rules.** Send one `delegate_task` per assignment with `role: "review"`, all in the same step, even on the session's own provider. Follow the Delegate section of "delegation".
+- **Replacement rule.** If T3, the provider or the model is unavailable or a call fails, use a native subagent without parent history. For a missing Claude reviewer, prefer the other Claude model when selectable and it didn't just fail. Otherwise use the session's model. Preserve the assignments and never duplicate a model on an axis. If no distinct replacement can run, cover the gap yourself. Report any lost coverage.
 - **No delegation at all.** Review the axes yourself, one at a time, with separate notes, and report that it ran without delegation and why.
 
-### Brief each reviewer
+### Brief the reviewers
 
-In `<packet>/manifest-<axis>-<model>.md`, give the axis, packet path, `context.md`, source paths, axis instruction, step 3 priorities and reply format. Standards reads the standards sources, and Spec reads `spec.md`. Every Correctness manifest, including one for a focused, fix or later-round reviewer, lists [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md) to read before the diff. In every round with a Standards reviewer, answer the script's `standards_question` from the diff and record both in the Standards manifest. Keep the default Standards model unless the answer is yes.
+Give each assignment one manifest in the packet with its axes, packet path, `context.md`, source paths, applicable instructions, step 3 priorities and reply format. For combined assignments label each finding by axis. In round one Standards reads the standards sources and Spec reads `spec.md`. Every Correctness manifest, including focused and fix checks, lists [Missed findings](references/missed-findings.md) and [Over-fix patterns](references/over-fix-patterns.md) to read before the diff. Answer the script's `standards_question` from the diff and record both in the Standards manifest. Use that answer to route Standards under "delegation".
 
-Give each reviewer only the skills its checks need. Standards owns engineering conventions and UX. Unless `context.md` answers nobody, load "ux" to pick specialists. Tell Standards alone to load "ux" and each applicable specialist by name before reading the diff. Spec and Correctness still trace user impact.
+Give each reviewer only the skills its checks need. Standards owns engineering conventions and UX. Unless `context.md` answers nobody, load "ux" to pick specialists for the scope being reviewed. Tell Standards alone to load "ux" and each applicable specialist by name before reading the diff. Spec and Correctness still trace user impact.
 
-In every task prompt, including native ones, name the skills and set these limits before the manifest path. Review only your axis. Trace callers beyond the packet as needed. Never edit files or Git state, recapture scope, run this skill or start agents. Skip failures `context.md` rules out. Report evidence that contradicts it.
+In every task prompt, including native ones, name the skills and set these limits before the manifest path. Review only your assigned checks. Trace callers beyond the packet as needed. Never edit files or Git state, recapture scope, run this skill or start agents. Skip failures `context.md` rules out. Report evidence that contradicts it.
+
+Use these instructions in round one. For later rounds use [Check a batch of fixes](references/fix-rounds.md#check-a-batch-of-fixes).
 
 - **Standards.** Compare the whole solution with the simplest way existing code could meet the request. For a simplification, name the code to remove and how real callers keep the required behaviour and safeguards. Report each breach or smell with its source, quoted hunk and concrete cost. Separate rules from judgement calls. For a test gap, name the regression that could escape and check adjacent coverage. Repository rules come first. Skip what tooling enforces.
 - **Spec.** Report missing or partial requirements, unrequested behaviour or scope creep, and requirements whose implementation looks wrong. Quote the spec line for each.
@@ -72,13 +74,13 @@ A reviewer with nothing to report replies `VERDICT: CLEAN`. When a reply lists f
 
 ### Gather verification evidence
 
-After round one, route every Correctness candidate anyone marked `P0` or `P1` by its full set of reporters. Include even those you confirmed, would reject or would rate lower, but skip one that two different models reported and you reproduced by running it. Send the original claims and priorities without your verdict, grouped into one `delegate_task` per verifier with `role: "review"` and explicit high effort per "delegation".
+After round one, check each Correctness candidate anyone marked `P0` or `P1` against step 3. Get independent verification only when the trigger, harm or need to block remains uncertain or disputed. Skip a separate verifier for an undisputed reproduction with a real caller and clear impact. A constructed input alone leaves reachability open.
 
-Ask each verifier to reproduce or refute its candidates against the checkout with read-only commands, and to report its evidence and verdict, whether real inputs or only constructed ones trigger it, who can trigger it and how often, whether the harm is silent or lasting, and the cheapest fix with what it adds. Gather the same evidence yourself when no eligible verifier can run.
+Use all reporters when routing through "delegation". Group claims and original priorities by verifier, without your verdict. Ask each to reproduce or refute them read-only, identify real triggers and lasting harm, and give the cheapest fix. If no verifier can run, gather the evidence yourself and report the gap.
 
 ## 3. Verify and report
 
-Verify every candidate yourself, including those an independent verifier confirmed or refuted.
+Verify every candidate yourself. Reuse evidence already checked against this revision, including from the previous step.
 
 1. Re-open the cited hunk and its surrounding context.
 2. Read the cited rule or spec line from its source. A requirement to keep behaviour identical covers only the inputs this system receives.
@@ -106,7 +108,7 @@ Every other verified finding is actionable, apart from a Spec finding left for t
 
 Use Contrarian in "delegation" to challenge rejected findings that would be `P0` or `P1` if real and accepted risks involving security, data loss or corruption. For each fix that adds logic, ask whether it is necessary, how to simplify it and whether one change could replace several fixes. Skip duplicates and plainly refuted claims.
 
-Make one final pass over the whole scope yourself for high-risk correctness or security issues the reviewers missed.
+Before finishing, check the whole scope yourself once for high-risk correctness or security issues the reviewers missed.
 
 Write actionable findings and Spec decisions in your own words under `## Standards`, `## Spec`, and `## Correctness`, and accepted risks under `## Accepted risks`. Merge duplicates within an axis. Number the items in the order presented: `F1` for an actionable finding, `Q1` for a Spec decision, `R1` for an accepted risk. A later round keeps an item's ID and continues after the highest number used. Start each item with its ID, its priority when it has one, and every reviewer that reported it, such as `F1 [P1] GPT-6.2-Astra, Claude Fable 5.2`. Use "Primary" for your own final pass.
 

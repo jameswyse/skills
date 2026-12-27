@@ -33,24 +33,14 @@ Copilot was unable to review, such as for a quota limit, means the review failed
 
 ### Codex
 
-Codex reviews automatically only in some organisations. Comment `@codex review` when Codex shows no
-sign 5 minutes after a ready pull request opens or a draft is marked ready. After a fix push, request
-it the same way only when the fixes change risky or sensitive code, such as authentication,
-permissions, payments, stored data, or concurrency, or code in an area that has broken before. When
-a request brings no sign within 5 minutes, report that Codex didn't respond and continue without
-it.
+Never request a Codex review unless the user explicitly asks. Security review can run alone.
+Read the full summary comment because the listing above truncates it. In `codex-review-state`,
+track each entry whose `commit_sha` matches the head, including `security_review` and any
+`code_review`. Wait for each to complete or fail. Report failures, including usage limits.
 
-Codex has started when its summary comment's `codex-review-state` shows `code_review` with the
-commit as `commit_sha`. The state can list other reviews of the commit, such as `security_review`.
-Codex has finished when every review listed for the commit has `status` `completed`, with findings
-as review comments and a `+1` reaction on the pull request when it has none. A `failed` status, such
-as for a usage limit, means that review failed. The listing command above truncates comment bodies,
-so read the whole summary comment by its ID with
-`gh api repos/{owner}/{repo}/issues/comments/<comment-id> --jq .body`. The security review can post
-findings there under "Security findings" instead of inline. When the summary's `security_review`
-names the head commit as `commit_sha`, treat each one as a comment in the loop's step 3, and reply
-to it in one pull request comment that lists each finding with its fixing commit or the reason it
-was rejected or accepted as a risk.
+Check inline comments and the summary's "Security findings" for this head. Handle each finding
+in step 3. Reply to summary findings in one pull request comment listing each fixing commit or
+the reason for rejection or acceptance as a risk.
 
 ### Macroscope
 
@@ -91,7 +81,7 @@ or findings.
 
    Verify and weigh each comment as a lead under the code-review skill's verification step, and
    record each bot's counts in the code-review run report. Update the description's run report to
-   match. Fix the actionable ones, rerun the checks the fixes affect, then commit and push once.
+   match. For authorised fixes follow [Check bot fixes](#check-bot-fixes), then commit and push once.
 
    Handle each thread as [Reply and resolve](#reply-and-resolve) describes. Update the description
    when a fix changes what it says, and add review labels as
@@ -104,7 +94,16 @@ or findings.
    if it changed. Add each reviewing bot to the description's AI models note under Bot review.
    When a review request fails, a started review fails or times out, or the third round still
    needed fixes, report why. When a pushed fix changed behaviour and no bot started on the new head
-   commit, report that the fix had no independent review.
+   commit, say which fixes had no independent review.
+
+## Check bot fixes
+
+Batch actionable fixes. Check the delta yourself against each reported failure, trace affected
+callers and rerun the relevant tests before pushing. If a fix introduces a distinct serious risk
+or leaves a `P0` or `P1` in doubt, send just those fixes to one reviewer under
+[Check a batch of fixes](../../code-review/references/fix-rounds.md#check-a-batch-of-fixes).
+Use the bot findings, diff since the reviewed head and test results. No new round one for bot
+fixes. Review unrelated changes separately under the global rule.
 
 ## Reply and resolve
 

@@ -10,66 +10,46 @@ runs once. When another agent makes the fixes, give it this rule in place of any
 earlier brief requires, and give it each finding's chosen response. Keep going while a Spec decision
 waits for the user.
 
-After every round of fixes, including the last, read the whole diff. How would you solve the
-original task if you had known about all the verified failures from the start? Cut unnecessary
-code and replace layers of fixes with one change at the source where possible. Preserve the
-required behaviour and safeguards. Rerun the affected checks before another round or handover.
+Check the fixes together. Could one change at the source resolve several findings? Cut unnecessary
+layers, preserve safeguards and rerun affected checks before another round or handover.
 
 ## Decide whether another round runs
 
-Decide per fix before choosing the round or its axes. Leave these fixes out of both decisions
-and out of the reviewers' assignments, even when another fix needs review:
+Leave isolated `P3` fixes out. Also exclude a test-only correction when you saw the same behaviour
+fail then pass with no weaker assertions or coverage. Record both results. A test that used to
+pass without checking the behaviour still needs review.
 
-- An isolated `P3` fix, such as wording that changes no behaviour or requirement.
-- A test-only correction when you reproduced the failure, saw the corrected test pass and
-  confirmed it still exercises the same behaviour with no weaker assertions or coverage.
-  Record the failing and passing results. A test that used to pass without checking the
-  behaviour needs the usual review.
+- After a full review, check fixes above `P3` in round two. After a light review, check `P0` and
+  `P1` fixes. Include dependent fixes. If a fix introduces a full-review risk, include it at
+  either depth. Keep the original priorities and include a fix when unsure.
+- Run round three only to check fixes for unresolved or new `P0` or `P1` findings from round two.
+  Stop after three rounds. Verify any remaining fixes yourself.
 
-Keep the usual review when a fix affects production behaviour, security, privacy, data integrity
-or concurrency, when the fixes depend on each other or when unsure. Keep the original priorities.
-If no fixes remain to review, go to End the review after the affected checks and final verification.
+Report each fix above `P3` that lacked independent review and why, even after a single round.
 
-Apply these thresholds to the remaining fixes. Count at most three rounds even when the scope grows.
+Never accept a finding just to end the loop. If a finding you rejected twice comes back, report
+both sides as a numbered `Q` decision under its axis.
 
-- Round two runs after a full review for any fix above `P3`, or after a light review for a
-  `P0` or `P1` fix.
-- Round three runs for a `P0` or `P1` fix from round two. Run only the Spec and Correctness
-  reviewers. The Correctness reviewer also checks that the fix for each Standards `P0` or `P1`
-  resolves it.
-- When a fix from round three changes production logic, send that fix alone to the Correctness
-  reviewer once, as Run a later round describes. This check isn't a fourth round, and nothing
-  follows it. Weigh and fix what it finds, and report that fix as having no independent review. Put
-  "Check" in its row's Round column.
+## Check a batch of fixes
 
-Narrow each triggered round to the axes affected by the fixes.
-Include the axis of each fix above `P3` and any other axis whose earlier conclusion
-the fix could change. Keep Correctness for changes to security or data integrity. In round three
-use Correctness for Standards fixes and still omit the Standards reviewer. Keep an axis when
-unsure. Report which axes you skipped and why.
+Run `review_scope.py --packet <packet>` to refresh `scope.diff` and capture the changes since
+the last round in `fixes.diff`. For a late fix after the packet is gone, use the diff from
+the last reviewed revision and the saved report in a fresh packet. Keep unrelated changes out
+of the batch.
 
-Report each fix above `P3` that had no independent review and why, even when the review
-stopped after one round.
+Give one reviewer the batch across axes under "delegation" and step 2. In one manifest include
+the finding IDs, failures, affected callers, fix diff, regression checks and results. Supply
+only relevant requirements, rules and prior decisions. Judge `standards_question` on the fixes.
+Include Correctness for behaviour changes. Name only the skills these checks need.
 
-Never accept a finding just to end the loop. When you have rejected a finding twice and it is raised
-again, stop arguing it and report both sides as a decision for the user, numbered as a `Q` item
-under its axis.
+Ask whether each fix resolves its finding, preserves safeguards and could be simpler. Follow
+affected callers as needed. Read the wider diff only to resolve a specific question. Report an
+unresolved finding by ID and any new `P0` or `P1` caused or exposed by the fixes, labelled by
+axis, with the step 2 verdict. Reopen a rejected finding or accepted risk only on new evidence.
 
-## Run a later round
-
-Run `review_scope.py --packet <packet>`. It refreshes `scope.diff` and writes `fixes.diff` with only
-the changes since the previous round. Apply the Code review assignments in "delegation" to the
-fixes, including the Standards choice for Astra's work. Give each reviewer `fixes.diff`, the
-full `scope.diff` and `context.md` for context, and the earlier findings with their outcomes: fixed,
-accepted as a risk, or rejected with a reason.
-
-A later round confirms the fixes. Name the finding IDs assigned to each reviewer.
-Ask each reviewer to check that each assigned fix resolves its finding and breaks nothing,
-to report anything else inside or outside `fixes.diff` only when it would be `P0` or `P1`,
-and to raise an accepted risk or
-rejected finding again only with new evidence. Ask Standards what could be removed or combined
-while still resolving each finding. Later rounds skip the verifier and the contrarian, so verify
-and weigh the findings yourself as step 3 describes.
+Add a specialist only for a distinct serious failure the batch reviewer cannot settle. Name the
+trigger and decisive check. Skip the verifier and contrarian in later rounds. Verify and weigh
+the findings yourself under step 3.
 
 ## When a fix draws findings of its own
 
@@ -89,5 +69,5 @@ When fixes followed the last round, run `review_scope.py --packet <packet>` once
 `lines` in its output is the size of the change as it now stands. The run report sets it beside
 `round_one_lines`, the size when the review started.
 
-A separate change later in the task, which the global rule says needs its own review, starts a new
-review at round one. Delete the packet directory when the review ends.
+For bot fixes follow [Check bot fixes](../../open-pr/references/bot-review.md#check-bot-fixes). A separate change
+later in the task starts at round one. Delete the packet directory when the review ends.
