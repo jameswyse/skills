@@ -51,7 +51,7 @@ This repository's `code-review` replaces Claude Code's bundled `/code-review`. U
 | `scripts/sync-skills`                 | Links every skill and the global instructions into `~/.agents`, `~/.claude` and the Codex homes, so edits apply straight away. |
 | `scripts/validate-skills [skill ...]` | Checks each skill's frontmatter against the Agent Skills specification and Claude Code's extensions, and its `SKILL.md` size.  |
 | `scripts/test-skills`                 | Runs the repository's tooling tests.                                                                                           |
-| `scripts/eval-skills [skill ...]`     | Compares model responses with no skill text, the committed text and the working tree's text, and reports regressions.          |
+| `scripts/eval-skills [skill ...]`     | Disabled by default. Compares model responses only on explicit request.                                                        |
 | `scripts/setup-external-skills`       | Installs and updates the skills in `external-skills.json`, and removes ones it no longer lists.                                |
 | `scripts/update-fleet-skills`         | Rolls the pushed commit out to my machines.                                                                                    |
 
