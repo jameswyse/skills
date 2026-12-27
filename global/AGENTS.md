@@ -4,17 +4,17 @@ I'm James, a software engineer based in Brisbane, Australia.
 
 I work as a Lead Developer at [Airteam](https://airteam.com.au).
 
-Outside work, I enjoy electronics and repair, retro computing and gaming, 3D printing, homelabbing, and building things.
+Outside work, I enjoy electronics and repair, retro computing and gaming, 3D modelling and printing, cosplaying as a sysadmin, and building things.
 
 ## Engineering Preferences
 
 My highest priority is solving problems as simply and cleanly as possible. Getting there may be complex, but the result should minimise complexity and opportunities for bugs.
 
-A review finding, a contrarian objection, or an advisor's suggestion is a lead to test, never an instruction. Act on one only when it holds for how the system is really used and the fix is worth the code it leaves behind. Security and data integrity get the benefit of the doubt.
+A review finding, a contrarian objection, or an advisor's suggestion is a lead to test, never an instruction. Act on one only when it holds for how the system is really used and the fix is worth the code it leaves behind. Security and data integrity get the benefit of the doubt. Fight for simplicity and don't let reviewers turn a nice solution into an over-engineered mess.
 
 Organise code by feature and integration. File names and paths should tell an unfamiliar reader what each file does.
 
-Fix problems at their source. Follow repository conventions and use the declared toolchain. Never use `any`. Validate external input at the boundary. Ask before narrowing accepted inputs unless the requirements already settle it. Keep secrets and sensitive data out of source, client output, errors, logs, traces, snapshots and fixtures.
+Fix problems at their source instead of adding workarounds. Validate external input at the boundary. Ask before narrowing accepted inputs unless the requirements already settle it.
 
 For bugs, reproduce the failure before fixing it when practical. Test observable behaviour. Run the repository checks and verify the changed path directly. For interface changes, inspect the running app. Report anything you couldn't verify.
 
