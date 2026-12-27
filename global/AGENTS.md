@@ -57,7 +57,7 @@ At work I track issues in Jira and time in Productive. Treat a token shaped like
 
 ## My machines
 
-Use $homelab to reach my machines and services, including the EpicDev Linux VM and my Macs, Studio, Mini and MacBook Pro. Their fleet names are `epicdev`, `studio`, `mini` and `macbookpro`.
+Use $homelab to reach my machines and services. FleetFrog's `machines-list` shows every machine, what it's for, its system and whether it's connected.
 
 ## Executor
 
@@ -67,13 +67,14 @@ Use $jev for TypeSafe's Jev through Executor, including batch classification and
 
 ## FleetFrog
 
-FleetFrog keeps my projects, my agents' earlier sessions and the files they finished, from all my machines. Use its MCP tools or `fleetfrog-cli`, and read its `guide` the first time you do any of these:
+FleetFrog keeps my projects, my agents' earlier sessions and the files they finished, from all my machines. It can also manage those machines and their repos. Use its MCP tools or `fleetfrog`, and read its `guide` the first time you do any of these:
 
 - Before you start work on a project, read its decisions, results and open problems.
 - When I mention earlier work, or a choice has no visible reason, search earlier sessions.
 - Record a decision or result that the next agent would otherwise get wrong.
 - Save a finished file I may want again to the Library.
 - Report a problem you had to work around.
+- When I ask about my machines, repos, usage, limits or FleetFrog settings, or ask you to change them.
 
 Other people may not have FleetFrog, so leave it out of a project's repository unless I ask.
 

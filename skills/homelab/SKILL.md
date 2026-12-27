@@ -12,10 +12,14 @@ integrations. Follow it instead of personal SSH configuration or memory.
    stop. Do not clone it without authorisation.
 2. Read its `AGENTS.md`. Apply its update rule before relying on the docs, and
    report a blocked update rather than working from stale instructions.
-3. Follow its routing to the host, runbook, or stack reference for the task.
-   Connect to hosts in its fleet configuration only through `scripts/fleet`,
-   including after a session is resumed or handed to another provider. For other
-   hosts, follow that host's notes. Never accept a new or changed host key.
+3. To choose a machine or check that it's online, call FleetFrog's
+   `machines-list`. Its names differ from the SSH names, which are the `Host`
+   entries in `hosts/ssh/config`.
+4. Follow the repository's routing to the host, runbook, or stack reference for
+   the task. Connect to hosts in its fleet configuration only through
+   `scripts/fleet`, including after a session is resumed or handed to another
+   provider. For other hosts, follow that host's notes. Never accept a new or
+   changed host key.
 
 Reading documentation and running read-only commands are within an access
 request. Changes on another machine or service need authorisation for that
