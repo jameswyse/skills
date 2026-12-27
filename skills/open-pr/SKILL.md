@@ -39,7 +39,7 @@ For a request only to label a pull request, run steps 1, 2, and 5, then apply th
 6. **Add visual evidence for interface changes.** Follow [Visual evidence](references/visual-evidence.md) to capture and place screenshots or recordings, or state in the description that no visual evidence is attached.
 7. **Review before creating.** Before creating a pull request, when the global instructions' rule requires "code-review", review the diff, then check the draft against it once.
    - If no review has covered the final diff, use "code-review" against the base branch for the outstanding work. Keep the draft out of its spec, because a draft in the spec goes stale after every fix round.
-   - Check the title, body and label reasons yourself against the final diff. Correct the draft and include the run report. If the code misses a requirement, follow the review's fix instructions for that finding and recheck affected claims before publishing.
+   - Check the title, body and label reasons yourself against the final diff. Correct the draft and update the review table. If the code misses a requirement, follow the review's fix instructions for that finding and recheck affected claims before publishing.
 8. **Publish when authorised.** Every new pull request opens ready for review unless the user asked for a draft. First check the title, body, and attachments for secrets, tokens, and private details. Write the body to a file in the temporary directory, then publish it:
    - For a new pull request, run `gh pr create --base <base> --title <title> --body-file <file>`. Add `--draft` only when the user asked for a draft, and an `--attach` flag for each capture from step 6. If GraphQL is rate-limited and `gh pr create` fails, REST still works: `gh api repos/<owner>/<repo>/pulls -f title=<title> -f head=<branch> -f base=<base> -F body=@<file>`, with `head` as `<fork-owner>:<branch>` from a fork, `-f head_repo=<fork-owner>/<fork-repo>` too when the fork belongs to the base repository's organisation, and `-F draft=true` for a draft. The labels, attachments, and confirmation below use GraphQL, so finish them once the limit resets, publishing the captures with the existing pull request's `gh pr edit` command.
    - For a stack, open its pull requests with `gh stack submit --auto --open` from "gh-stack" instead of `gh pr create`. `--open` marks every pull request in the stack ready for review, including existing drafts. When the user asked for a draft of any pull request in the stack, in this task or an earlier one, omit `--open`, which creates the new pull requests as drafts. Set each title and body with `gh pr edit <url>`. After a submit without `--open`, run `gh pr ready <url>` on each new pull request the user did not ask to keep as a draft.
@@ -73,7 +73,9 @@ Write as one person explaining the change to another. Use plain, specific langua
 
 ## Code reviews
 
-{Review report}
+| Review | Outcome |
+| --- | --- |
+| {Reviewers} | {Result} |
 
 > [!NOTE]
 > 🤖 AI models used
@@ -85,7 +87,7 @@ Write as one person explaining the change to another. Use plain, specific langua
 - **Change outline.** A compact view of the implementation, not narrative paragraphs and not a file-by-file changelog. Build it from the "explain-code" views as GitHub Markdown, which are fenced code blocks, `diff` blocks, and `mermaid` diagrams, and use short bullets for behaviour those views can't show. Introduce each view with a short description. A pull request body cannot hold an HTML file, so skip explain-code's HTML option.
 - **Notes.** One to three bullets for reviewer warnings, migrations, compatibility constraints, deliberate omissions, surprising decisions, or a fact about how the code is used that rules out a failure a reviewer would otherwise raise, such as a single writer or trusted callers. Each bullet must make sense to a contributor reading only the pull request. Write `- None.` when there are none.
 - **Verification.** The checks that confirmed the change, with their results. Leave out checks that did not run. Leave out external or private references, such as links only the author can open, local paths, and the names of models or agents that helped.
-- **Review report.** Summarise the outcome, fixes and remaining risks in a few lines. For a detailed review keep its round table and actionable finding and risk counts. Omit this section without a review. Include it on each stack layer covered. Preserve previous results when updating the description.
+- **Code reviews.** Use only the table. Group initial reviewers in one row, then add a row for any follow-up and one per bot. Use short names and brief outcomes, including fixes, remaining risks or gaps. Keep test results in Verification. Update rows in place, preserving earlier findings. For a detailed review use its round table and actionable finding and risk counts instead. Include the section on each stack layer reviewed. Omit it without a review.
 - **AI models used.** Give each role its own bullet, in the order the work happened, naming every model that did it, including review bots: `- Implementation: <model name and version>`, `- Code review: <model name and version>, <model name and version>`, `- Bot review: Copilot`. When updating a description, keep the models already listed, moving an older single-line note's models into these bullets.
 
 Include the smallest set of outline views that explains this change, ordered so the story is easiest to follow:

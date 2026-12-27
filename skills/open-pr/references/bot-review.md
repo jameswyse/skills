@@ -80,7 +80,7 @@ or findings.
    comment too.
 
    Check each finding against real callers. Fix only confirmed problems worth the change.
-   Record each bot's outcome and remaining risks in the PR review summary. For authorised fixes
+   Update the PR's review table with each bot's outcome and remaining risks. For authorised fixes
    follow [Check bot fixes](#check-bot-fixes), then commit and push once.
 
    Handle each thread as [Reply and resolve](#reply-and-resolve) describes. Update the description
