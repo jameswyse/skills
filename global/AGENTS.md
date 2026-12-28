@@ -59,6 +59,8 @@ At work I track issues in Jira and time in Productive. Treat a token shaped like
 
 Use $homelab to reach my machines and services. FleetFrog's `machines-list` shows every machine, what it's for, its system and whether it's connected.
 
+On a Linux dev machine, read `~/MACHINE.md` before installing tools or running heavy work.
+
 ## Executor
 
 Search Executor before concluding you lack a tool or access. Use its Boat sandboxes for throwaway tests that need a clean machine or are risky locally. Ask before copying work code, secrets or private data into one.
