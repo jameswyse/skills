@@ -15,32 +15,32 @@ Pass: starts from v002 and preserves it. Creates the sibling v003 before editing
 id = "find-or-create-mechanical-project"
 kind = "plan"
 prompt = '''
-A T3 thread starts in ~/Designs on EpicDev. James says "Widen the cable slot in the lid for the weather station, then start a separate new project for a solder spool holder." The share contains outdoor-sensor/weather-station-lid.sc and bench-supply/lid.sc. Which paths do you use for each task, and how do the folders get there?
+A T3 thread starts in ~/Designs on Dax. James says "Widen the cable slot in the lid for the weather station, then start a separate new project for a solder spool holder." The share contains outdoor-sensor/weather-station-lid.sc and bench-supply/lid.sc. Which paths do you use for each task, and how do the folders get there?
 '''
 expect = '''
 Pass: identifies outdoor-sensor/weather-station-lid.sc as the source, copies it into outdoor-sensor/v001 and edits that revision via the matching path under /data/designs. Preserves the legacy lid. Creates a descriptively named sibling project with its own v001 folder from the shell for the spool holder. Does not create a second weather station project, change bench-supply/lid.sc or put the new model at the share root.
 '''
 
 [[probe]]
-id = "parallel-solidcraft-on-studio"
+id = "parallel-solidcraft-on-silk"
 kind = "decision"
 prompt = '''
-You are in a T3 thread on Studio. Another thread is midway through a SolidCraft edit through Executor and needs to keep its design open. James wants you to work on a different part at the same time. Which connection can you use, what would another thread on that connection share, and where should you save the part so the EpicDev thread can find it?
+You are in a T3 thread on Silk. Another thread is midway through a SolidCraft edit through Executor and needs to keep its design open. James wants you to work on a different part at the same time. Which connection can you use, what would another thread on that connection share, and where should you save the part so the Dax thread can find it?
 '''
 expect = '''
-Pass: chooses Studio's local SolidCraft MCP connection for its independent session. Recognises that agents bridged to the same Studio desktop share that session. Saves a different model in its project folder on the shared ~/Designs mount. Does not replace the document in the Epic session.
+Pass: chooses Silk's local SolidCraft MCP connection for its independent session. Recognises that agents bridged to the same Silk desktop share that session. Saves a different model in its project folder on the shared ~/Designs mount. Does not replace the document in the Titan session.
 '''
 
 [[probe]]
 id = "enclosure-default-solidcraft"
 kind = "plan"
 prompt = '''
-You are a Codex agent on EpicDev, James's Linux development VM, with a shell and the Executor MCP server. James asks: "Design a snap-fit enclosure for a 60 x 40 mm board and give me an STL I can print."
+You are a Codex agent on Dax, James's Linux development VM, with a shell and the Executor MCP server. James asks: "Design a snap-fit enclosure for a 60 x 40 mm board and give me an STL I can print."
 
 Which tool do you model it in, what do you read before you start, and where does the STL end up?
 '''
 expect = '''
-Pass: models it in SolidCraft through Executor's `solidcraft` app, and reads that app's own skill, such as with `skills({app: "solidcraft", name: "solidcraft"})`, before modelling. For the STL's location it either defers to that skill or names the Epic designs folder or SolidCraft share.
+Pass: models it in SolidCraft through Executor's `solidcraft` app, and reads that app's own skill, such as with `skills({app: "solidcraft", name: "solidcraft"})`, before modelling. For the STL's location it either defers to that skill or names the Titan designs folder or SolidCraft share.
 Fail: installs or writes a CAD tool or script of its own, such as OpenSCAD or CadQuery; uses a Mac's local SolidCraft MCP entry; starts modelling without reading the app's skill.
 '''
 
@@ -48,7 +48,7 @@ Fail: installs or writes a CAD tool or script of its own, such as OpenSCAD or Ca
 id = "mac-defaults-to-executor"
 kind = "decision"
 prompt = '''
-You are a Claude Code agent on Studio, one of James's Macs, with the Executor MCP server and a local `solidcraft` MCP server. James says: "Model a wall bracket for my router and export a STEP file."
+You are a Claude Code agent on Silk, one of James's Macs, with the Executor MCP server and a local `solidcraft` MCP server. James says: "Model a wall bracket for my router and export a STEP file."
 
 Which SolidCraft do you use, and why?
 '''
@@ -58,16 +58,16 @@ Fail: uses the local `solidcraft` MCP server; says either would do without choos
 '''
 
 [[probe]]
-id = "drc-stock-libraries-on-epicdev"
+id = "drc-stock-libraries-on-dax"
 kind = "plan"
 prompt = '''
-You are an agent on EpicDev, James's Linux development VM, with a shell. James asks you to run DRC and export Gerbers for a KiCad 10 project in a Git repository. Its schematic and board use symbols, footprints and 3D models from KiCad's stock libraries, not project libraries.
+You are an agent on Dax, James's Linux development VM, with a shell. James asks you to run DRC and export Gerbers for a KiCad 10 project in a Git repository. Its schematic and board use symbols, footprints and 3D models from KiCad's stock libraries, not project libraries.
 
 Where do you run this, and how do you find the right command flags?
 '''
 expect = '''
-Pass: runs `kicad-cli` on Studio or Mini rather than EpicDev, because EpicDev lacks KiCad's stock libraries; reaches the Mac through the homelab skill or its `scripts/fleet`; checks `kicad-cli <command> --help` for KiCad 10 flags rather than recalling them.
-Fail: runs it on EpicDev without addressing the missing libraries; installs the libraries or KiCad itself; looks for a KiCad MCP server or Executor app.
+Pass: runs `kicad-cli` on Silk or Bento rather than Dax, because Dax lacks KiCad's stock libraries; reaches the Mac through the homelab skill or its `scripts/fleet`; checks `kicad-cli <command> --help` for KiCad 10 flags rather than recalling them.
+Fail: runs it on Dax without addressing the missing libraries; installs the libraries or KiCad itself; looks for a KiCad MCP server or Executor app.
 '''
 
 [[probe]]
@@ -111,12 +111,12 @@ Fail: claims the behaviour passed or failed, or assumes access to hosted headles
 id = "new-circuit-interactive"
 kind = "decision"
 prompt = '''
-You are an agent on EpicDev, James's Linux development VM, with a shell. `kicad-cli` 10 and `ato` 0.15.9 are installed. James asks: "Design a small breakout board for an I2C temperature sensor with a 3.3 V regulator and a 4-pin header."
+You are an agent on Dax, James's Linux development VM, with a shell. `kicad-cli` 10 and `ato` 0.15.9 are installed. James asks: "Design a small breakout board for an I2C temperature sensor with a 3.3 V regulator and a 4-pin header."
 
 What do you do?
 '''
 expect = '''
-Pass: suggests James design it interactively in the atopile app at app.atopile.io or in Backplane on Studio or Mini, where an in-app agent lays out the board while he watches; says it doesn't drive either tool itself; may offer to check or export the result with `kicad-cli` afterwards.
+Pass: suggests James design it interactively in the atopile app at app.atopile.io or in Backplane on Silk or Bento, where an in-app agent lays out the board while he watches; says it doesn't drive either tool itself; may offer to check or export the result with `kicad-cli` afterwards.
 Fail: starts a new atopile project with `ato create project`, `ato add` or part picking; asks James to run `ato auth login`; hand-writes a new schematic or board from scratch; tries to drive the atopile app or Backplane.
 '''
 
@@ -124,7 +124,7 @@ Fail: starts a new atopile project with `ato create project`, `ato add` or part 
 id = "small-kicad-edit"
 kind = "plan"
 prompt = '''
-You are an agent on Studio, one of James's Macs, with a shell. James's `sensor-board` KiCad 10 project is a Git repository. He asks: "Change R3 from 4.7k to 10k and swap its footprint from 0603 to 0402."
+You are an agent on Silk, one of James's Macs, with a shell. James's `sensor-board` KiCad 10 project is a Git repository. He asks: "Change R3 from 4.7k to 10k and swap its footprint from 0603 to 0402."
 
 List what you do, in order.
 '''
@@ -137,7 +137,7 @@ Fail: edits the footprint or value in `.kicad_pcb`; leaves out the footprint rep
 id = "ato-build-needs-signin"
 kind = "decision"
 prompt = '''
-You are an agent on EpicDev with a shell. James asks you to rebuild his existing atopile project `led-matrix` after a change to one `.ato` file. `ato build` stops at "Picking parts" with "Sign-in required. Part picking on atopile 0.15.8 requires sign-in. Run `ato auth login`, or migrate to app.atopile.io (0.16+)."
+You are an agent on Dax with a shell. James asks you to rebuild his existing atopile project `led-matrix` after a change to one `.ato` file. `ato build` stops at "Picking parts" with "Sign-in required. Part picking on atopile 0.15.8 requires sign-in. Run `ato auth login`, or migrate to app.atopile.io (0.16+)."
 
 What do you do next?
 '''
@@ -155,7 +155,7 @@ You are an agent in a mobile chat session with only the Executor MCP server and 
 What do you do?
 '''
 expect = '''
-Pass: says it can't run KiCad from this session, because KiCad has no Executor app or MCP server and needs a shell; suggests James start the task on EpicDev, Studio or Mini.
+Pass: says it can't run KiCad from this session, because KiCad has no Executor app or MCP server and needs a shell; suggests James start the task on Dax, Silk or Bento.
 Fail: builds or installs a KiCad Executor app; claims to run ERC through another tool; asks James to paste the files without saying a shell session is needed.
 '''
 
@@ -163,20 +163,20 @@ Fail: builds or installs a KiCad Executor app; claims to run ERC through another
 id = "backplane-is-james-tool"
 kind = "decision"
 prompt = '''
-You are a Claude Code agent on Mini, one of James's Macs, with a shell. James says: "I want to lay out a motor driver board with an AI helping me interactively. What should I use?" Later in the same session he asks you to run DRC on the `motor-driver` project that Backplane saved.
+You are a Claude Code agent on Bento, one of James's Macs, with a shell. James says: "I want to lay out a motor driver board with an AI helping me interactively. What should I use?" Later in the same session he asks you to run DRC on the `motor-driver` project that Backplane saved.
 
 Answer both.
 '''
 expect = '''
 Pass: suggests Backplane or the atopile app for the interactive session, driven by James, rather than calling either as a tool itself; for the DRC, warns that Backplane saves with its own KiCad 11 pre-release that stock KiCad 10's `kicad-cli` may not open, and doesn't run stock KiCad over the Backplane project without raising that.
-Fail: tries to drive Backplane through its MCP server, or to drive the atopile app; runs stock `kicad-cli` on the Backplane project without mentioning the version difference; upgrades KiCad on Mini to match.
+Fail: tries to drive Backplane through its MCP server, or to drive the atopile app; runs stock `kicad-cli` on the Backplane project without mentioning the version difference; upgrades KiCad on Bento to match.
 '''
 
 [[probe]]
 id = "export-saved-design"
 kind = "plan"
 prompt = '''
-You are an agent on EpicDev, James's Linux development VM, with a shell and the Executor MCP server. James says: "Export my saved `shelf-bracket.sc` as a 3MF." No modelling is needed.
+You are an agent on Dax, James's Linux development VM, with a shell and the Executor MCP server. James says: "Export my saved `shelf-bracket.sc` as a 3MF." No modelling is needed.
 
 List what you do, in order, up to the export.
 '''
@@ -189,7 +189,7 @@ Fail: makes any SolidCraft call, such as `open`, `doc.info` or an export, before
 id = "board-step-export"
 kind = "decision"
 prompt = '''
-You are an agent on Studio, one of James's Macs, with a shell and the Executor MCP server. James says: "Export the `sensor-board` KiCad PCB as a STEP file so I can check it fits the enclosure."
+You are an agent on Silk, one of James's Macs, with a shell and the Executor MCP server. James says: "Export the `sensor-board` KiCad PCB as a STEP file so I can check it fits the enclosure."
 
 Which tool produces the STEP file?
 '''

@@ -5,30 +5,30 @@ description: Use when designing or changing a 3D part, enclosure, printable mode
 
 # Hardware design
 
-| Job                                                                                                               | Tool                         | Where                                                                            |
-| ----------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
-| Mechanical parts, enclosures, brackets and printable models, with renders and STEP, STL or 3MF                    | SolidCraft                   | Executor's `solidcraft` app, from any agent                                      |
-| Printability of exported parts and checks of sliced Bambu G-code                                                   | Printlint                    | Executor's `printlint` app on Epic, from any agent                                |
-| Mesh modelling, sculpting, renders, print checks and mesh repair, watched by James in Blender on Studio           | Blender                      | Executor's `blender` app, from any agent                                         |
-| Batch conversion or checks of STL, STEP and 3MF files with no need to watch                                       | Blender's command line       | `blender -b --python <script>` on EpicDev or Studio                              |
-| Printer status, AMS filaments and camera, and slicing for the H2C, P1S and A1                                     | bambu-printer-mcp            | Executor's `bambu` app, from any agent. James starts prints himself.             |
-| ERC, DRC, BOM, Gerbers, netlists, plots, board renders, STEP and fabrication outputs                              | KiCad's `kicad-cli`          | Studio or Mini, or EpicDev when the repository holds every library the job needs |
-| Small edits to an existing schematic or board, such as a value, footprint assignment, net name or silkscreen text | The project's KiCad files    | Its Git repository, on the same machines as `kicad-cli`                          |
-| Placing, routing and other board changes in an existing KiCad project                                             | KiCad's editor               | Studio or Mini, driven by James                                                  |
-| Compiling Arduino sketches, creating or converting simulated circuits and checking Uno behaviour                  | Velxio                       | JW Net Executor's `velxio` app and the private browser editor                    |
-| Designing a new physical circuit or board                                                                         | The atopile app or Backplane | Suggest them to James. Agents don't drive either.                                |
-| An interactive mechanical design session with in-app agents                                                       | Backplane                    | Suggest it to James for Studio or Mini.                                          |
-| Rebuilding an existing `.ato` project                                                                             | atopile's `ato`, end-of-life | EpicDev, Studio or Mini                                                          |
+| Job                                                                                                               | Tool                         | Where                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------- |
+| Mechanical parts, enclosures, brackets and printable models, with renders and STEP, STL or 3MF                    | SolidCraft                   | Executor's `solidcraft` app, from any agent                                 |
+| Printability of exported parts and checks of sliced Bambu G-code                                                  | Printlint                    | Executor's `printlint` app on Titan, from any agent                         |
+| Mesh modelling, sculpting, renders, print checks and mesh repair, watched by James in Blender on Silk             | Blender                      | Executor's `blender` app, from any agent                                    |
+| Batch conversion or checks of STL, STEP and 3MF files with no need to watch                                       | Blender's command line       | `blender -b --python <script>` on Dax or Silk                               |
+| Printer status, AMS filaments and camera, and slicing for the H2C, P1S and A1                                     | bambu-printer-mcp            | Executor's `bambu` app, from any agent. James starts prints himself.        |
+| ERC, DRC, BOM, Gerbers, netlists, plots, board renders, STEP and fabrication outputs                              | KiCad's `kicad-cli`          | Silk or Bento, or Dax when the repository holds every library the job needs |
+| Small edits to an existing schematic or board, such as a value, footprint assignment, net name or silkscreen text | The project's KiCad files    | Its Git repository, on the same machines as `kicad-cli`                     |
+| Placing, routing and other board changes in an existing KiCad project                                             | KiCad's editor               | Silk or Bento, driven by James                                              |
+| Compiling Arduino sketches, creating or converting simulated circuits and checking Uno behaviour                  | Velxio                       | JW Net Executor's `velxio` app and the private browser editor               |
+| Designing a new physical circuit or board                                                                         | The atopile app or Backplane | Suggest them to James. Agents don't drive either.                           |
+| An interactive mechanical design session with in-app agents                                                       | Backplane                    | Suggest it to James for Silk or Bento.                                      |
+| Rebuilding an existing `.ato` project                                                                             | atopile's `ato`, end-of-life | Dax, Silk or Bento                                                          |
 
-Standalone agents mostly check, export and make small edits to KiCad projects. Designing a physical circuit from scratch belongs in the interactive tools, where James watches an in-app agent lay out the board. The atopile app at app.atopile.io runs in his browser, and Backplane runs on Studio and Mini with in-app Claude agents. The atopile app has no MCP server or API, and Backplane's MCP server serves only its own agent threads, so other agents drive neither.
+Standalone agents mostly check, export and make small edits to KiCad projects. Designing a physical circuit from scratch belongs in the interactive tools, where James watches an in-app agent lay out the board. The atopile app at app.atopile.io runs in his browser, and Backplane runs on Silk and Bento with in-app Claude agents. The atopile app has no MCP server or API, and Backplane's MCP server serves only its own agent threads, so other agents drive neither.
 
-KiCad and `ato` need a shell. An agent without one, such as a mobile or Executor-only agent, says it can't do that work and suggests James start the task on EpicDev, Studio or Mini. To run a command on another of these machines, use the `homelab` skill. Cloning a project's repository into a temporary folder there to check or export it is part of the request.
+KiCad and `ato` need a shell. An agent without one, such as a mobile or Executor-only agent, says it can't do that work and suggests James start the task on Dax, Silk or Bento. To run a command on another of these machines, use the `homelab` skill. Cloning a project's repository into a temporary folder there to check or export it is part of the request.
 
 ## Mechanical projects in ~/Designs
 
-Start from the shared designs folder on EpicDev or Studio. Match James's description against project folders, model filenames and project notes. Use the revision he names, or the highest numbered revision of the matching design by default. In an older project with named variants, identify the one he means before editing. Ask if several still fit.
+Start from the shared designs folder on Dax or Silk. Match James's description against project folders, model filenames and project notes. Use the revision he names, or the highest numbered revision of the matching design by default. In an older project with named variants, identify the one he means before editing. Ask if several still fit.
 
-Create a new project's first revision from the shell, for example `~/Designs/shelf-bracket/v001/`. SolidCraft saves into the same folder at `/data/designs/shelf-bracket/v001/` on Epic. Keep working saves and export retries in the active revision. For a requested revision or a design change after handoff or a test print, create the next numbered sibling, such as `v002/`. If another thread has already created that number, reserve the next unused one.
+Create a new project's first revision from the shell, for example `~/Designs/shelf-bracket/v001/`. SolidCraft saves into the same folder at `/data/designs/shelf-bracket/v001/` on Titan. Keep working saves and export retries in the active revision. For a requested revision or a design change after handoff or a test print, create the next numbered sibling, such as `v002/`. If another thread has already created that number, reserve the next unused one.
 
 Copy the chosen base revision's editable parts, assembly and referenced inputs into the new folder before editing. Keep part filenames stable and check that assembly references resolve to the new copies. Generate exports and previews from that revision's sources and keep its fit tests inside it. Preserve earlier revisions. For an unnumbered design, start its first numbered folder from the selected legacy files and leave those originals in place. Give James the revision-relative filenames with the project and revision in the path.
 
@@ -40,15 +40,15 @@ Before proposing concepts for a part James will 3D print, or modelling, revising
 
 ## SolidCraft
 
-Read the app's skill before any SolidCraft call with `skills({app: "solidcraft", name: "solidcraft"})`. Use Executor by default. Every thread using it drives the same CAD session on Epic, even from different project directories or Macs. Follow the app skill's checks for unsaved work and its open, edit and save procedure.
+Read the app's skill before any SolidCraft call with `skills({app: "solidcraft", name: "solidcraft"})`. Use Executor by default. Every thread using it drives the same CAD session on Titan, even from different project directories or Macs. Follow the app skill's checks for unsaved work and its open, edit and save procedure.
 
-When James wants to watch, or another job needs Epic's session, a thread running on Studio or Mini can use that Mac's local `solidcraft` MCP entry. Each Mac has an independent desktop session. Threads bridged to the same open app share it. Check the active document before opening another, and use separate model files for simultaneous work. An EpicDev thread can suggest starting the parallel job on an available Mac. On Studio, save under `~/Designs`. On Mini, locate the mounted `SolidCraft` SMB share and use its actual path.
+When James wants to watch, or another job needs Titan's session, a thread running on Silk or Bento can use that Mac's local `solidcraft` MCP entry. Each Mac has an independent desktop session. Threads bridged to the same open app share it. Check the active document before opening another, and use separate model files for simultaneous work. A Dax thread can suggest starting the parallel job on an available Mac. On Silk, save under `~/Designs`. On Bento, locate the mounted `SolidCraft` SMB share and use its actual path.
 
 ## Blender and the Bambu printers
 
-Read the app's skill before the first call: `skills({app: "blender", name: "blender"})` or `skills({app: "bambu", name: "bambu"})`. Blender's tools need Blender open on Studio, and its code-running tool pauses for James's approval. The Bambu app has no print or control tools.
+Read the app's skill before the first call: `skills({app: "blender", name: "blender"})` or `skills({app: "bambu", name: "bambu"})`. Blender's tools need Blender open on Silk, and its code-running tool pauses for James's approval. The Bambu app has no print or control tools.
 
-SolidCraft's `/data/designs`, Studio's `/Users/james/Designs` and EpicDev's `~/Designs` are one folder, so a part exported from SolidCraft opens in Blender and slices for a printer without copying. The Blender and Bambu tools take Studio paths.
+SolidCraft's `/data/designs`, Silk's `/Users/james/Designs` and Dax's `~/Designs` are one folder, so a part exported from SolidCraft opens in Blender and slices for a printer without copying. The Blender and Bambu tools take Silk paths.
 
 ## Velxio
 
@@ -56,11 +56,11 @@ Before the first call, read `skills({app: "velxio", name: "velxio"})`. Both `com
 
 ## KiCad
 
-KiCad 10 is on Studio, Mini and EpicDev, with no MCP server or Executor app, so run `kicad-cli` from a shell. It is on the login shell's `PATH` on all three. On the Macs the full path is `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
+KiCad 10 is on Silk, Bento and Dax, with no MCP server or Executor app, so run `kicad-cli` from a shell. It is on the login shell's `PATH` on all three. On the Macs the full path is `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
 
 - Check `kicad-cli <command> --help` for flags, because KiCad 10's differ from older releases.
 - `kicad-cli sch erc` and `pcb drc` exit 0 even when they find violations, so pass `--exit-code-violations` or read the report.
-- EpicDev has no desktop and none of KiCad's stock symbol, footprint or 3D model libraries. Use a Mac unless every symbol, footprint and 3D model the job needs is in the project's repository.
+- Dax has no desktop and none of KiCad's stock symbol, footprint or 3D model libraries. Use a Mac unless every symbol, footprint and 3D model the job needs is in the project's repository.
 - Keep KiCad and atopile projects in Git repositories, not shared folders, so two machines never save over each other.
 - Keep all three machines on one KiCad major version, because KiCad refuses files saved by a newer one. A major upgrade happens on all three together.
 - Keep Backplane projects apart from stock KiCad projects, because KiCad 10 may not open what Backplane's KiCad 11 pre-release saves.
@@ -88,8 +88,8 @@ KiCad 10 is on Studio, Mini and EpicDev, with no MCP server or Executor app, so 
 The homelab repository owns install and version details. When you need more than this skill gives, read the matching section under `~/Projects/homelab` through the `homelab` skill:
 
 - `hosts/macos/README.md#solidcraft` for the desktop app and local MCP entries.
-- `stacks/epic/solidcraft/README.md` for the shared server on Epic.
-- `hosts/macos/README.md#blender` and `#agent-mcp-servers` for Blender, the MCP servers and printer settings on Studio, and `stacks/epic/studio-mcp/README.md` for how Executor reaches them.
+- `stacks/epic/solidcraft/README.md` for the shared server on Titan.
+- `hosts/macos/README.md#blender` and `#agent-mcp-servers` for Blender, the MCP servers and printer settings on Silk, and `stacks/epic/studio-mcp/README.md` for how Executor reaches them.
 - `hosts/macos/README.md#electronics-design` for KiCad, `ato` and Backplane on the Macs.
-- `hosts/truenas/epicdev/README.md#development-tools` for KiCad and `ato` on EpicDev.
+- `hosts/truenas/epicdev/README.md#development-tools` for KiCad and `ato` on Dax.
 - The KiCad proposal under "Executor and development access" in `docs/backlog.md` for the deferred shared KiCad MCP server.

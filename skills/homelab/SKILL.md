@@ -13,8 +13,8 @@ integrations. Follow it instead of personal SSH configuration or memory.
 2. Read its `AGENTS.md`. Apply its update rule before relying on the docs, and
    report a blocked update rather than working from stale instructions.
 3. To choose a machine or check that it's online, call FleetFrog's
-   `machines-list`. Its names differ from the SSH names, which are the `Host`
-   entries in `hosts/ssh/config`.
+   `machines-list`. Most machines also have an older name, such as Epic for Titan,
+   which `docs/inventory.md` lists under Machine names. `scripts/fleet` accepts both.
 4. Follow the repository's routing to the host, runbook, or stack reference for
    the task. Connect to hosts in its fleet configuration only through
    `scripts/fleet`, including after a session is resumed or handed to another

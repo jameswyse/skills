@@ -57,7 +57,7 @@ At work I track issues in Jira and time in Productive. Treat a token shaped like
 
 ## My machines
 
-Use $homelab to reach my machines and services. FleetFrog's `machines-list` shows every machine, what it's for, its system and whether it's connected.
+Use $homelab to reach my machines and services. FleetFrog's `machines-list` shows every machine, what it's for, its system and whether it's connected. The older names still work: Titan was Epic, Dax was EpicDev, Silk was Studio, Bento was Mini, Voyager was MacBook Pro, Garak is pve-2, Bashir is pve-3, Rom is ns1 and Nog is ns2.
 
 On a Linux dev machine, read `~/MACHINE.md` before installing tools or running heavy work.
 
@@ -84,7 +84,7 @@ Other people may not have FleetFrog, so leave it out of a project's repository u
 
 I use T3 Code across my LAN. Bind dev servers to a reachable interface and use the host's LAN name or IP in links.
 
-Run Mac-specific work and Codex computer use on a Mac. On Linux, ask me to start that work on Studio. Computer use drives my real desktop, so stay within scope.
+Run Mac-specific work and Codex computer use on a Mac. On Linux, ask me to start that work on Silk. Computer use drives my real desktop, so stay within scope.
 
 Use Grok on Cursor only for the contrarian checks the skills ask for.
 

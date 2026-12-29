@@ -14,7 +14,7 @@ from pathlib import Path
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
-FLEET = ("epicdev", "studio", "mini", "macbookpro")
+FLEET = ("dax", "silk", "bento", "voyager")
 REMOTE_CHECKOUT_UNDER_HOME = "Projects/skills"
 HOMELAB = Path(
     os.environ.get("HOMELAB_DIR", str(Path.home() / "Projects" / "homelab"))
