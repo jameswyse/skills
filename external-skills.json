@@ -31,6 +31,9 @@
   "pingdotgg/t3code": [
     "t3-workflows"
   ],
+  "rileycx/better-microcopy": [
+    "better-microcopy"
+  ],
   "vercel-labs/ui": [
     "ui-sdk"
   ]

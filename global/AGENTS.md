@@ -116,7 +116,7 @@ Use $writing for editorial work and posts on my behalf. Use $explain-code for wa
 - For routine implementation, use the guidance above. Load $engineering only on explicit request from me or a skill. Use $effect for Effect v4, including Alchemy stacks.
 
 - Run $code-review on my code and yours before pushing, merging, opening a PR or reporting completion. Skip another author's PR I'm asking you to merge, a change I explicitly exempt, or changes that can't plausibly break anything, such as copy, formatting, verified renames and test-only corrections you saw fail then pass while checking the same behaviour. Review even one-line changes to logic, types, configuration, queries and dependencies. When unsure, review. For fixes, follow the workflow that found the issue and stop when it says to. Review other new work separately. Subagents and delegated tasks leave review to the parent. Threads that own issues run their own.
-- Use $ux for interface design and implementation, interaction, accessibility, motion and user-facing copy, including messages from a backend. During reviews, load only the skills needed for your assigned checks.
+- Use $ux for interface design and implementation, interaction, accessibility, motion and user-facing copy, including messages from a backend. Also load $better-microcopy before you write, change or review any interface copy, even a single label or error, and when you build UI that adds copy. During reviews, load only the skills needed for your assigned checks.
 
 - Use $open-pr to create a pull request, write or update its title, description or labels, watch it or merge it once a condition holds. Open new pull requests ready for review unless I ask for a draft.
 

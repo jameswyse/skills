@@ -22,9 +22,9 @@ Explain trade-offs from the perspective of the person completing the task. Put t
 
 ## Interface copy
 
-For routine labels, hints, errors and messages, use these rules directly. Match nearby terms, case and voice. Name the action on buttons and the destination on links. Say what went wrong and what the person can do next. Check the wording against what the product does.
+Load `better-microcopy` before drafting, changing or reviewing any interface copy, even one label, hint, error or message, and when building UI that adds copy. Name it in briefs for that work. Match nearby terms, case and voice. Name the action on buttons and the destination on links. Say what went wrong and what the person can do next. Check the wording against what the product does.
 
-Load `better-writing` before drafting or reviewing a whole flow, longer copy, a terminology change across screens, or wording that affects money, consent, access or data loss. Include it in briefs only for those checks.
+Also load `better-writing` before drafting or reviewing a whole flow, longer copy, a terminology change across screens, or wording that affects money, consent, access or data loss. Include it in briefs only for those checks.
 
 ## Avoid generated-page defaults
 
