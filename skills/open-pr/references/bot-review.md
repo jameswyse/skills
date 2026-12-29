@@ -79,7 +79,9 @@ or findings.
    Treat a concern raised only in a review body, such as Copilot's "Needs a closer look", as a
    comment too.
 
-   Check each finding against real callers. Fix only confirmed problems worth the change.
+   Check each finding against real callers. Try to reproduce credible security and data loss
+   risks safely, regardless of the bot's rating or how rarely they occur. Address those risks.
+   For other findings, fix only confirmed problems worth the change.
    Update the PR's review table with each bot's outcome and remaining risks. For authorised fixes
    follow [Check bot fixes](#check-bot-fixes), then commit and push once.
 

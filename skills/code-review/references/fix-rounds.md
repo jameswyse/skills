@@ -33,7 +33,9 @@ both sides as a numbered `Q` decision under its axis.
 ## Check a batch of fixes
 
 Run `review_scope.py --packet <packet>` to refresh `scope.diff` and capture the changes since
-the last round in `fixes.diff`. For a late fix after the packet is gone, use the diff from
+round one in `fixes.diff`. For round three, add `--reviewed-tree <tree>` using the `tree` ID
+reviewed in round two. Refreshing alone keeps the same baseline.
+For a late fix after the packet is gone, use the diff from
 the last reviewed revision and the saved report in a fresh packet. Keep unrelated changes out
 of the batch.
 

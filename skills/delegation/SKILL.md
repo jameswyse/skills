@@ -29,7 +29,7 @@ Read [Flash](references/flash.md) before deciding what to give Flash. It covers 
 
 ### Code review
 
-For "code-review", take the requested number of reviewers in order. From Claude use Astra, Opus, then Sol. Otherwise use Opus, Astra, then Sol. Honour named reviewers. Send each a separate `review` task at high effort. Keep the same brief across models. If a reviewer can't run, report the gap and follow Fall back without duplicating a reviewer. For detailed reviews, including "review-pr", use [Detailed review assignments](../code-review/references/reviewers.md).
+For "code-review", take the requested number of reviewers in order. From Claude use Astra, Opus, then Sol. Otherwise use Opus, Astra, then Sol. Honour named reviewers. Send each a separate `review` task at high effort with the brief for their role. If a reviewer can't run, report the gap and follow Fall back without duplicating a reviewer. For detailed reviews, including "review-pr", use [Detailed review assignments](../code-review/references/reviewers.md).
 
 ### Providers and options
 

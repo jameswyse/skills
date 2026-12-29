@@ -136,6 +136,82 @@ class ReviewScopeTest(unittest.TestCase):
         self.assertEqual(second["round"], 2)
         self.assertEqual(second["from"], first["from"])
 
+    def test_refresh_keeps_all_fixes_until_their_review(self) -> None:
+        self.write("kept.txt", "initial change\n")
+        first = self.scope()
+        packet = ("--packet", str(first["packet"]))
+        self.write("fix.txt", "first fix\n")
+        self.scope(*packet)
+        self.commit("commit the first fix")
+        self.write("extra.txt", "second fix\n")
+
+        refreshed = self.scope(*packet)
+        fixes = Path(refreshed["fixes_diff"]).read_text()
+        self.assertIn("+first fix", fixes)
+        self.assertIn("+second fix", fixes)
+        self.assertNotIn("initial change", fixes)
+        self.assertEqual(refreshed["round"], 2)
+        repeated = self.scope(*packet)
+        self.assertEqual(Path(repeated["fixes_diff"]).read_text(), fixes)
+
+    def test_next_round_starts_at_the_reviewed_snapshot_even_with_uncommitted_fixes(self) -> None:
+        first = self.scope("--base", "HEAD")
+        packet = ("--packet", str(first["packet"]))
+        self.write("fix.txt", "first fix\n")
+        reviewed = self.scope(*packet)
+        self.write("extra.txt", "later fix\n")
+        self.scope(*packet)
+
+        advance = (*packet, "--reviewed-tree", str(reviewed["tree"]))
+        third = self.scope(*advance)
+        self.assertEqual(third["round"], 3)
+        self.assertEqual(self.scope(*advance)["round"], 3)
+        refreshed = self.scope(*packet)
+        fixes = Path(refreshed["fixes_diff"]).read_text()
+        self.assertIn("+later fix", fixes)
+        self.assertNotIn("first fix", fixes)
+        self.assertIn("+first fix", Path(refreshed["diff"]).read_text())
+        self.assertEqual(refreshed["round"], 3)
+
+    def test_reverting_a_reviewed_fix_survives_an_intervening_refresh(self) -> None:
+        first = self.scope("--base", "HEAD")
+        packet = ("--packet", str(first["packet"]))
+        self.write("kept.txt", "reviewed fix\n")
+        reviewed = self.scope(*packet)
+        self.write("kept.txt", "kept\n")
+        refreshed = self.scope(*packet)
+        self.assertEqual(Path(refreshed["fixes_diff"]).read_bytes(), b"")
+
+        third = self.scope(*packet, "--reviewed-tree", str(reviewed["tree"]))
+
+        self.assertIn("-reviewed fix", Path(third["fixes_diff"]).read_text())
+
+    def test_unknown_reviewed_tree_cannot_replace_the_packet_baseline(self) -> None:
+        first = self.scope("--base", "HEAD")
+        packet = ("--packet", str(first["packet"]))
+        self.write("fix.txt", "first fix\n")
+        self.scope(*packet)
+
+        failed = self.freeze(*packet, "--reviewed-tree", "HEAD")
+
+        self.assertEqual(failed.returncode, 2)
+        self.assertIn("reviewed tree", failed.stderr)
+        self.assertIn("+first fix", Path(self.scope(*packet)["fixes_diff"]).read_text())
+
+    def test_old_packet_without_a_baseline_requires_the_reviewed_snapshot(self) -> None:
+        first = self.scope("--base", "HEAD")
+        packet = ("--packet", str(first["packet"]))
+        self.write("fix.txt", "first fix\n")
+        old = self.scope(*packet)
+        del old["fixes_from"]
+        del old["captured_trees"]
+        Path(old["packet"], "scope.json").write_text(json.dumps(old))
+        self.write("extra.txt", "later fix\n")
+
+        self.assertEqual(self.freeze(*packet).returncode, 2)
+        resumed = self.scope(*packet, "--reviewed-tree", str(old["tree"]))
+        self.assertIn("+later fix", Path(resumed["fixes_diff"]).read_text())
+
     def test_scope_counts_the_lines_the_change_adds_and_removes(self) -> None:
         self.write("kept.txt", "changed\n")
         self.write("new.txt", "one\ntwo\n")

@@ -127,13 +127,30 @@ def line_counts(start: str, end: str, environment: dict[str, str]) -> dict[str, 
     return {"added": added, "removed": removed}
 
 
-def freeze(base: str | None, packet: Path | None) -> dict[str, object]:
+def freeze(base: str | None, packet: Path | None, reviewed_tree: str | None) -> dict[str, object]:
     previous = None
+    round_number = 1
+    captured_trees: list[str] = []
     if packet:
         packet = packet.resolve()
         if not (packet / SCOPE_FILE).is_file():
             raise ScopeError(f"{packet} holds no {SCOPE_FILE}. Run without --packet to start a review.")
         previous = json.loads((packet / SCOPE_FILE).read_text())
+        fixes_from = previous["tree"] if previous["round"] == 1 else previous.get("fixes_from")
+        captured_trees = previous.get("captured_trees", [previous["tree"]])
+        if reviewed_tree is not None and reviewed_tree not in captured_trees:
+            raise ScopeError("The reviewed tree doesn't match this packet. Check the reviewed snapshot.")
+        round_number = max(2, previous["round"])
+        if reviewed_tree is not None and reviewed_tree != fixes_from:
+            fixes_from = reviewed_tree
+            round_number += 1
+        if not fixes_from:
+            raise ScopeError(
+                "Older packet without a fix baseline. If its last snapshot was reviewed, pass"
+                " --reviewed-tree with that tree ID. Otherwise start a new review."
+            )
+    elif reviewed_tree is not None:
+        raise ScopeError("--reviewed-tree requires --packet.")
     os.chdir(git("rev-parse", "--show-toplevel").strip())
     base_ref = previous["base"] if previous else resolve_base(base)
     start = None if previous and base_ref == "HEAD" else merge_base(base_ref, required=previous is None)
@@ -142,6 +159,8 @@ def freeze(base: str | None, packet: Path | None) -> dict[str, object]:
     packet = packet or Path(tempfile.mkdtemp(prefix="code-review-"))
     snapshot_store = packet_object_store(packet)
     tree = snapshot_working_tree(snapshot_store)
+    if tree not in captured_trees:
+        captured_trees.append(tree)
 
     (packet / "scope.diff").write_bytes(git_bytes(*PLAIN_DIFF, start, tree, environment=snapshot_store))
     changed_files = git(*PLAIN_DIFF, "--name-status", start, tree, environment=snapshot_store)
@@ -156,7 +175,8 @@ def freeze(base: str | None, packet: Path | None) -> dict[str, object]:
         "from": start,
         "head": git("rev-parse", "HEAD").strip(),
         "tree": tree,
-        "round": previous["round"] + 1 if previous else 1,
+        "captured_trees": captured_trees,
+        "round": round_number,
         "changed_files": len(changed_files.splitlines()),
         "lines": lines,
         "round_one_lines": previous["round_one_lines"] if previous else lines,
@@ -167,8 +187,9 @@ def freeze(base: str | None, packet: Path | None) -> dict[str, object]:
     }
     if previous:
         (packet / "fixes.diff").write_bytes(
-            git_bytes(*PLAIN_DIFF, previous["tree"], tree, environment=snapshot_store)
+            git_bytes(*PLAIN_DIFF, fixes_from, tree, environment=snapshot_store)
         )
+        scope["fixes_from"] = fixes_from
         scope["fixes_diff"] = str(packet / "fixes.diff")
     else:
         scope["context_question"] = CONTEXT_QUESTION
@@ -186,8 +207,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--packet",
         type=Path,
-        help="Packet directory from an earlier round. Refreshes scope.diff and writes fixes.diff"
-        " with only the changes since that round.",
+        help="Refresh scope.diff and write fixes.diff from the last reviewed snapshot."
+        " Repeated refreshes keep the same baseline.",
+    )
+    parser.add_argument(
+        "--reviewed-tree",
+        help="With --packet, advance the baseline to the tree ID from a completed follow-up.",
     )
     return parser.parse_args()
 
@@ -195,7 +220,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     arguments = parse_args()
     try:
-        scope = freeze(arguments.base, arguments.packet)
+        scope = freeze(arguments.base, arguments.packet, arguments.reviewed_tree)
     except ScopeError as error:
         print(str(error), file=sys.stderr)
         return 2
