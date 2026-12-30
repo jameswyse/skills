@@ -18,7 +18,7 @@ Fix problems at their source instead of adding workarounds. Validate external in
 
 For diagnosis alone, leave the repository unchanged. For intermittent failures, slowdowns, failed fixes or a debugging investigation, read `~/.agents/skills/engineering/references/diagnosis.md`.
 
-For bugs, reproduce the failure before fixing it when practical and rerun the original scenario afterwards. Test observable behaviour. Run the repository checks and verify the changed path directly. For interface changes, inspect the running app. Report anything you couldn't verify.
+For bugs, reproduce the failure before fixing it when practical and rerun the original scenario afterwards. Test observable behaviour. Run the repository checks. Before review, verify the intended outcome under the conditions most likely to change it. Use representative inputs and report what you observed or couldn't check. For interface changes, inspect the running app.
 
 ## Important terms
 
