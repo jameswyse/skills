@@ -31,6 +31,9 @@
   "pingdotgg/t3code": [
     "t3-workflows"
   ],
+  "reylosql/database-deslop": [
+    "database-deslop"
+  ],
   "rileycx/better-microcopy": [
     "better-microcopy"
   ],
